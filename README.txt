@@ -6,3 +6,4 @@ V1.4: 12 câu đầu vào, 30 câu cuối cấp, ngưỡng 4/5, gợi ý theo nh
 V1.5: Chứng nhận tự học khi 60 bài và 6 bài cuối cấp đều đạt 4/5 trở lên (điểm gần nhất). Không yêu cầu kiểm tra đầu vào. Nhập tên, tạo mã cục bộ, in hoặc lưu PDF bằng trình duyệt. Không xác minh trực tuyến; tên và chứng nhận không được lưu tự động.
 
 V1.6: Thành tích, XP, cấp bậc, huy hiệu, mục tiêu và chuỗi ngày hoạt động mới. Dữ liệu cục bộ; XP bắt đầu từ V1.6, không cộng lặp.
+Upgrade GPT Academy 365 to V1.6
