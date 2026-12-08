@@ -1,2 +1,2 @@
-GPT Academy 365 V1.2
-60 bài, 300 câu hỏi, 100 prompt. Giữ tiến độ cũ. Giải nén và mở index.html. Tải đè 7 tệp vào thư mục gốc repository hiện tại. Không tải ZIP. Không cần API. Nội dung bài học ngắn, câu hỏi có mẫu lặp; chưa kiểm thử thiết bị thật.
+GPT Academy 365 V1.3
+Giữ nguyên dữ liệu V1.2. Thêm 6 video MP4 minh họa không âm thanh, 30 giây/video, có hướng dẫn chữ. Video cần mạng khi dùng website; không lưu offline qua service worker. Giải nén, mở index.html hoặc tải toàn bộ 14 tệp vào thư mục gốc GitHub hiện tại. Không tải ZIP. Giữ khóa lưu tiến độ cũ. Không cần API. Chưa kiểm thử thiết bị thật.
