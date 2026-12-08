@@ -10,3 +10,4 @@ V1.6: Thành tích, XP, cấp bậc, huy hiệu, mục tiêu và chuỗi ngày h
 V1.7: Thư viện 50 công cụ, lọc, tìm kiếm, yêu thích cục bộ, gợi ý theo nhóm. Gói dịch vụ chưa được xác minh trực tuyến; kiểm tra trang chính thức.
 
 V1.8: Cá nhân hóa, lịch học, sao lưu JSON. Dữ liệu cục bộ; khôi phục thay thế dữ liệu hiện tại. Lịch ước tính, không phải đánh giá chuẩn hóa.
+Upgrade GPT Academy 365 to V1.8
