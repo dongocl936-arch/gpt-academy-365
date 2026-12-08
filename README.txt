@@ -8,4 +8,5 @@ V1.5: Chứng nhận tự học khi 60 bài và 6 bài cuối cấp đều đạ
 V1.6: Thành tích, XP, cấp bậc, huy hiệu, mục tiêu và chuỗi ngày hoạt động mới. Dữ liệu cục bộ; XP bắt đầu từ V1.6, không cộng lặp.
 
 V1.7: Thư viện 50 công cụ, lọc, tìm kiếm, yêu thích cục bộ, gợi ý theo nhóm. Gói dịch vụ chưa được xác minh trực tuyến; kiểm tra trang chính thức.
-Upgrade GPT Academy 365 to V1.7
+
+V1.8: Cá nhân hóa, lịch học, sao lưu JSON. Dữ liệu cục bộ; khôi phục thay thế dữ liệu hiện tại. Lịch ước tính, không phải đánh giá chuẩn hóa.
