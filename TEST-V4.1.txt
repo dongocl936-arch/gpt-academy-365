@@ -1,0 +1,13 @@
+GPT ACADEMY 365 V4.1 — QUALITY ASSURANCE, BẢN THỬ NGHIỆM
+Kết quả thực tế:
+PASS — Node VM: nạp toàn bộ script theo thứ tự, menu giáo viên, 7/7 kiểm tra qaChecks, 60 bài / 300 câu theo bài, 300 câu Tin học dự thảo, 180 bài lập trình / 900 test, 80 bài Olympic / 10 đề, 370 tài liệu RAG.
+PASS — CPython: chạy lại 80 lời giải Olympic, 400/400 bộ test khớp đáp án hiện có. Không phải thẩm định độc lập toàn bộ test; 500 test bài biến thể chỉ kiểm tra cấu trúc lần này.
+PASS — Hồi quy: báo cáo lớp cũ sau thay đổi nhiệm vụ hoặc mã học sinh; giữ điểm nhiệm vụ còn giao, thêm null cho nhiệm vụ mới, bỏ điểm đã xóa và mã đã loại; từ chối điểm vượt giới hạn và mã nguy hiểm; bản sao lưu cũ được chuẩn hóa khi đọc/nhập.
+PASS — Khôi phục: mô phỏng lỗi quota một lần trong Node VM, kiểm tra giá trị cũ được hoàn tác. Không đảm bảo phục hồi khi lưu trữ bị chặn hoàn toàn.
+PASS — Chấm MCQ 0/10 và 10/10, TF4 đủ các mức, trả lời ngắn Unicode; thống kê dữ liệu rỗng/null.
+PASS — XLSX: đọc mẫu không nén và DEFLATE, phát hiện CRC hỏng, từ chối công thức, dòng sai, bỏ ID đã có; đọc mẫu bằng openpyxl.
+PASS — PPTX: tạo 8 slide, đọc bằng python-pptx.
+PASS — Service Worker mô phỏng: tất cả tệp cache tồn tại, đủ script, install cache reload, xóa cache cũ đúng phạm vi, phục vụ trang từ cache. Không tự kích hoạt giữa phiên cũ.
+PASS — Cú pháp tất cả tệp JavaScript.
+CHƯA XÁC NHẬN — Trình duyệt thực: Chromium trả ERR_BLOCKED_BY_ADMINISTRATOR khi mở ứng dụng. Chưa xác nhận PWA/offline, Pyodide, SQL.js, WebLLM, Office, iOS, Android, Windows và giao diện thực tế; chưa triển khai GitHub.
+CHƯA XÁC NHẬN — Thẩm định 300 câu Tin học theo chương trình, đánh giá độc lập toàn bộ lời giải/test, rà soát bảo mật toàn diện. Không tổ chức thi chính thức; không lưu dữ liệu học sinh nhạy cảm.

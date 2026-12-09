@@ -1,0 +1,24 @@
+1. PASS QA 9/9
+2. PASS new profile opt-in
+3. PASS calendar boundaries
+4. PASS first review
+5. PASS same-day pass
+6. PASS due pass
+7. PASS early pass keeps date
+8. PASS fail resets
+9. PASS max interval
+10. PASS invalid restore dates
+11. PASS mixed plan contains AI and Python
+12. PASS seven days budget and unique tasks
+13. PASS due before new, future not early
+14. PASS failed lesson prioritized
+15. PASS AI level filter
+16. PASS Python failed then unsolved, no AC
+17. PASS evidence distinct AC and no evidence
+18. PASS profile save, quiz record
+19. PASS backup accepts new key and old backups
+20. PASS backup rejects malformed profile
+21. PASS dashboard render
+22. PASS disable preserves scores
+
+Phạm vi: Node.js VM và DOM/localStorage mô phỏng; không phải kiểm thử trình duyệt thật. QA 9/9 gồm các kiểm tra cấu trúc kế thừa và Smart Learning mới. Không kiểm thử WebGPU, Pyodide, PDF.js, cài PWA, thiết bị thật, giao diện sự kiện DOM thật hay GitHub Pages. Không kiểm định bảo mật toàn diện.

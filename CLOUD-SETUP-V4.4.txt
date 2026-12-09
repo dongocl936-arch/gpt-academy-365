@@ -1,0 +1,36 @@
+GPT Academy 365 V4.4 — Connected Classroom (thử nghiệm)
+
+A. Mặc định ứng dụng vẫn hoạt động cục bộ, không kết nối Supabase.
+Chỉ dành cho thử nghiệm với tài khoản và nội dung giả. Người quản trị có trách nhiệm thực hiện các bước cấu hình; không tự tạo tài khoản cho học sinh thật hoặc đưa dữ liệu thật lên dịch vụ. Không sử dụng để thi chính thức.
+
+B. Quản trị viên thiết lập dự án riêng (không dùng DB đang vận hành)
+1. Tạo dự án Supabase Free nếu đủ điều kiện. Kiểm tra hạn mức, điều khoản, khu vực lưu trữ và chính sách nhà trường. Không cần chuyển gói trả phí.
+2. Trong SQL Editor, chạy toàn bộ CLOUD-V4.4.sql một lần. Nếu lỗi, không triển khai; xem lỗi và rà soát. Data API phải bật, schema public được expose. Các bảng bị thu hồi quyền trực tiếp và bật RLS mặc định từ chối. Các RPC SECURITY DEFINER cấp quyền thực thi cho authenticated, kiểm tra auth.uid(), danh sách tài khoản và quan hệ sở hữu/thành viên. Chưa kiểm định PostgreSQL thực tế.
+3. Trong Authentication, tắt Allow new users to sign up và anonymous sign-ins. Người quản trị tạo tài khoản giả lập bằng Authentication > Users > Add user > Create new user (xác nhận email nếu phù hợp với môi trường giả lập). Mỗi người có mật khẩu riêng, không đưa mật khẩu vào mã nguồn. Lấy UUID của tài khoản. Chỉ sử dụng địa chỉ do quản trị viên kiểm soát, không mượn email của người khác.
+4. Trong SQL Editor, thay UUID ví dụ bằng UUID thật của 2 giáo viên và 2 học sinh giả lập, chạy cho từng tài khoản:
+INSERT INTO public.ga44_accounts(uid,role,alias) VALUES ('UUID-THAY-TAI-DAY','teacher','GV01');
+INSERT INTO public.ga44_accounts(uid,role,alias) VALUES ('UUID-THAY-TAI-DAY','student','HS01');
+Các UUID là UUID tài khoản đã tạo, không phải mã mời. alias duy nhất, 2–24 ký tự A-Z a-z 0-9 _ -. Tài khoản được cấp một vai trò, không đổi vai trò tại giao diện. Nếu cần thu hồi quyền, quản trị viên xóa tài khoản allowlist hoặc người dùng Auth; xóa dây chuyền có thể mất dữ liệu nên sao lưu máy chủ trước. Không chỉnh role trực tiếp cho tài khoản đang sử dụng.
+5. Lấy Project URL dạng https://<20 ký tự>.supabase.co và Publishable key (sb_publishable_...). KHÔNG dùng secret key, service_role, anon JWT cũ, mật khẩu DB. Không gửi key bí mật qua chat. Có thể điền URL/key vào cloud-config.js để người dùng không phải nhập lại. Publishable key là khóa công khai, không thay thế xác thực. Giữ SQL và tài liệu kiểm thử ngoài website công khai nếu muốn; không có thông tin đăng nhập trong chúng.
+6. Triển khai bản thử riêng trên GitHub Pages, mở Lớp học kết nối. Nhập URL/key, tài khoản thử. Đăng nhập. Phiên chỉ lưu trong bộ nhớ tab; hết hạn đăng nhập lại. Không có refresh token lưu trữ. Đóng phiên trước khi chuyển công cụ hoặc chia sẻ máy tính; đóng tab sau khi dùng. Không dùng công cụ chạy mã hoặc tải thư viện bên ngoài trong cùng phiên trực tuyến. Không mở mã từ nguồn không đáng tin.
+
+C. Kịch bản giáo viên/học sinh
+GV01 tạo lớp, chia mã mời UUID riêng cho HS01/HS02. Giao bài văn bản, chọn hạn nộp. HS01 đăng nhập từ tab/thiết bị riêng, tham gia bằng mã, nộp nội dung giả, có thể cập nhật trước hạn nếu chưa chấm. GV01 bấm Làm mới lớp, Xem bài nộp, nhập điểm 0–10, nhận xét và lưu. HS01 làm mới để thấy kết quả. GV có thể đổi/đóng mã mời. Loại thành viên sẽ xóa bài nộp trong lớp và đóng mã mời; không hoàn tác.
+
+D. Kiểm thử quyền bắt buộc trước khi mở rộng (chưa chạy)
+- Dùng các tài khoản thử GV01, GV02, HS01, HS02, tài khoản chưa cấp quyền; không thử trên người dùng thật.
+- HS01 và HS02 cùng lớp: HS01 không thấy bài/điểm của HS02, gọi RPC results/grade/create/assign/remove bằng token HS01 phải bị từ chối; không thể chỉ đổi giao diện thành GV.
+- GV02 không thuộc lớp GV01: room/results/assign/grade/remove/invite với ID lớp/bài của GV01 phải bị từ chối.
+- HS chưa tham gia lớp không thể gọi room hoặc submit trực tiếp theo ID; mã mời sai, đã đóng hoặc đã đổi phải bị từ chối.
+- Dùng publishable key không JWT: mọi RPC phải bị từ chối; token tài khoản chưa cấp quyền không đọc/ghi lớp. Direct REST SELECT/INSERT/PATCH/DELETE các bảng ga44_* bằng role anon/authenticated đều bị từ chối, kể cả giáo viên. Kiểm tra trực tiếp phía API, không chỉ giao diện.
+- Gửi điểm -1, 11, chuỗi sai, bài rỗng, bài quá hạn, bài đã chấm, thành viên đã bị loại, title/body vượt giới hạn. Tất cả thao tác không hợp lệ phải bị từ chối phía máy chủ. Kiểm tra SQL injection/XSS và phiên hết hạn, đăng xuất, mất mạng, cập nhật PWA, di động.
+- Kiểm tra hai tab đồng thời nộp/chấm/loại học sinh. Kiểm tra trạng thái sau reload và đăng nhập lại. Nếu bất kỳ thử nghiệm âm tính nào không đạt, dừng triển khai và sửa lỗi.
+
+E. Quyền riêng tư và dữ liệu
+Không tự đồng bộ LocalStorage, điểm AI, kho tri thức, lịch ôn, lịch sử Python lên cloud. Chỉ nội dung nhập trực tiếp vào Connected Classroom được gửi đến Supabase khi thao tác. JSON sao lưu hiện tại không bao gồm dữ liệu máy chủ, khóa hoặc phiên. Không có đồng bộ offline, realtime, upload file, email reset tự phục vụ, MFA UI, audit log ứng dụng, quy trình lưu trữ/xóa đầy đủ, chống lạm dụng toàn diện hoặc sao lưu cloud tích hợp. Quản trị viên phải thiết lập sao lưu DB, thời hạn lưu, thu hồi quyền, kiểm tra bảo mật và phê duyệt nhà trường trước khi cân nhắc dữ liệu thật. Gói Free có hạn mức và có thể bị tạm dừng khi ít hoạt động; không cam kết SLA.
+
+Tài liệu tham khảo chính thức:
+https://supabase.com/docs/guides/database/postgres/row-level-security
+https://supabase.com/docs/guides/database/functions
+https://supabase.com/docs/guides/getting-started/api-keys
+https://supabase.com/pricing

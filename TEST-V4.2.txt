@@ -1,0 +1,10 @@
+GPT Academy 365 V4.2 – kết quả kiểm thử
+Cơ sở: gói ZIP V4.1; giữ nguyên học liệu và các mô-đun cũ ngoài phần tích hợp.
+Node.js 22, môi trường VM mô phỏng DOM và LocalStorage:
+- 8/8 kiểm tra QA (giáo trình, câu hỏi, lập trình, Olympic, RAG, sao lưu, chấm đúng/sai, kho tri thức).
+- Đối sánh tiếng Việt, lọc phạm vi, không khớp, vị trí đoạn nguồn, chống nhập trùng tài liệu, giới hạn kích thước, kiểm tra cấu trúc sao lưu hợp lệ/sai: đạt.
+- Multi-Agent chỉ sử dụng kho khi lựa chọn useKnowledge; kiểm tra bật và tắt: đạt.
+- Đọc TXT Unicode và số đoạn: đạt. Giải nén word/document.xml từ DOCX do ứng dụng tạo: đạt; chưa chạy DOMParser thực tế trên trình duyệt.
+- Khởi tạo script theo thứ tự HTML và tạo markup Knowledge Studio: đạt trong DOM mô phỏng.
+- PDF.js chưa tải/chạy thực tế (DNS/CDN không khả dụng trong môi trường này). Local AI chưa kiểm thử suy luận với tài liệu. Chưa kiểm thử giao diện thực, khôi phục thực trên trình duyệt, iOS/Android, Microsoft Word hay triển khai GitHub.
+- Không phải chứng nhận bảo mật hay chất lượng chuyên môn; sử dụng tài liệu không nhạy cảm trong bản thử nghiệm.

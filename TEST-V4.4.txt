@@ -1,0 +1,28 @@
+V4.4 TEST REPORT (2026-12-08)
+22 checks, Node VM with mock DOM and HTTP; SQL checks are static only.
+1. PASS config permits publishable key only
+2. PASS reject https://evil.test sb_publis
+3. PASS reject https://abcdefghijklmnopqrst.supabase.co sb_secret
+4. PASS reject https://abcdefghijklmnopqrst.supabase.co eyJtoken
+5. PASS reject http://abcdefghijklmnopqrst.supabase.co sb_publis
+6. PASS escaping HTML
+7. PASS UUID rejects injection
+8. PASS empty text rejected
+9. PASS past due rejected
+10. PASS default hub no session
+11. PASS student UI join only and escaped room title
+12. PASS RPC auth and no caching
+13. PASS RPC allowlist
+14. PASS teacher UI create only
+15. PASS graded answer readonly and escaped
+16. PASS expired token reset
+17. PASS old QA unchanged
+18. PASS backup excludes cloud sessions
+19. PASS SW includes modules
+20. PASS SQL static RLS declarations
+21. PASS SQL static RPC definitions
+22. PASS SQL static privilege statements
+TOTAL 22
+
+Regression V4.3: 22 checks passed. All JS and inline JS syntax checked. Script references and service worker assets exist.
+Not executed: PostgreSQL schema/functions, actual Supabase Auth/RPC, cross-account negative tests, live browser/PWA, mobile, Local AI/Pyodide, GitHub deployment. No credentials supplied or created. Not production ready.

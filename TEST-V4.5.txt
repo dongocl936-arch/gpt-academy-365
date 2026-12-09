@@ -1,0 +1,86 @@
+1. PASS six valid presets
+2. PASS reject unknown fields and arbitrary tool
+3. PASS reject duplicate steps and missing review
+4. PASS reject review first or research late
+5. PASS require research for active scope
+6. PASS bounds on text and minutes
+7. PASS personal only retrieval with source id and location
+8. PASS builtin only does not include personal document
+9. PASS none scope excludes all RAG
+10. PASS no hit is explicit
+11. PASS step order maintained, review last
+12. PASS lesson plan durations sum exactly
+13. PASS notes opt in and excluded otherwise
+14. PASS Local AI prompt excludes notes without permission
+15. PASS progress requires opt-in
+16. PASS no profile fallback
+17. PASS profile plan read-only and seven dates
+18. PASS Python guide from Olympic
+19. PASS library save and read
+20. PASS invalid library duplicate or count
+21. PASS merge skips existing and adds fresh
+22. PASS invalid imported envelope rejected
+23. PASS backup includes valid library
+24. PASS backup rejects invalid library
+25. PASS hub and library escape HTML
+26. PASS review approval required
+27. PASS reviewed content accepted
+28. PASS Word export returns nonempty blob
+29. PASS menus and app shell
+30. PASS existing QA 9/9 and backup with library
+31. PASS visual step move preserves research and review
+32. PASS visual step add and remove
+33. PASS saving reviewed draft uses Teacher Studio
+TOTAL 33
+
+Regression V4.3:
+1. PASS QA 9/9
+2. PASS new profile opt-in
+3. PASS calendar boundaries
+4. PASS first review
+5. PASS same-day pass
+6. PASS due pass
+7. PASS early pass keeps date
+8. PASS fail resets
+9. PASS max interval
+10. PASS invalid restore dates
+11. PASS mixed plan contains AI and Python
+12. PASS seven days budget and unique tasks
+13. PASS due before new, future not early
+14. PASS failed lesson prioritized
+15. PASS AI level filter
+16. PASS Python failed then unsolved, no AC
+17. PASS evidence distinct AC and no evidence
+18. PASS profile save, quiz record
+19. PASS backup accepts new key and old backups
+20. PASS backup rejects malformed profile
+21. PASS dashboard render
+22. PASS disable preserves scores
+
+Regression V4.4:
+1. PASS config permits publishable key only
+2. PASS reject https://evil.test sb_publis
+3. PASS reject https://abcdefghijklmnopqrst.supabase.co sb_secret
+4. PASS reject https://abcdefghijklmnopqrst.supabase.co eyJtoken
+5. PASS reject http://abcdefghijklmnopqrst.supabase.co sb_publis
+6. PASS escaping HTML
+7. PASS UUID rejects injection
+8. PASS empty text rejected
+9. PASS past due rejected
+10. PASS default hub no session
+11. PASS student UI join only and escaped room title
+12. PASS RPC auth and no caching
+13. PASS RPC allowlist
+14. PASS teacher UI create only
+15. PASS graded answer readonly and escaped
+16. PASS expired token reset
+17. PASS old QA unchanged
+18. PASS backup excludes cloud sessions
+19. PASS SW includes modules
+20. PASS SQL static RLS declarations
+21. PASS SQL static RPC definitions
+22. PASS SQL static privilege statements
+TOTAL 22
+
+All JS/CJS syntax checks passed.
+Node VM with mock DOM/localStorage only; no real browser, WebGPU, cloud or Office runtime test.

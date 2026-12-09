@@ -1,0 +1,7 @@
+KẾT QUẢ KIỂM THỬ V4.0
+PASS: khởi tạo toàn bộ script trong Node VM với DOM giả lập; kiểm tra menu và ngân hàng 180 bài Python, 80 bài Olympic, 300 câu dự thảo.
+PASS: tạo PPTX 8 slide, đọc bằng python-pptx, Unicode và ký tự XML.
+PASS: vòng xuất/nhập XLSX dạng không nén và DEFLATE bằng Node, DOM XML mô phỏng bằng Python; từ chối công thức, dòng sai, bỏ ID đã có.
+PASS: kiểm tra dữ liệu sao lưu Coding Lab hợp lệ và không hợp lệ.
+PASS: cú pháp JavaScript và danh sách cache.
+CHƯA XÁC NHẬN: trình duyệt Chromium từ chối truy cập tệp (ERR_BLOCKED_BY_ADMINISTRATOR); chưa kiểm thử giao diện thực, Office, iOS/Android, Local AI, Pyodide/SQL.js, triển khai GitHub, rà soát bảo mật toàn diện.

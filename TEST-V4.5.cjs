@@ -1,0 +1,42 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context);const results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+run(`var aa=abPreset(0,'AB-test'),bb=abPreset(4,'AB-personal'),doc=kbMake('Mạng máy tính','test','paste',kbParagraphs('Giao thức TCP truyền dữ liệu đáng tin cậy.'),'KB-test');kbWrite([doc]);`);
+check('six valid presets',()=>run(`abPresets.length===6&&abPresets.every((_,i)=>abValid(abPreset(i)))`));
+check('reject unknown fields and arbitrary tool',()=>run(`!abValid({...aa,extra:'x'})&&!abValid({...aa,steps:['eval','review']})`));
+check('reject duplicate steps and missing review',()=>run(`!abValid({...aa,steps:['research','plan','plan','review']})&&!abValid({...aa,steps:['research','plan']})`));
+check('reject review first or research late',()=>run(`!abValid({...aa,steps:['review','research']})&&!abValid({...aa,steps:['plan','research','review']})`));
+check('require research for active scope',()=>run(`!abValid({...aa,steps:['plan','review']})&&abValid({...aa,scope:'none',steps:['plan','review']})`));
+check('bounds on text and minutes',()=>run(`!abValid({...aa,memory:'x'.repeat(1001)})&&!abValid({...aa,minutes:181})&&!abValid({...aa,name:' '})`));
+check('personal only retrieval with source id and location',()=>run(`(()=>{const r=abRun(bb,'giao thức TCP');return r.sources.length===1&&r.sources[0].id.startsWith('KB-test')&&r.text.includes('Đoạn 1')})()`));
+check('builtin only does not include personal document',()=>run(`abRun({...bb,scope:'builtin'},'giao thức TCP').sources.every(s=>!s.id.startsWith('KB-'))`));
+check('none scope excludes all RAG',()=>run(`abRun({...aa,scope:'none',steps:['plan','review']},'Trí tuệ nhân tạo').sources.length===0`));
+check('no hit is explicit',()=>run(`abRun(bb,'zzzxxyy').text.includes('Không có nguồn phù hợp')`));
+check('step order maintained, review last',()=>run(`abRun(aa,'Trí tuệ nhân tạo').steps.map(s=>s.tool).join(',')===aa.steps.join(',')`));
+check('lesson plan durations sum exactly',()=>run(`abRun({...aa,scope:'none',steps:['plan','review'],minutes:47},'AI').steps[0].text.includes('Khởi động 7 phút; hình thành kiến thức 16 phút; luyện tập 16 phút; vận dụng 8 phút')`));
+check('notes opt in and excluded otherwise',()=>run(`(()=>{const a={...bb,memory:'NOTESECRET'};return !abRun(a,'TCP').text.includes('NOTESECRET')&&abRun(a,'TCP',{useMemory:true}).text.includes('NOTESECRET')})()`));
+check('Local AI prompt excludes notes without permission',()=>run(`(()=>{const a={...bb,memory:'NOTESECRET'},r=abRun(a,'TCP');return !JSON.stringify(abPrompt(a,'TCP',r,false)).includes('NOTESECRET')&&JSON.stringify(abPrompt(a,'TCP',r,true)).includes('NOTESECRET')})()`));
+check('progress requires opt-in',()=>run(`abRun(abPreset(2),'AI').text.includes('Chưa cho phép sử dụng tiến độ')`));
+check('no profile fallback',()=>run(`abRun(abPreset(2),'AI',{useProgress:true}).text.includes('Chưa bật Smart Learning')`));
+check('profile plan read-only and seven dates',()=>run(`(()=>{slWrite(slDefault());const before=localStorage.getItem(slKey);const r=abRun(abPreset(2),'AI',{useProgress:true});return (r.steps.find(x=>x.tool==='study').text.match(/\\d{4}-\\d{2}-\\d{2}:/g)||[]).length===7&&before===localStorage.getItem(slKey)})()`));
+check('Python guide from Olympic',()=>run(`abRun(abPreset(1),'101').text.includes('Bài 101:')`));
+check('library save and read',()=>run(`abWrite([aa]);abRead()[0].id===aa.id`));
+check('invalid library duplicate or count',()=>run(`!abLibraryValid([aa,aa])&&!abLibraryValid(Array.from({length:21},(_,i)=>abPreset(0,'AB-'+i)))`));
+check('merge skips existing and adds fresh',()=>run(`(()=>{const r=abMerge({format:'GA365-agents',version:1,agents:[aa,bb]},[aa]);return r.added===1&&r.skipped===1&&r.all.length===2})()`));
+check('invalid imported envelope rejected',()=>run(`(()=>{try{abMerge({format:'other',version:1,agents:[aa]},[]);return false}catch{return true}})()`));
+check('backup includes valid library',()=>run(`v3Validate({format:'GA365-platform',version:1,data:{[abKey]:JSON.stringify([aa])}})[abKey]===JSON.stringify([aa])`));
+check('backup rejects invalid library',()=>run(`(()=>{try{v3Validate({format:'GA365-platform',version:1,data:{[abKey]:'[{}]'}});return false}catch{return true}})()`));
+check('hub and library escape HTML',()=>run(`abWrite([{...aa,name:'<img src=x onerror=alert(1)>'}]);abHub();app.innerHTML.includes('&lt;img')&&!app.innerHTML.includes('<img src=x')`));
+check('review approval required',()=>run(`abLast={a:aa,q:'test'};abEl('abOutput').value='draft';abEl('abApprove').checked=false;(()=>{try{abReviewed();return false}catch{return true}})()`));
+check('reviewed content accepted',()=>run(`abEl('abApprove').checked=true;abReviewed()==='draft'`));
+check('Word export returns nonempty blob',()=>run(`sxDoc('Bản nháp tiếng Việt').size>100`));
+check('menus and app shell',()=>run(`v3Menus.ai.some(x=>x[1]==='abHub')&&v3Menus.teacher.some(x=>x[1]==='abHub')`)&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("'./agent-builder.js'"));
+check('existing QA 9/9 and backup with library',()=>run(`qaChecks().length===9&&qaChecks().every(x=>x.ok)`));
+check('visual step move preserves research and review',()=>run(`abEl('abSteps').value='research,plan,slides,review';abMoveStep(2,-1);abMoveStep(1,-1);abEl('abSteps').value==='research,slides,plan,review'`));
+check('visual step add and remove',()=>run(`abEl('abSteps').value='research,review';abEl('abStepPick').value='plan';abAddStep();abAddStep();abRemoveStep(0);abEl('abSteps').value==='plan,review'`));
+check('saving reviewed draft uses Teacher Studio',()=>run(`abLast={a:aa,q:'test'};abEl('abOutput').value='draft';abEl('abApprove').checked=true;const n=tsRead().length;abSaveResult();tsRead().length===n+1&&tsRead().at(-1).text==='draft'`));
+console.log(results.map((x,i)=>`${i+1}. PASS ${x}`).join('\n'));console.log('TOTAL '+results.length);

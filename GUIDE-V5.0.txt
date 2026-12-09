@@ -1,0 +1,45 @@
+GPT ACADEMY 365 V5.0 FREE — AI EDUCATION PLATFORM (PILOT)
+Bản thử nghiệm tích hợp trên V4.5, không phải bản ổn định hoặc chứng nhận bảo mật.
+
+1. Cập nhật
+- Sao lưu JSON từ bản hiện tại; giữ file ở nơi riêng tư. Không xóa dữ liệu trang web.
+- Tạo kho GitHub Pages thử nghiệm riêng. Giải nén ZIP và tải các file ở gốc lên kho. Không đưa dữ liệu, bản sao JSON, mật khẩu, API secret vào kho công khai.
+- Không cần máy chủ/API AI trả phí để dùng công cụ cục bộ. Internet cần cho lần tải trang đầu, cập nhật, video và các thư viện/mô hình tải ngoài khi sử dụng.
+- Sau khi triển khai, đóng mọi tab/PWA cũ rồi mở lại. Kiểm tra phiên bản 5.0 trên đầu trang.
+- Dữ liệu localStorage gắn với origin (giao thức/tên miền/cổng), không tự chuyển sang origin khác. Các đường dẫn cùng origin có thể dùng chung dữ liệu: thử nghiệm bằng hồ sơ trình duyệt riêng để không ảnh hưởng dữ liệu thật.
+
+2. Tổng quan
+- Tìm theo tên hoặc từ khóa (có dấu/không dấu), lọc 10 nhóm. 38 công cụ được đăng ký; không chạy lệnh do người dùng nhập.
+- Chỉ số là dữ liệu hiện có trên thiết bị, AC chỉ tính trong lịch sử giữ lại. Không phải hồ sơ năng lực chính thức.
+- Sáu quy trình gợi ý là liên kết theo thứ tự, không tự chạy hoặc tự chuyển dữ liệu. Lưu kết quả ở từng bước. Multi-Agent vẫn có chuyển mục tiêu sang PowerPoint theo V4.0.
+- Học sinh, Giáo viên và AI vẫn có menu riêng. Các menu cục bộ không phải phân quyền truy cập.
+
+3. Học tập và giảng dạy
+- Smart Learning: bật hồ sơ, chọn mục tiêu và thời lượng; ôn AI theo lịch, học Python theo gợi ý. Không cần tên thật.
+- Soạn bài: nhập tài liệu (không dùng dữ liệu nhạy cảm) vào Kho tri thức; mở Multi-Agent, nhập chủ đề, tùy chọn dùng nguồn riêng; rà soát hồ sơ; chuyển mục tiêu sang PowerPoint hoặc lưu Teacher Studio.
+- Kiểm tra: nhập Excel theo mẫu, xem trước, rà soát đáp án, tạo ma trận và đề luyện tập. Đáp án và điểm đều có thể bị xem/sửa trên trình duyệt, không dùng thi thật.
+- Python: chỉ chạy mã tự viết, không chạy mã không tin cậy. Test Online Judge công khai, lịch sử tối đa 500 lượt.
+- Agent Builder: cấu hình từ 6 mẫu, chỉ dùng công cụ cho phép, rà soát trước khi lưu/xuất. Local AI tùy chọn, chưa phải agent tự hành. Không cấp quyền truy cập lớp trực tuyến hoặc chạy mã cho agent.
+
+4. Dữ liệu
+- Dữ liệu → Quản lý dữ liệu V5.0: kiểm tra từng nhóm, không hiển thị nội dung. Trạng thái hợp lệ chỉ nói về cấu trúc, không xác thực độ chính xác của điểm hoặc học liệu.
+- Sao lưu toàn bộ JSON giữ định dạng GA365-platform version 1. JSON không mã hóa; không chia sẻ công khai.
+- Xem trước khôi phục: mặc định giữ các nhóm không có trong tệp; nhóm có trong tệp bị thay thế toàn bộ, không hợp nhất từng bản ghi. Có thể chọn thay thế toàn bộ (xóa nhóm thiếu). Xem danh sách, sao lưu, đóng tab khác, xác nhận, áp dụng. Nếu dữ liệu đã đổi thì chọn lại tệp. Hoàn tác lỗi lưu trữ là cố gắng tốt nhất, không bảo đảm giao dịch nguyên tử; giữ bản sao trước khi thao tác.
+- Không sao lưu dữ liệu Supabase, phiên đăng nhập, đề đang làm, tệp gốc nhập vào kho hoặc mô hình AI.
+
+5. Lớp kết nối (tùy chọn)
+- Chưa kiểm thử trên Supabase thật. Chỉ thử nghiệm với tài khoản/mã giả và dự án riêng do quản trị viên thiết lập theo CLOUD-SETUP-V4.4.txt, CLOUD-V4.4.sql. Dùng publishable key; không đưa secret/service_role vào mã nguồn.
+- Không nhập dữ liệu thật của học sinh trước khi kiểm định bảo mật, phân quyền, quy trình xóa/sao lưu, và được nhà trường phê duyệt. Không cần lớp kết nối để sử dụng ứng dụng cục bộ.
+
+6. Kiểm thử tại trường (dữ liệu giả)
+- Máy tính Windows Chrome/Edge, điện thoại iPhone Safari và Android Chrome: kiểm tra giao diện sáng/tối, tìm kiếm và mở công cụ, thao tác bàn phím, kích thước chữ, cài PWA nếu hỗ trợ.
+- Học AI, lịch ôn, luyện Python/SQL, xuất Word/Excel/PowerPoint, nhập Excel/TXT/DOCX/PDF, Local AI: thử từng chức năng và ghi lỗi.
+- Sao lưu, thay đổi dữ liệu thử, xem trước hai chế độ khôi phục, đối chiếu kết quả.
+- Kiểm tra quyền trên backend thật bằng ít nhất 2 giáo viên, 2 học sinh giả; thử truy cập chéo lớp và thay đổi điểm trái quyền. Không dùng dữ liệu thật nếu chưa đạt.
+- Tổng quan → Kiểm tra hệ thống: xem 14 kết quả tích hợp. Đạt không thay thế kiểm thử trình duyệt, kiểm định bảo mật hay thẩm định học liệu.
+- Chỉ mở rộng quy mô sau khi hoàn tất các kiểm tra và thu phản hồi không định danh.
+
+7. Giới hạn
+- Chưa có đồng bộ toàn bộ dữ liệu đa thiết bị, sao lưu mã hóa, SSO/MFA tích hợp hay thi bảo mật. Các dịch vụ miễn phí bên ngoài có thể thay đổi hạn mức.
+- Bản V5.0 không thay thế giáo viên; đề xuất, điểm luyện, học liệu và nội dung AI cần kiểm chứng.
+- Môi trường xây dựng chặn truy cập Chromium localhost (ERR_BLOCKED_BY_ADMINISTRATOR); chưa kiểm thử UI trên trình duyệt thật.

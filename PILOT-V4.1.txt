@@ -1,0 +1,17 @@
+DANH SÁCH KIỂM TRA TRIỂN KHAI THỬ NGHIỆM V4.1
+Dùng bản GitHub Pages riêng và dữ liệu giả lập. Không thay website chính ngay.
+[ ] Sao lưu JSON của bản cũ, giữ nguyên tệp gốc riêng tư.
+[ ] Mở Tổng quan -> Kiểm tra hệ thống; ghi lại 7 kết quả và phiên bản.
+[ ] Windows/Chrome hoặc Edge: thử tất cả menu, chuyển sáng/tối, bài học và trắc nghiệm.
+[ ] Tạo lớp thử, thêm mã HS01, giao bài, nhập báo cáo, thêm/xóa nhiệm vụ; kiểm tra điểm cũ còn đúng, nhiệm vụ mới chưa làm. Sao lưu và khôi phục trên bản thử.
+[ ] Thêm 300 câu dự thảo; tạo đề 10 điểm; thử chấm tất cả dạng câu; xuất DOCX/XLSX; mở trong Office và rà soát nội dung.
+[ ] Nhập mẫu Excel; nhập lại để kiểm tra không trùng ID; thử tệp lỗi, xác nhận ngân hàng không đổi.
+[ ] Tạo 8 slide, xuất PPTX, kiểm tra chữ tiếng Việt và bố cục trong PowerPoint.
+[ ] Chạy bài Python đơn giản (đúng, sai, lỗi cú pháp, quá thời gian), bấm Dừng và chuyển trang; kiểm tra lịch sử.
+[ ] Chạy SQL mẫu, xem trước HTML/CSS. Không chạy mã lạ, không nhập dữ liệu cá nhân.
+[ ] Thử quy trình 7 bước Multi-Agent, kiểm tra trước khi lưu Word; Local AI chỉ thử nếu WebGPU tương thích và đồng ý tải mô hình.
+[ ] Kiểm tra iPhone/Safari và Android/Chrome, chiều dọc/ngang, bàn phím, nút bấm, nội dung dài.
+[ ] Tải trang qua HTTPS, đóng mọi tab rồi mở lại; kiểm tra chế độ ngoại tuyến cho học liệu văn bản. Video và CDN có thể cần Internet.
+[ ] Kiểm tra cập nhật: giữ tab đang làm bài, tải phiên bản mới lên bản thử, kiểm tra thông báo; lưu bài, đóng mọi tab rồi mở lại. Không xóa dữ liệu website để ép cập nhật.
+[ ] Ghi lỗi theo mẫu: Phiên bản / thiết bị / trình duyệt / bước tái hiện / mong đợi / kết quả / ảnh không có dữ liệu riêng tư.
+Chỉ triển khai rộng hơn khi các chức năng cần dùng được kiểm tra. Điểm cục bộ không phải điểm xác thực; không dùng cho thi chính thức.
