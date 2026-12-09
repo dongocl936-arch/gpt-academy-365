@@ -105,3 +105,4 @@ Người quản trị xem CLOUD-SETUP-V4.4.txt để cấu hình dự án Supaba
 
 === V4.5 AI AGENT BUILDER ===
 Thêm agent-builder.js: sáu mẫu, tám công cụ theo danh sách cho phép, thiết kế chuỗi bước bằng nút, kho cấu hình 20 trợ lý, ghi chú tùy chọn, nhập/xuất JSON, tích hợp Knowledge Studio, Smart Learning, Teacher Studio và Local AI tùy chọn. Xem AGENT-BUILDER-V4.5.txt. Free Engine theo quy tắc, không tự hành, không thực thi mã hay công cụ cloud. Local AI chưa thử trên WebGPU thật. Sao lưu trước khi cập nhật. V4.4 cloud vẫn chỉ thử bằng dữ liệu giả. Xem TEST-V4.5.txt; triển khai bản thử nghiệm riêng trước.
+Upgrade GPT Academy 365 to V5.0 AI Education Platform
