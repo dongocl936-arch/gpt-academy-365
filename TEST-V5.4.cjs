@@ -1,0 +1,42 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context);const results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+run(`var req={request:'Soạn bài và câu hỏi kiểm tra',topic:'DNS',goal:'Giải thích DNS',kind:'auto',grade:12,minutes:45,scope:'personal',progress:false,bank:false};var dn=kbMake('Mạng máy tính','Tin học','paste',[{loc:'Trang 1',text:'DNS phân giải tên miền thành địa chỉ IP. Ví dụ: truy cập website bằng tên miền.'}],'KB-ao');kbWrite([dn]);var sample=aoRun(req);`);
+check('auto combined route',()=>run(`aoRoute(req).join(',')==='plan,slides,exam,review'`));
+check('manual route overrides request',()=>run(`aoRoute({...req,kind:'coding'}).join(',')==='python,review'`));
+check('unrecognized request defaults to research',()=>run(`aoRoute({...req,request:'DNS là gì?'}).join(',')==='research,review'`));
+check('auto routing case and accents',()=>run(`aoRoute({...req,request:'SOAN BAI, LAP TRINH, TU HOC'}).join(',')==='plan,slides,python,study,review'`));
+check('all manual routes review last',()=>run(`aoKinds.slice(1).every(([kind])=>aoRoute({...req,kind}).at(-1)==='review')`));
+check('invalid input rejects',()=>run(`(()=>{try{aoRun({...req,minutes:1});return false}catch{return true}})()`));
+check('personal source scope only',()=>run(`sample.sources.length>0&&sample.sources.every(s=>s.kind==='personal')`));
+check('built-in scope excludes personal',()=>run(`aoRun({...req,scope:'builtin'}).sources.every(s=>s.kind!=='personal')`));
+check('none scope no search',()=>run(`aoRun({...req,scope:'none'},()=>{throw Error('search prohibited')}).sources.length===0`));
+check('per-task search and shared goal',()=>run(`sample.steps[0].query==='DNS'&&sample.steps[1].query==='DNS'&&sample.steps[1].text.includes('Giải thích DNS')`));
+check('duplicate sources reused across tasks',()=>run(`sample.sources.length===1&&sample.steps.slice(0,3).every(s=>s.refs.join(',')==='S1')`));
+check('exact source content and location',()=>run(`sample.sources[0].body===dn.parts[0].text&&sample.sources[0].loc.startsWith('Trang 1')&&sample.text.includes(dn.parts[0].text)`));
+check('bank access opt-in',()=>run(`sample.steps.find(s=>s.tool==='exam').state==='needs-input'&&sample.text.includes('Chưa cho phép dùng ngân hàng')`));
+check('progress access opt-in',()=>run(`aoRun({...req,kind:'study'}).steps[0].state==='needs-input'`));
+check('missing source abstains for research',()=>run(`aoRun({...req,kind:'research',topic:'zzzxxyy'}).steps[0].state==='needs-input'`));
+check('missing source flags draft',()=>run(`aoRun({...req,topic:'zzzxxyy',kind:'lesson'}).flags.some(t=>t.includes('thiếu nguồn'))`));
+check('missing exam topic requests input',()=>run(`aoRun({...req,kind:'assessment',topic:'zzzxxyy',bank:true}).steps[0].state==='needs-input'`));
+check('valid Olympic selection',()=>run(`aoRun({...req,kind:'coding',topic:'101',bank:true,scope:'none'}).steps[0].text.includes('Bài 101:')`));
+check('study with no profile requests input',()=>run(`aoRun({...req,kind:'study',progress:true}).steps[0].state==='needs-input'`));
+check('review last with explicit limitations',()=>run(`sample.steps.at(-1).tool==='review'&&sample.flags.some(t=>t.includes('thủ công'))`));
+check('invalid reference detection',()=>run(`aoBadRefs('[S1] [S99] [S0] [S99]',1).join(',')==='99,0'`));
+check('model prompt excludes progress and bank output',()=>run(`(()=>{const p=aoPrompt({...sample,steps:[{tool:'study',text:'PRIVATE_PROGRESS'},{tool:'exam',text:'PRIVATE_BANK'},{tool:'python',text:'PRIVATE_CODE'}]});return !JSON.stringify(p).includes('PRIVATE_')&&JSON.parse(p[1].content).sources.length<=3})()`));
+check('run does not persist',()=>{const before=JSON.stringify([...mem]);run('aoRun(req)');return before===JSON.stringify([...mem])});
+check('registered in both workspaces and catalog',()=>run(`epRoutes.length===49&&epRoute('aoHub')&&v3Menus.teacher.some(x=>x[1]==='aoHub')&&v3Menus.ai.some(x=>x[1]==='aoHub')`));
+check('hub renders and has consent controls',()=>run(`aoHub();app.innerHTML.includes('aoBank')&&app.innerHTML.includes('aoProgress')&&app.innerHTML.includes('aoApprove')`));
+run(`for(const [k,v] of Object.entries({aoRequest:req.request,aoTopic:req.topic,aoKind:req.kind,aoGrade:'12',aoMinutes:'45',aoGoal:req.goal,aoScope:'personal'}))aoEl(k).value=v;aoEl('aoBank').checked=false;aoEl('aoProgress').checked=false;aoExecute();`);
+check('run renders output',()=>run(`aoEl('aoOutput').value.includes('DNS')&&aoEl('aoSteps').innerHTML.includes('Rà soát')`));
+check('reject save without approval',()=>run(`aoSave();localStorage.getItem(tsKey)===null&&aoEl('aoStatus').textContent.includes('xác nhận')`));
+check('approved result saves',()=>run(`aoEl('aoApprove').checked=true;aoSave();tsRead().length===1&&tsRead()[0].text===aoEl('aoOutput').value`));
+check('changed configuration blocks approval',()=>run(`aoEl('aoTopic').value='Khác';aoSave();var blocked=tsRead().length===1&&aoEl('aoStatus').textContent.includes('xác nhận');aoEl('aoTopic').value='DNS';blocked`));
+check('Word bytes generated',()=>run(`sxDoc(aoReviewed()).size>100`));
+check('invalidation clears session and approval',()=>run(`aoInvalidate();!aoLast&&!aoEl('aoApprove').checked&&aoEl('aoOutput').value===''`));
+check('QA and shell',()=>run(`epChecks().length===14&&epChecks().every(r=>r.ok)`)&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./orchestrator.js'));
+(async()=>{run(`aoExecute();aoEl('aoApprove').checked=true;localEngine={chat:{completions:{create:async()=>({choices:[{message:{content:'Nháp [S99]'}}]})}}};`);await run('aoLocalReview()');check('Local AI mocked bad reference and approval reset',()=>run(`aoEl('aoOutput').value.includes('mã nguồn không hợp lệ: 99')&&!aoEl('aoApprove').checked&&!localBusy`));run(`localEngine={chat:{completions:{create:async()=>{aoInvalidate();return {choices:[{message:{content:'STALE-OUTPUT'}}]}}}}};`);await run('aoLocalReview()');check('stale model result discarded',()=>run(`!aoEl('aoOutput').value.includes('STALE-OUTPUT')&&!localBusy`));results.forEach((s,i)=>console.log(`${i+1}. PASS ${s}`));console.log('TOTAL',results.length);})().catch(e=>{console.error(e);process.exitCode=1});

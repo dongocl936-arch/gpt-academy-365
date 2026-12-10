@@ -1,0 +1,8 @@
+GPT ACADEMY 365 V8.6 — ADVANCED AI KNOWLEDGE — FREE PILOT
+1. Sao lưu dữ liệu phiên bản cũ, giải nén và đưa mã nguồn lên kho GitHub Pages thử nghiệm. Giữ cloud-config.js nếu đã cấu hình. Không cần thay đổi SQL V8.5. Không xóa dữ liệu trình duyệt.
+2. Mở AI Knowledge → Intelligent RAG → Advanced AI Knowledge V8.6. Chọn học liệu có sẵn (mặc định), bài học, prompt, bài thực hành, kho cá nhân hoặc cả hai kho. Đọc kho cá nhân cần xác nhận. Không nhập hồ sơ mật hay dữ liệu nhận dạng học sinh.
+3. Nhập câu hỏi tối đa 500 ký tự hoặc chọn một trong 38 khái niệm. Hệ thống lọc theo khái niệm, sử dụng BM25 và từ điển hiện có, tối đa 8 đoạn. Không dùng embedding học sâu, không thay thuật toán RAG cũ. Điểm xếp hạng không phải độ tin cậy.
+4. Mạng khái niệm là danh sách đồng xuất hiện trong các đoạn kết quả thuộc cùng tài liệu, đếm mỗi tài liệu một lần; tối đa 12 nút và 24 cạnh. Không biểu thị quan hệ nhân quả hoặc tri thức đã được kiểm chứng. Danh mục đếm tài liệu và đoạn riêng biệt theo loại/phân loại.
+5. Đối chiếu từng đoạn với kho hiện tại bằng mã, vị trí và nội dung nguyên văn. Khớp nguồn không đồng nghĩa nguồn đúng. Xuất TXT yêu cầu xác nhận và kiểm tra lại tất cả đoạn. Tệp TXT không mã hóa, chỉ chia sẻ khi có quyền.
+6. Không gọi AI, không gửi mạng, không tạo khóa localStorage mới. Kết quả giữ tạm trong RAM, xóa khi rời công cụ qua ecoStop. Kho cá nhân cũ vẫn chưa mã hóa; sao lưu mã hóa qua Security Center. Tính năng Cloud không thay đổi.
+7. Kiểm thử: Node.js VM, DOM/lưu trữ giả lập, không thử trình duyệt, GPU, máy chủ Supabase, kiểm định chất lượng ngữ nghĩa hoặc bảo mật độc lập. Chạy node TEST-V8.6.cjs. Dùng dữ liệu giả lập.

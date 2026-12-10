@@ -1,0 +1,59 @@
+V5.5 — Kiểm thử Node.js, DOM/localStorage giả lập.
+1. PASS empty schema valid
+2. PASS sample schema valid
+3. PASS reject extraneous field
+4. PASS reject individual data fields
+5. PASS reject duplicate department label
+6. PASS reject duplicate plan slot
+7. PASS reject duplicate ID across types
+8. PASS reject unknown department
+9. PASS reject completed above planned
+10. PASS reject fractional, negative and out-of-range values
+11. PASS reject unknown resource type
+12. PASS reject duplicate resource title and type
+13. PASS reject overlong text and controls
+14. PASS reject over limit
+15. PASS add department
+16. PASS edit plan without duplicate
+17. PASS failed edit leaves input unchanged
+18. PASS prevent orphan deletion
+19. PASS delete plan retains other records
+20. PASS semester scope and weighted progress
+21. PASS department and grade filter
+22. PASS year without data has no rate
+23. PASS resource scope all semesters explicitly
+24. PASS invalid filter rejects
+25. PASS report draft and correct totals
+26. PASS spreadsheet rows retain numbers
+27. PASS Word and Excel blobs
+28. PASS JSON envelope roundtrip and strict format
+29. PASS local save and read
+30. PASS invalid write leaves previous value
+31. PASS backup validator recognizes key
+32. PASS backup rejects invalid register
+33. PASS old merge preserves register
+34. PASS render dashboard and actions
+35. PASS escape malicious text in UI
+36. PASS route and workspace registration
+37. PASS QA remains intact
+38. PASS PWA includes new module
+39. PASS edit UI persists progress
+40. PASS stale edit cannot overwrite newer record
+41. PASS blank completed field rejected
+42. PASS new UUID valid
+43. PASS confirmed import replaces local register
+44. PASS import detects concurrent local change
+TOTAL 44
+
+Hồi quy: 
+TEST-V4.3.cjs: 22
+TEST-V4.4.cjs: 22
+TEST-V4.5.cjs: 33
+TEST-V5.0.cjs: 26
+TEST-V5.1.cjs: 29
+TEST-V5.2.cjs: 32
+TEST-V5.3.cjs: 34
+TEST-V5.4.cjs: 34
+
+44 mới + 232 hồi quy = 276 kiểm thử. Các kiểm tra phiên bản và số tuyến trong bộ cũ được cập nhật.
+14 kiểm tra tích hợp giữ nguyên. Chưa kiểm thử trình duyệt, Supabase, Office trực quan hoặc kiểm định bảo mật.

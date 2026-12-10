@@ -1,0 +1,11 @@
+GPT Academy 365 V7.7 — Adaptive AI Learning — Free Pilot
+
+Cài đặt: sao lưu dữ liệu JSON hoặc bản sao mã hóa, giải nén ZIP vào thư mục gốc kho thử nghiệm GitHub Pages. Giữ cloud-config.js đã cấu hình riêng nếu có. Sau triển khai, lưu công việc, đóng các tab cũ rồi mở lại. Không xóa dữ liệu trình duyệt.
+
+Sử dụng: Học sinh → Smart Learning → Adaptive AI Learning. Chọn AI, Python hoặc kết hợp; cấp AI 1–6 hoặc tất cả; thời lượng dự kiến 10/20/30 phút (Python và kết hợp tối thiểu 20 phút). Tính lại lộ trình. Tùy chỉnh mới chỉ lưu trong RAM; có thể trở về hồ sơ Smart Learning hiện có. Không tạo khóa lưu trữ mới. Mở lại để tính lại từ điểm và lịch sử hiện tại.
+
+Bằng chứng: 60 bài AI (điểm gần nhất 0–5, đạt từ 4/5), 180 bài Python (AC với 5/5 test trong lịch sử còn lưu). Kết quả thiếu hoặc sai cấu trúc được coi là chưa có bằng chứng, không suy đoán yếu. AC được giữ nếu vẫn còn trong lịch sử dù có lần nộp thất bại sau đó. Lịch ôn chỉ dùng nếu hồ sơ hợp lệ và điểm khớp. Lịch ôn đến hạn được ưu tiên, tiếp theo bài đã thử chưa đạt, rồi bài chưa có kết quả. Không gợi ý trước hạn ôn hoặc lặp lại bài trong 7 ngày. Lọc cấp AI chỉ áp dụng cho bài không có lịch ôn. Mỗi bài AI ước tính 10 phút, Python 20 phút. Có thể nghỉ, bỏ qua hoặc thay đổi lịch. Dữ liệu là kết quả luyện tập, không phải chuẩn đánh giá năng lực.
+
+Mở bài để tự kiểm tra hoặc luyện Python. Bật hồ sơ Smart Learning nếu muốn lập lịch ôn cho lần nộp sau; lịch ôn kế thừa các khoảng 1,3,7,14,30 ngày. Nút Chuẩn bị hỏi Local AI chỉ điền tên bài vào Chat Studio với phạm vi bài học AI, tắt ngữ cảnh lịch sử và bỏ chọn bộ nhớ; người dùng tự gửi sau khi kiểm tra nguồn. Không tự chuyển điểm, lịch sử, kho cá nhân hoặc bộ nhớ sang mô hình. Local AI là tùy chọn, cần tải mô hình tương thích và WebGPU. Kết nối Intelligent Assessment để luyện tập ngân hàng câu hỏi riêng; kết quả đó không được gộp vào mô hình 240 bài này.
+
+Giới hạn: đề xuất theo quy tắc, không sử dụng LLM để xếp hạng năng lực; không có mô hình dự báo, tự động điều chỉnh độ khó câu hỏi theo từng học sinh hoặc đồng bộ đa thiết bị. Không có thông báo lịch ôn tự động. Chưa kiểm thử GPU, trình duyệt và điện thoại thật, chưa kiểm định bảo mật độc lập. Không lưu hồ sơ mật hoặc dữ liệu cá nhân thật. Không triển khai GitHub thay người dùng. Chi phí API AI bắt buộc 0 đồng; tải mô hình và dữ liệu cần tài nguyên thiết bị/Internet.

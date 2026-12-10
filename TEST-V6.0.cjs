@@ -1,0 +1,56 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context);const results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+run(`var f={title:'Học máy',credit:'Nhóm học liệu mẫu',license:'CC-BY-4.0',source:'Nguồn thử nghiệm',text:'Học máy là một lĩnh vực AI.\\nDữ liệu cần kiểm chứng.',changes:'Không thay đổi'},r=oeMake(f,true),r2=oeMake({...f,title:'Kiểm chứng'},true),reject=fn=>{try{fn();return false}catch{return true}};`);
+check('empty library valid',()=>run('oeValid([])'));
+check('requires explicit rights acknowledgement',()=>run('reject(()=>oeMake(f,false))'));
+check('new ID and schema',()=>run('oeValid([r])&&/^OE-[a-f0-9]{32}$/.test(r.id)'));
+check('reject extra fields',()=>run(`!oeValidItem({...r,script:'alert(1)'})`));
+check('reject array identifier',()=>run('!oeValidItem({...r,id:[r.id]})'));
+check('reject unsupported license',()=>run(`!oeValidItem({...r,license:'unknown'})`));
+check('reject absent credit',()=>run(`!oeValidItem({...r,credit:''})`));
+check('reject absent source',()=>run(`!oeValidItem({...r,source:''})`));
+check('reject absent change declaration',()=>run(`!oeValidItem({...r,changes:''})`));
+check('reject control characters',()=>run(`!oeValidItem({...r,text:'a'+String.fromCharCode(0)+'b'})`));
+check('reject CR in incoming source',()=>run(`!oeValidItem({...r,text:'a'+String.fromCharCode(13)+'b'})`));
+check('reject excessive length',()=>run(`!oeValidItem({...r,text:'x'.repeat(20001)})`));
+check('reject duplicate ID',()=>run('!oeValid([r,r])'));
+check('reject collection budget',()=>run(`!oeValid(Array.from({length:11},(_,i)=>({...r,id:'OE-'+i.toString(16).padStart(32,'0'),text:'x'.repeat(20000)})))`));
+check('reject collection count',()=>run(`!oeValid(Array.from({length:31},(_,i)=>({...r,id:'OE-'+i.toString(16).padStart(32,'0')})))`));
+check('strict envelope roundtrip',()=>run('JSON.stringify(oeDecode(JSON.parse(JSON.stringify(oeEnvelope([r])))))===JSON.stringify([r])'));
+check('reject extra envelope fields',()=>run(`reject(()=>oeDecode({...oeEnvelope([r]),code:'x'}))`));
+check('reject empty packet',()=>run('reject(()=>oeEnvelope([]))'));
+check('merge distinct resources without mutating input',()=>run('var original=[r],m=oeMerge(original,[r2]);m.added===1&&m.next.length===2&&original.length===1'));
+check('skip same ID and identical metadata',()=>run('oeMerge([r],[r]).duplicates===1'));
+check('skip identical content with another ID',()=>run('oeMerge([r],[oeMake(f,true)]).duplicates===1'));
+check('reject changed content with same ID',()=>run(`reject(()=>oeMerge([r],[{...r,text:'Khác'}]))`));
+check('Vietnamese unaccented search',()=>run(`oeSearch([r,r2],'hoc may').length===2&&oeSearch([r],'zzzz').length===0`));
+check('source and license preserved into knowledge',()=>run(`var k=oeKnowledge(r,[]);kbValid(k)&&k[0].parts[1].text===r.text&&k[0].parts[0].text.includes(r.license)&&k[0].parts[0].text.includes(r.credit)`));
+check('reject repeated copy to knowledge',()=>run('reject(()=>oeKnowledge(r,k))'));
+check('respect knowledge maximum',()=>run(`reject(()=>oeKnowledge(r,Array.from({length:20},(_,i)=>kbMake('T'+i,'','paste',[{loc:'p',text:'abc'}],'KB-test-'+i))))`));
+check('storage roundtrip',()=>run('oeWrite([r]);oeRead()[0].id===r.id'));
+check('invalid write preserves prior data',()=>run('reject(()=>oeWrite([r,r]))&&oeRead().length===1'));
+check('backup recognizes new key',()=>run(`v3Keys.includes(oeKey)&&v3Validate({format:'GA365-platform',version:1,data:{[oeKey]:JSON.stringify([r])}})[oeKey]===JSON.stringify([r])`));
+check('backup rejects invalid library',()=>run(`reject(()=>v3Validate({format:'GA365-platform',version:1,data:{[oeKey]:'{}'}}))`));
+check('old backup merge retains library',()=>run(`epRestorePlan({academyScores:'{"1":4}'},{[oeKey]:JSON.stringify([r])},'merge').target[oeKey]===JSON.stringify([r])`));
+check('registry 10 groups, 44 routes, all resolve',()=>run('oeRegistry().length===10&&oeRegistry().flatMap(g=>g.routes).length===49&&oeRegistry().every(g=>g.routes.every(r=>r.available))'));
+check('registry rejects arbitrary routes',()=>run(`!epRoute('eval')&&!oeRegistry().flatMap(g=>g.routes).some(r=>r.fn==='eval')`));
+check('three workspaces link library',()=>run(`Object.values(v3Menus).every(m=>m.some(x=>x[1]==='oeHub'))`));
+check('render escapes markup',()=>run(`var evil=oeMake({...f,title:'<img src=x onerror=alert(1)>',text:'<script>alert(1)</script>'},true);oeWrite([evil]);oeOpen(evil.id);app.innerHTML.includes('&lt;script&gt;')&&!app.innerHTML.includes('<script>')`));
+check('QA still passes',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
+(async()=>{
+ run(`oeWrite([r]);oeHub();oeEl('oePreview').isConnected=true;`);
+ await run(`oeImport({files:[{size:100,text:async()=>JSON.stringify(oeEnvelope([r2]))}]})`);
+ check('import preview does not write',()=>run('oePending!==null&&oeRead().length===1'));
+ check('import requires acknowledgement',()=>run(`oeEl('oeImportConsent').checked=false;oeCommit();oeRead().length===1`));
+ check('stale preview cannot overwrite',()=>run(`oeWrite([r,r2]);oeEl('oeImportConsent').checked=true;oeCommit();oeRead().length===2&&oeEl('oeStatus').textContent.includes('thay đổi')`));
+ run(`oeWrite([r]);oeHub();oeEl('oePreview').isConnected=true;`);
+ await run(`oeImport({files:[{size:100,text:async()=>JSON.stringify(oeEnvelope([r2]))}]})`);
+ check('approved import merges',()=>run(`oeEl('oeImportConsent').checked=true;oeCommit();oeRead().length===2&&oePending===null`));
+ check('shell includes new module and version',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'")&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./open-education.js'));
+ results.forEach((s,i)=>console.log(`${i+1}. PASS ${s}`));console.log('TOTAL',results.length);
+})().catch(e=>{console.error(e);process.exitCode=1});

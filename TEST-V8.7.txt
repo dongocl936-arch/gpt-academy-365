@@ -1,0 +1,95 @@
+GPT Academy 365 V8.7 — Báo cáo kiểm thử
+Node.js VM; DOM, Local AI và mạng giả lập. Không xác nhận GPU/trình duyệt/Supabase thực tế.
+
+TEST-V4.3.cjs: 22/22 PASS
+TEST-V4.4.cjs: 22/22 PASS
+TEST-V4.5.cjs: 33/33 PASS
+TEST-V5.0.cjs: 26/26 PASS
+TEST-V5.1.cjs: 29/29 PASS
+TEST-V5.2.cjs: 32/32 PASS
+TEST-V5.3.cjs: 34/34 PASS
+TEST-V5.4.cjs: 34/34 PASS
+TEST-V5.5.cjs: 44/44 PASS
+TEST-V6.0.cjs: 41/41 PASS
+TEST-V6.1.cjs: 30/30 PASS
+TEST-V6.2.cjs: 30/30 PASS
+TEST-V6.3.cjs: 31/31 PASS
+TEST-V6.4.cjs: 40/40 PASS
+TEST-V6.5.cjs: 40/40 PASS
+TEST-V7.0.cjs: 36/36 PASS
+TEST-V7.1.cjs: 28/28 PASS
+TEST-V7.2.cjs: 35/35 PASS
+TEST-V7.3.cjs: 36/36 PASS
+TEST-V7.4.cjs: 40/40 PASS
+TEST-V7.5.cjs: 43/43 PASS
+TEST-V7.6.cjs: 42/42 PASS
+TEST-V7.7.cjs: 37/37 PASS
+TEST-V7.8.cjs: 43/43 PASS
+TEST-V7.9.cjs: 44/44 PASS
+TEST-V8.0.cjs: 38/38 PASS
+TEST-V8.1.cjs: 47/47 PASS
+TEST-V8.2.cjs: 36/36 PASS
+TEST-V8.3.cjs: 49/49 PASS
+TEST-V8.4.cjs: 42/42 PASS
+TEST-V8.5.cjs: 49/49 PASS
+TEST-V8.6.cjs: 49/49 PASS
+TEST-V8.7.cjs: 54/54 PASS
+
+Tổng: 1236/1236 trong 33 bộ.
+65 JavaScript: node --check đạt; 61 script và 73 tài nguyên PWA tồn tại.
+
+1. PASS catalog unchanged
+2. PASS four routes
+3. PASS free research
+4. PASS free plan
+5. PASS free quiz
+6. PASS free combined
+7. PASS unknown task
+8. PASS invalid route
+9. PASS prototype route
+10. PASS extra key
+11. PASS invalid JSON
+12. PASS valid JSON
+13. PASS long answer
+14. PASS invalid grade
+15. PASS invalid minutes
+16. PASS invalid concept
+17. PASS invalid scope
+18. PASS permission required
+19. PASS combined permission required
+20. PASS built-in independent of corrupt private store
+21. PASS research only
+22. PASS lesson plan
+23. PASS quiz
+24. PASS combined
+25. PASS source verified
+26. PASS private read with consent
+27. PASS changed source
+28. PASS no matching source
+29. PASS review without memory
+30. PASS review selected memory only
+31. PASS invalid memory
+32. PASS oversize review
+33. PASS link in automation
+34. PASS hub default scopes
+35. PASS plan needs approval
+36. PASS approved plan applies only
+37. PASS run needs approval
+38. PASS run approved
+39. PASS export blocked until approved
+40. PASS export cancel
+41. PASS export approved
+42. PASS changed topic blocked
+43. PASS leave clears draft
+44. PASS QA
+45. PASS shell assets
+46. PASS AI consent required
+47. PASS AI plan no execution or memory
+48. PASS AI invalid response rejected
+49. PASS late model output discarded
+50. PASS review consent required
+51. PASS review includes selected memory only
+52. PASS memory selection clears advice
+53. PASS deleted memory during review rejected
+54. PASS private source export blocked after deletion
+TOTAL 54

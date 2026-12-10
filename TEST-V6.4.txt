@@ -1,0 +1,480 @@
+GPT Academy 365 V6.4 — kiểm thử Node.js với DOM/storage giả lập
+v22.16.0
+Các bộ cũ chỉ cập nhật kỳ vọng phiên bản/cache và số route hiện tại.
+=== TEST-V4.3.cjs
+1. PASS QA 9/9
+2. PASS new profile opt-in
+3. PASS calendar boundaries
+4. PASS first review
+5. PASS same-day pass
+6. PASS due pass
+7. PASS early pass keeps date
+8. PASS fail resets
+9. PASS max interval
+10. PASS invalid restore dates
+11. PASS mixed plan contains AI and Python
+12. PASS seven days budget and unique tasks
+13. PASS due before new, future not early
+14. PASS failed lesson prioritized
+15. PASS AI level filter
+16. PASS Python failed then unsolved, no AC
+17. PASS evidence distinct AC and no evidence
+18. PASS profile save, quiz record
+19. PASS backup accepts new key and old backups
+20. PASS backup rejects malformed profile
+21. PASS dashboard render
+22. PASS disable preserves scores
+=== TEST-V4.4.cjs
+1. PASS config permits publishable key only
+2. PASS reject https://evil.test sb_publis
+3. PASS reject https://abcdefghijklmnopqrst.supabase.co sb_secret
+4. PASS reject https://abcdefghijklmnopqrst.supabase.co eyJtoken
+5. PASS reject http://abcdefghijklmnopqrst.supabase.co sb_publis
+6. PASS escaping HTML
+7. PASS UUID rejects injection
+8. PASS empty text rejected
+9. PASS past due rejected
+10. PASS default hub no session
+11. PASS student UI join only and escaped room title
+12. PASS RPC auth and no caching
+13. PASS RPC allowlist
+14. PASS teacher UI create only
+15. PASS graded answer readonly and escaped
+16. PASS expired token reset
+17. PASS old QA unchanged
+18. PASS backup excludes cloud sessions
+19. PASS SW includes modules
+20. PASS SQL static RLS declarations
+21. PASS SQL static RPC definitions
+22. PASS SQL static privilege statements
+TOTAL 22
+=== TEST-V4.5.cjs
+1. PASS six valid presets
+2. PASS reject unknown fields and arbitrary tool
+3. PASS reject duplicate steps and missing review
+4. PASS reject review first or research late
+5. PASS require research for active scope
+6. PASS bounds on text and minutes
+7. PASS personal only retrieval with source id and location
+8. PASS builtin only does not include personal document
+9. PASS none scope excludes all RAG
+10. PASS no hit is explicit
+11. PASS step order maintained, review last
+12. PASS lesson plan durations sum exactly
+13. PASS notes opt in and excluded otherwise
+14. PASS Local AI prompt excludes notes without permission
+15. PASS progress requires opt-in
+16. PASS no profile fallback
+17. PASS profile plan read-only and seven dates
+18. PASS Python guide from Olympic
+19. PASS library save and read
+20. PASS invalid library duplicate or count
+21. PASS merge skips existing and adds fresh
+22. PASS invalid imported envelope rejected
+23. PASS backup includes valid library
+24. PASS backup rejects invalid library
+25. PASS hub and library escape HTML
+26. PASS review approval required
+27. PASS reviewed content accepted
+28. PASS Word export returns nonempty blob
+29. PASS menus and app shell
+30. PASS existing QA 9/9 and backup with library
+31. PASS visual step move preserves research and review
+32. PASS visual step add and remove
+33. PASS saving reviewed draft uses Teacher Studio
+TOTAL 33
+=== TEST-V5.0.cjs
+1. PASS 10 groups and unique routes
+2. PASS all routes resolve
+3. PASS all legacy workspace routes retained
+4. PASS Vietnamese search unaccented and casefold
+5. PASS combined words and scope
+6. PASS no arbitrary route or markup query
+7. PASS six guided paths, valid routes
+8. PASS dashboard renders
+9. PASS catalog results render
+10. PASS guided path renders
+11. PASS unknown route does not execute
+12. PASS inventory empty or valid
+13. PASS inventory catches malformed and unavailable
+14. PASS inventory never leaks content
+15. PASS data UI renders preview
+16. PASS restore merge preserves missing groups
+17. PASS restore replace previews removal
+18. PASS restore rejects invalid input
+19. PASS restore detects changed data
+20. PASS restore apply exact target
+21. PASS restore rollback after injected storage failure
+22. PASS new integrated QA 14/14
+23. PASS mobile guidance accurate
+24. PASS PWA manifest and cache version
+25. PASS all shell assets exist
+26. PASS old cloud config blank
+TOTAL 26 ROUTES 46
+=== TEST-V5.1.cjs
+1. PASS new registered tool and original 38 retained
+2. PASS 12 unique checklist items
+3. PASS default valid and no readiness
+4. PASS valid structured feedback
+5. PASS no extraneous personal field
+6. PASS invalid category rejected
+7. PASS invalid identifier rejected
+8. PASS issue and severity consistent
+9. PASS report and batch import
+10. PASS reject extra fields in batch
+11. PASS deduplicate within input
+12. PASS deduplicate across imports
+13. PASS conflicting duplicate rejected without mutation
+14. PASS limit 500 reports
+15. PASS reject invalid checklist keys and values
+16. PASS optional checklist not applicable
+17. PASS all applicable checks completed
+18. PASS one failed check prevents completion
+19. PASS summary excludes skipped outcome, counts blockers
+20. PASS summary rows never contain report ids
+21. PASS storage roundtrip
+22. PASS invalid stored pilot data fails without deletion
+23. PASS pilot backup validates valid and rejects invalid
+24. PASS merge old backup preserves pilot data
+25. PASS hub renders and shows voluntary no network
+26. PASS feedback form uses no free text fields
+27. PASS coordinator renders structured stats
+28. PASS V5.2 manifest and shell
+29. PASS 14 integration QA including pilot backup
+TOTAL 29
+=== TEST-V5.2.cjs
+1. PASS new tool registered and 39 previous routes retained
+2. PASS search and workspace navigation
+3. PASS valid paste source
+4. PASS extract exact source fragments with location
+5. PASS cloze answer reconstructs original
+6. PASS eight slides without fabricated source
+7. PASS script quotes and cites original
+8. PASS max six unique excerpts
+9. PASS empty and short source rejected
+10. PASS limit input 18000 and title length
+11. PASS long unbroken passage rejected not invented
+12. PASS all 60 built-in lessons have valid extractable source
+13. PASS personal source lookup and focus
+14. PASS missing source and focus rejected
+15. PASS SVG escaped markup, no external resources
+16. PASS two distinct diagram variants
+17. PASS wrapping does not lose words
+18. PASS text includes provenance
+19. PASS valid library and rejects duplicate ids
+20. PASS library limit
+21. PASS storage roundtrip
+22. PASS invalid library does not delete data
+23. PASS backup validation rejects corrupt library
+24. PASS old backup merge retains library
+25. PASS hub and library render
+26. PASS source display and reveal cards
+27. PASS approval required for export/save
+28. PASS approval returns current draft only
+29. PASS speech unsupported fails with useful message
+30. PASS PPTX DOCX XLSX blob construction
+31. PASS versioned shell contains module
+32. PASS 14 integration checks still pass
+TOTAL 32
+=== TEST-V5.3.cjs
+1. PASS 38 concept groups
+2. PASS normalization accents and punctuation
+3. PASS whole phrase matching, no substring
+4. PASS Vietnamese-English concept search
+5. PASS reverse English-Vietnamese retrieval
+6. PASS lexical mode does not expand concepts
+7. PASS DNS phrase retrieval
+8. PASS unknown query abstention
+9. PASS empty query abstention
+10. PASS scope personal only
+11. PASS scope built-in only
+12. PASS built-in type scope
+13. PASS combined corpus supports both sources
+14. PASS multiple documents
+15. PASS exact substring and citation location
+16. PASS chunking offsets cover long text
+17. PASS chunking long unbroken Unicode
+18. PASS duplicates removed
+19. PASS result limit and stable order
+20. PASS personal adapter compatibility
+21. PASS builtin adapter compatibility
+22. PASS Agent Builder source scope
+23. PASS Content Studio focus adapter
+24. PASS report includes exact source IDs and bodies
+25. PASS AI context bounded and only selected sources
+26. PASS hub renders
+27. PASS result UI escapes markup
+28. PASS stale question invalidates session
+29. PASS no results disables export and AI
+30. PASS storage unchanged by queries
+31. PASS cache and registry
+32. PASS QA 14 checks
+33. PASS mock Local AI invalid reference warning
+34. PASS mock Local AI discards stale response
+TOTAL 34
+=== TEST-V5.4.cjs
+1. PASS auto combined route
+2. PASS manual route overrides request
+3. PASS unrecognized request defaults to research
+4. PASS auto routing case and accents
+5. PASS all manual routes review last
+6. PASS invalid input rejects
+7. PASS personal source scope only
+8. PASS built-in scope excludes personal
+9. PASS none scope no search
+10. PASS per-task search and shared goal
+11. PASS duplicate sources reused across tasks
+12. PASS exact source content and location
+13. PASS bank access opt-in
+14. PASS progress access opt-in
+15. PASS missing source abstains for research
+16. PASS missing source flags draft
+17. PASS missing exam topic requests input
+18. PASS valid Olympic selection
+19. PASS study with no profile requests input
+20. PASS review last with explicit limitations
+21. PASS invalid reference detection
+22. PASS model prompt excludes progress and bank output
+23. PASS run does not persist
+24. PASS registered in both workspaces and catalog
+25. PASS hub renders and has consent controls
+26. PASS run renders output
+27. PASS reject save without approval
+28. PASS approved result saves
+29. PASS changed configuration blocks approval
+30. PASS Word bytes generated
+31. PASS invalidation clears session and approval
+32. PASS QA and shell
+33. PASS Local AI mocked bad reference and approval reset
+34. PASS stale model result discarded
+TOTAL 34
+=== TEST-V5.5.cjs
+1. PASS empty schema valid
+2. PASS sample schema valid
+3. PASS reject extraneous field
+4. PASS reject individual data fields
+5. PASS reject duplicate department label
+6. PASS reject duplicate plan slot
+7. PASS reject duplicate ID across types
+8. PASS reject unknown department
+9. PASS reject completed above planned
+10. PASS reject fractional, negative and out-of-range values
+11. PASS reject unknown resource type
+12. PASS reject duplicate resource title and type
+13. PASS reject overlong text and controls
+14. PASS reject over limit
+15. PASS add department
+16. PASS edit plan without duplicate
+17. PASS failed edit leaves input unchanged
+18. PASS prevent orphan deletion
+19. PASS delete plan retains other records
+20. PASS semester scope and weighted progress
+21. PASS department and grade filter
+22. PASS year without data has no rate
+23. PASS resource scope all semesters explicitly
+24. PASS invalid filter rejects
+25. PASS report draft and correct totals
+26. PASS spreadsheet rows retain numbers
+27. PASS Word and Excel blobs
+28. PASS JSON envelope roundtrip and strict format
+29. PASS local save and read
+30. PASS invalid write leaves previous value
+31. PASS backup validator recognizes key
+32. PASS backup rejects invalid register
+33. PASS old merge preserves register
+34. PASS render dashboard and actions
+35. PASS escape malicious text in UI
+36. PASS route and workspace registration
+37. PASS QA remains intact
+38. PASS PWA includes new module
+39. PASS edit UI persists progress
+40. PASS stale edit cannot overwrite newer record
+41. PASS blank completed field rejected
+42. PASS new UUID valid
+43. PASS confirmed import replaces local register
+44. PASS import detects concurrent local change
+TOTAL 44
+=== TEST-V6.0.cjs
+1. PASS empty library valid
+2. PASS requires explicit rights acknowledgement
+3. PASS new ID and schema
+4. PASS reject extra fields
+5. PASS reject array identifier
+6. PASS reject unsupported license
+7. PASS reject absent credit
+8. PASS reject absent source
+9. PASS reject absent change declaration
+10. PASS reject control characters
+11. PASS reject CR in incoming source
+12. PASS reject excessive length
+13. PASS reject duplicate ID
+14. PASS reject collection budget
+15. PASS reject collection count
+16. PASS strict envelope roundtrip
+17. PASS reject extra envelope fields
+18. PASS reject empty packet
+19. PASS merge distinct resources without mutating input
+20. PASS skip same ID and identical metadata
+21. PASS skip identical content with another ID
+22. PASS reject changed content with same ID
+23. PASS Vietnamese unaccented search
+24. PASS source and license preserved into knowledge
+25. PASS reject repeated copy to knowledge
+26. PASS respect knowledge maximum
+27. PASS storage roundtrip
+28. PASS invalid write preserves prior data
+29. PASS backup recognizes new key
+30. PASS backup rejects invalid library
+31. PASS old backup merge retains library
+32. PASS registry 10 groups, 44 routes, all resolve
+33. PASS registry rejects arbitrary routes
+34. PASS three workspaces link library
+35. PASS render escapes markup
+36. PASS QA still passes
+37. PASS import preview does not write
+38. PASS import requires acknowledgement
+39. PASS stale preview cannot overwrite
+40. PASS approved import merges
+41. PASS shell includes new module and version
+TOTAL 41
+=== TEST-V6.1.cjs
+1. PASS all 44 routes retained
+2. PASS five role views
+3. PASS default state
+4. PASS invalid role rejected
+5. PASS invalid route and duplicate stripped
+6. PASS favorite and recent limits
+7. PASS role filters not authorization
+8. PASS manager can find school management
+9. PASS Vietnamese search and group
+10. PASS no arbitrary route via search
+11. PASS role save and reload
+12. PASS role renders actual dashboard
+13. PASS favorite added and persisted
+14. PASS favorite toggle removed
+15. PASS invalid favorite no mutation
+16. PASS maximum favorite count
+17. PASS recent ordering and unique
+18. PASS recent limit and invalid route
+19. PASS open actual route records recent
+20. PASS route rejects arbitrary function
+21. PASS tool button accessibility
+22. PASS global search clears role filter
+23. PASS theme validated
+24. PASS dark and light persisted
+25. PASS preferences are separate from learning backup
+26. PASS clear preferences preserves scores
+27. PASS all integrated QA pass
+28. PASS semantic landmarks and skip link
+29. PASS responsive CSS, dark mode, reduced motion
+30. PASS PWA cache assets and version
+TOTAL 30
+=== TEST-V6.2.cjs
+1. PASS three allowlisted candidates
+2. PASS no engine loaded at startup
+3. PASS catalog still 44 routes
+4. PASS chat renders controls and legacy IDs
+5. PASS invalid mode rejected
+6. PASS invalid scope rejected
+7. PASS empty question rejected
+8. PASS oversized question rejected
+9. PASS personal scope explicit
+10. PASS sources appear in user data not system instructions
+11. PASS builtin scope excludes personal
+12. PASS missing evidence fails closed
+13. PASS quiz requires evidence
+14. PASS chat does not retrieve private data
+15. PASS source max count
+16. PASS history disabled by default
+17. PASS history restricted to same mode
+18. PASS grounded mode ignores history
+19. PASS citation checks
+20. PASS no GPU fallback
+21. PASS no GPU prevents download
+22. PASS stream request and concatenation
+23. PASS history not persisted
+24. PASS cancel requests interruption and does not save partial
+25. PASS stream error releases busy lock
+26. PASS busy prevents clear
+27. PASS clear removes context
+28. PASS unload clears model and lock
+29. PASS integrated checks pass
+30. PASS version shell intact
+TOTAL 30
+=== TEST-V6.3.cjs
+1. PASS 45 catalog tools resolve
+2. PASS student and teacher workspaces
+3. PASS all 60 lesson decks preserve full original body and detail
+4. PASS no nonexistent lesson
+5. PASS no unsupported input kind
+6. PASS source locations
+7. PASS library source exact
+8. PASS library deck retains eight slides
+9. PASS missing library source
+10. PASS voice filter rejects nonlocal and non-Vietnamese
+11. PASS rate allowlist
+12. PASS index boundary
+13. PASS selected lesson and UI
+14. PASS no autoplay
+15. PASS next slide and bounds
+16. PASS map selected source
+17. PASS flashcard answer and original source
+18. PASS next card resets answer
+19. PASS six local videos with guide
+20. PASS unknown tab rejected
+21. PASS text fallback with no speech API
+22. PASS no speech API fails safely
+23. PASS speak exact source with local voice and rate
+24. PASS stale audio callback ignored
+25. PASS voice revalidated before use
+26. PASS library source loaded and no lesson assessment
+27. PASS leave clears transient session
+28. PASS no new storage keys
+29. PASS all video assets present
+30. PASS service worker shell includes CSS and JS
+31. PASS integration QA remains 14/14
+TOTAL 31
+=== TEST-V6.4.cjs
+1. PASS 46 registered tools
+2. PASS student and teacher access
+3. PASS history schema
+4. PASS fingerprint changes when question answer changes
+5. PASS fingerprint changes on wording edit
+6. PASS statistics full and fraction
+7. PASS adaptive low score first
+8. PASS adaptive skip seen and scope
+9. PASS no eligible question
+10. PASS changed version does not inherit history
+11. PASS matrix count and points
+12. PASS matrix shortage
+13. PASS matrix missing goal
+14. PASS matrix duplicate rejects
+15. PASS matrix invalid decimal cents
+16. PASS matrix invalid level
+17. PASS matrix invalid type
+18. PASS matrix wrong total blocks forms
+19. PASS forms exact same question set and points
+20. PASS shuffle preserves correct answer
+21. PASS tf4 scoring partial
+22. PASS short unicode
+23. PASS draft exact source and restoration
+24. PASS draft dedupe and provenance
+25. PASS invalid draft rejected
+26. PASS rubric weighted result
+27. PASS rubric invalid total
+28. PASS rubric invalid level
+29. PASS history backup
+30. PASS invalid history backup rejects
+31. PASS old backup merge retains history
+32. PASS practice UI and duplicate submission protection
+33. PASS practice next no repeats
+34. PASS blank answer rejected
+35. PASS matrix UI preview and approval guard
+36. PASS matrix remove invalidates forms
+37. PASS draft approval guard
+38. PASS Excel and Word blobs
+39. PASS QA 14/14
+40. PASS cache and manifest
+TOTAL 40
+
+Tổng: 448 kiểm thử (40 mới, 408 hồi quy). Cú pháp JS và inline, tài nguyên shell: đạt. Chưa kiểm thử trình duyệt, Office, GPU hoặc máy chủ thật.

@@ -1,0 +1,48 @@
+V6.3: 31 kiểm thử mới + 377 hồi quy = 408. Node.js, DOM và speechSynthesis giả lập. Không xác nhận giọng thật, phát video hoặc trình duyệt thật. Các điều kiện phiên bản/số tuyến cũ đã cập nhật.
+
+1. PASS 45 catalog tools resolve
+2. PASS student and teacher workspaces
+3. PASS all 60 lesson decks preserve full original body and detail
+4. PASS no nonexistent lesson
+5. PASS no unsupported input kind
+6. PASS source locations
+7. PASS library source exact
+8. PASS library deck retains eight slides
+9. PASS missing library source
+10. PASS voice filter rejects nonlocal and non-Vietnamese
+11. PASS rate allowlist
+12. PASS index boundary
+13. PASS selected lesson and UI
+14. PASS no autoplay
+15. PASS next slide and bounds
+16. PASS map selected source
+17. PASS flashcard answer and original source
+18. PASS next card resets answer
+19. PASS six local videos with guide
+20. PASS unknown tab rejected
+21. PASS text fallback with no speech API
+22. PASS no speech API fails safely
+23. PASS speak exact source with local voice and rate
+24. PASS stale audio callback ignored
+25. PASS voice revalidated before use
+26. PASS library source loaded and no lesson assessment
+27. PASS leave clears transient session
+28. PASS no new storage keys
+29. PASS all video assets present
+30. PASS service worker shell includes CSS and JS
+31. PASS integration QA remains 14/14
+TOTAL 31
+
+HỒI QUY
+TEST-V4.3.cjs: 22. PASS disable preserves scores
+TEST-V4.4.cjs: TOTAL 22
+TEST-V4.5.cjs: TOTAL 33
+TEST-V5.0.cjs: TOTAL 26 ROUTES 45
+TEST-V5.1.cjs: TOTAL 29
+TEST-V5.2.cjs: TOTAL 32
+TEST-V5.3.cjs: TOTAL 34
+TEST-V5.4.cjs: TOTAL 34
+TEST-V5.5.cjs: TOTAL 44
+TEST-V6.0.cjs: TOTAL 41
+TEST-V6.1.cjs: TOTAL 30
+TEST-V6.2.cjs: TOTAL 30

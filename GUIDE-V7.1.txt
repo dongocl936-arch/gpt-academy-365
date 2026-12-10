@@ -1,0 +1,19 @@
+GPT ACADEMY 365 V7.1 — PERFORMANCE & STABILITY (FREE PILOT)
+1. Cập nhật
+Sao lưu JSON từ phiên bản hiện tại, giải nén gói V7.1 vào máy và tải các tệp lên kho GitHub Pages thử nghiệm. Giữ cloud-config.js hiện có nếu đã cấu hình Supabase; không lưu secret key trên kho. Không xóa dữ liệu trang web để cập nhật. Sau khi triển khai, chọn Kiểm tra hệ thống → Kiểm tra cập nhật PWA, lưu công việc và đóng toàn bộ tab/PWA cũ khi có bản chờ. Mở lại và xác nhận tiêu đề V7.1. Kiểm tra bằng dữ liệu giả lập trước khi thay bản chính.
+
+2. RAG
+Tái sử dụng token, tần suất từ, từ khóa tiêu đề, khái niệm và văn bản chuẩn hóa của học liệu tích hợp trong WeakMap, kiểm tra nội dung nếu thay đổi; không giữ cache tiền xử lý cho tài liệu cá nhân. Tần suất tài liệu và điểm BM25 vẫn được tính theo phạm vi truy vấn hiện tại. Loại đoạn trùng bằng tập hợp. Không thay đổi cách xếp hạng. Không có mô hình embedding mới, không gọi API. Kết quả 160 lượt truy xuất của bộ thử so khớp ID/thứ tự/điểm với V7.0. Đo thời gian chỉ là phép đo logic Node.js, không phải tải trang/GPU/điện thoại; cache bổ sung có chi phí bộ nhớ, chưa đo RAM.
+
+3. Đọc văn bản
+Mở Học sinh → Multimedia Learning → Nghe và đọc. Chọn giọng tiếng Việt được trình duyệt báo localService=true. Bản mới lắng nghe voiceschanged khi API hỗ trợ, giữ lựa chọn giọng khi danh sách đổi, đọc lần lượt các đoạn tối đa 220 đơn vị UTF-16 (không cắt đôi surrogate pair), báo tiến độ đoạn, hủy đoạn sau khi bấm Dừng hoặc rời bài. Trình duyệt không hỗ trợ sự kiện vẫn có nút Làm mới giọng. Đây là biện pháp giảm lỗi văn bản dài, không bảo đảm tất cả thiết bị đọc được.
+Android: mở website trực tiếp trong Chrome thay vì trình duyệt Zalo, kiểm tra giọng tiếng Việt trong cài đặt chuyển văn bản thành giọng nói của hệ thống, bấm Làm mới giọng và thử đọc một slide. iPhone: mở trực tiếp Safari, kiểm tra cài đặt giọng nói tiếng Việt của thiết bị. Windows: mở Chrome/Edge và kiểm tra gói ngôn ngữ/giọng nói hệ thống. Tên mục cài đặt khác nhau theo phiên bản. Nếu vẫn không tìm thấy giọng cục bộ, dùng văn bản thay thế. Không tự chuyển sang giọng trực tuyến. Content Studio được sửa sự kiện đọc cũ; chia đoạn chỉ áp dụng Multimedia Learning.
+
+4. Local AI và PWA
+Giảm tần suất cập nhật bản nháp streaming (tối đa khoảng một lần mỗi 80 ms, bản cuối giữ nguyên); yêu cầu dừng phiên Chat Studio khi điều hướng qua bộ công cụ. Mô hình vẫn cần người dùng giải phóng thủ công; không thay đổi mô hình, WebLLM hoặc giới hạn token. Không đảm bảo ngắt ngay nếu bộ chạy chưa trả quyền điều khiển. PWA bỏ một bản HTML trùng trong precache, khóa yêu cầu kiểm tra cập nhật đồng thời, thông báo trạng thái đang cài/chờ kích hoạt. Không ép tải lại hay tự xóa dữ liệu. Cache thiếu vẫn có thể cần Internet; video/CDN/mô hình không đảm bảo chạy ngoại tuyến.
+
+5. Kiểm tra trên thiết bị thật
+Kiểm tra mở trang, phiên bản, 48 tuyến công cụ quan trọng; thử đọc một slide, đọc cả bài, dừng giữa chừng, đổi giọng và đổi trang; thử mất mạng sau khi tải shell, cập nhật khi còn tab cũ; thử Local AI nếu có WebGPU, giải phóng mô hình sau sử dụng. Sao lưu và thử khôi phục dữ liệu giả lập. Không nhập dữ liệu cá nhân học sinh, hồ sơ mật, không tổ chức thi chính thức. Chưa kiểm thử trình duyệt/GPU/Supabase thật và chưa kiểm định bảo mật toàn diện.
+
+6. Kiểm thử Node.js
+Chạy node TEST-V7.1.cjs, hoặc từng TEST-*.cjs. 28 kiểm thử mới + 524 kiểm thử hồi quy. Bộ test cũ thay điều kiện nhận diện phiên bản; test Multimedia xác nhận ghép đủ văn bản từ chuỗi đoạn thay vì đòi một utterance duy nhất. Báo cáo TEST-V7.1.txt. Đây là bản thử nghiệm, không phải xác nhận phát hành ổn định.

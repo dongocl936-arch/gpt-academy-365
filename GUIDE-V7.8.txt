@@ -1,0 +1,15 @@
+GPT Academy 365 V7.8 — AI Teaching Intelligence / Teaching Copilot
+Free Pilot — nâng cấp từ V7.7. Giữ 49 công cụ, 10 phân hệ.
+
+Mở Giáo viên → Trợ lý giáo viên → Teaching Copilot V7.8 (hoặc tìm Teaching Copilot trong tìm kiếm toàn hệ thống).
+1. Chọn chủ đề, yêu cầu cần đạt, khối 10–12 và thời lượng 15–180 phút.
+2. Chọn khám phá có hướng dẫn, thực hành có hướng dẫn hoặc hợp tác theo nhóm.
+3. Chọn giáo trình AI hoặc kho tri thức cá nhân; chỉ đọc kho cá nhân nếu xác nhận quyền.
+4. Có thể bỏ trống số liệu hoặc nhập số lượt thử (1–200) và số lượt đạt (0–số lượt thử). Chỉ dùng số liệu giả lập, không nhập dữ liệu định danh.
+5. Tạo hồ sơ: 4 hoạt động, đoạn nguồn và ý chính, 3 mức hỗ trợ tự chọn, câu hỏi điền khuyết theo nguồn, rubric 4 tiêu chí tổng 100%, phản hồi tổng hợp và cảnh báo. Nếu nguồn không đủ hoặc không tạo được câu hỏi, bổ sung thủ công.
+6. Rà soát nguồn, mục tiêu, thời lượng, phương pháp và rubric. Xác nhận trước khi xuất Word/PPTX hoặc lưu. PPTX là 8 slide học liệu trích xuất, không phải toàn bộ hồ sơ Word. Word là bản nháp tổng hợp.
+7. Lưu Teacher Studio cần xác nhận riêng; không tạo khóa localStorage mới, không ghi đè hồ sơ, chặn trùng nội dung, giới hạn mới khi lưu 1000 mục và 2 triệu ký tự. Hồ sơ gồm cả nguồn và số liệu nếu nhập. Bản sao hệ thống kế thừa bao gồm Teacher Studio; có thể dùng bản sao mã hóa V7.2. Dữ liệu đang hoạt động không mã hóa.
+8. Chuẩn bị yêu cầu Local AI chỉ điền chủ đề, phương pháp, khối, thời lượng vào Chat Studio; không tự gửi, không mang điểm, mục tiêu riêng, nguồn, lịch sử hoặc bộ nhớ. Rời Copilot sẽ mất bản nháp RAM, vì vậy xuất/lưu trước nếu cần.
+
+Triển khai: sao lưu trước, giải nén toàn bộ vào repo thử nghiệm GitHub Pages, giữ cloud-config.js đã cấu hình, đóng các tab ứng dụng cũ và mở lại sau triển khai. Không xóa dữ liệu trang web.
+Giới hạn: khung sư phạm theo quy tắc, không phải giáo án đã kiểm chứng hoặc phù hợp chương trình chính thức; rubric dùng mô tả chung cần cụ thể hóa; số liệu tự nhập chỉ là tỷ lệ lượt đạt, không đo hiệu quả giáo viên hoặc năng lực cá nhân. Không tự chấm điểm, phân nhóm học sinh, không tự gửi dữ liệu, chưa kiểm thử GPU/trình duyệt thật và chưa kiểm định bảo mật độc lập. Không dùng hồ sơ học sinh thật.

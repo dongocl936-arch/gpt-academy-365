@@ -1,0 +1,45 @@
+V7.8: 43 kiểm thử mới Node.js VM/DOM giả lập; 785 kiểm thử hồi quy đã đạt. Điều kiện phiên bản trong kiểm thử cũ cập nhật. Xuất tài liệu kiểm tra Blob, không mở Word/PowerPoint thực tế. Chưa kiểm thử GPU, trình duyệt thật, kiểm định bảo mật hoặc triển khai GitHub.
+1. PASS draft includes goal
+2. PASS 4 activities
+3. PASS all durations 15–180 conserved
+4. PASS three methods differ
+5. PASS three support paths
+6. PASS rubric weights total 100
+7. PASS five rubric levels
+8. PASS no rubric score assigned
+9. PASS no aggregate data no inference
+10. PASS aggregate calculation
+11. PASS zero valid
+12. PASS full valid
+13. PASS 8 slides
+14. PASS source retained exactly
+15. PASS answer source retained
+16. PASS pure build no writes
+17. PASS invalid method
+18. PASS prototype method
+19. PASS partial aggregate
+20. PASS overcount
+21. PASS fractional
+22. PASS zero denominator
+23. PASS too many
+24. PASS private source without approval
+25. PASS extra property
+26. PASS teacher entry
+27. PASS copilot renders
+28. PASS UI draft
+29. PASS unapproved draft
+30. PASS unapproved save blocked
+31. PASS approved word and slides blob
+32. PASS tampered output blocked
+33. PASS changed input blocked
+34. PASS declined save no write
+35. PASS approved save
+36. PASS duplicate save blocked
+37. PASS backup validator accepts portfolio
+38. PASS duplicate across sessions blocked
+39. PASS AI prompt only configured topic not source, goal or stats; no request
+40. PASS navigation clears draft
+41. PASS reset removes approval
+42. PASS 49 routes QA
+43. PASS PWA assets
+TOTAL 43

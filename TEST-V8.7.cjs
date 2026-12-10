@@ -1,0 +1,71 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',value:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,btoa,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context),results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+function reject(name,s){check(name,()=>{assert.throws(()=>run(s));return true})}
+async function rejectAsync(name,s){await assert.rejects(run(s));results.push(name);}
+run(`var sample=[{id:'KB-demo',title:'RAG và AI',category:'Chủ đề',type:'paste',parts:[{loc:'Đoạn 1',text:'RAG là truy xuất tăng cường. AI tạo sinh sử dụng tài liệu để hỗ trợ trả lời.'},{loc:'Đoạn 2',text:'RAG và mô hình ngôn ngữ lớn có thể hỗ trợ học tập.'}]}];var aR=akRows('personal',sample);var aiConcept=irConcepts.findIndex(a=>a[0]==='ai'),ragConcept=irConcepts.findIndex(a=>a[0]==='rag');`);
+run(`var av={topic:'RAG',goal:'Giải thích RAG',grade:12,minutes:45,scope:'builtin',concept:-1,allowPersonal:false,route:'both'}; var sample=[{id:'KB-demo',title:'RAG và AI',category:'Chủ đề',type:'paste',parts:[{loc:'Đoạn 1',text:'RAG là truy xuất tăng cường. AI tạo sinh sử dụng tài liệu để hỗ trợ trả lời.'},{loc:'Đoạn 2',text:'RAG và mô hình ngôn ngữ lớn có thể hỗ trợ học tập.'}]}];`);
+check('catalog unchanged',()=>run('epRoutes.length===49&&epGroups.length===10'));
+check('four routes',()=>run('Object.keys(aaRoutes).length===4&&Object.values(aaRoutes).every(a=>a.length<=4&&a[0]==="source"&&a.at(-1)==="review")'));
+check('free research',()=>run('aaFree("tra cứu RAG")==="research"'));
+check('free plan',()=>run('aaFree("Soạn bài AI")==="lesson"'));
+check('free quiz',()=>run('aaFree("Câu hỏi AI")==="assessment"'));
+check('free combined',()=>run('aaFree("Soạn bài và câu hỏi")==="both"'));
+reject('unknown task','aaFree("xyz")');
+reject('invalid route','aaParse(\'{"route":"shell"}\')');
+reject('prototype route','aaParse(\'{"route":"constructor"}\')');
+reject('extra key','aaParse(\'{"route":"lesson","allowPersonal":true}\')');
+reject('invalid JSON','aaParse("not JSON")');
+check('valid JSON',()=>run('aaParse(\'{"route":"both"}\')==="both"'));
+reject('long answer','aaParse("x".repeat(201))');
+reject('invalid grade','aaInput({...av,grade:9})');
+reject('invalid minutes','aaInput({...av,minutes:181})');
+reject('invalid concept','aaInput({...av,concept:38})');
+reject('invalid scope','aaInput({...av,scope:"remote"})');
+reject('permission required','aaInput({...av,scope:"personal"})');
+reject('combined permission required','aaInput({...av,scope:"both"})');
+check('built-in independent of corrupt private store',()=>run('localStorage.setItem(kbKey,"bad");aaRun(av).hits.length>0'));
+check('research only',()=>run('var ar=aaRun({...av,route:"research"});ar.ok&&ar.steps.length===2&&ar.checks.length===1'));
+check('lesson plan',()=>run('var al=aaRun({...av,route:"lesson"});al.ok&&al.text.includes("Khởi động")&&!al.text.includes("Đáp án:")'));
+check('quiz',()=>run('var aq=aaRun({...av,route:"assessment"});aq.ok&&aq.text.includes("Đáp án:")&&!aq.text.includes("Khởi động:")'));
+check('combined',()=>run('var ab=aaRun(av);ab.ok&&ab.hits.length<=3&&ab.text.includes("Đáp án:")&&ab.text.includes("Khởi động:")'));
+check('source verified',()=>run('aaFresh(ab)'));
+check('private read with consent',()=>run('kbWrite(sample);var apv=aaRun({...av,scope:"personal",allowPersonal:true});apv.ok&&apv.hits.every(h=>h.kind==="personal")'));
+check('changed source',()=>run('kbWrite([]);!aaFresh(apv)'));
+reject('no matching source','aaRun({...av,scope:"personal",allowPersonal:true})');
+check('review without memory',()=>run('JSON.parse(aaReviewPack(ab,null)).memory===null'));
+check('review selected memory only',()=>run('var amx=amMake("Mục tiêu","Ví dụ","Học RAG");amWrite([amx]);var pp=JSON.parse(aaReviewPack(ab,amx));pp.memory.text==="Học RAG"&&!Object.hasOwn(pp.memory,"id")&&!Object.hasOwn(pp,"history")'));
+reject('invalid memory','aaReviewPack(ab,{text:"x"})');
+reject('oversize review','aaReviewPack({text:"x".repeat(16001)},null)');
+check('link in automation',()=>run('auHub();app.innerHTML.includes("aaHub()")'));
+check('hub default scopes',()=>run('aaHub();app.innerHTML.includes(\'value="builtin"\')&&app.innerHTML.includes("aaRunApprove")'));
+run(`aaEl('aaTopic').value='RAG';aaEl('aaGoal').value='Giải thích';aaEl('aaGrade').value='12';aaEl('aaMinutes').value='45';aaEl('aaScope').value='builtin';aaEl('aaConcept').value='-1';aaEl('aaRoute').value='both';aaEl('aaRequest').value='Soạn bài AI';`);
+check('plan needs approval',()=>run('aaSuggestFree();aaApply();aaEl("aaRoute").value==="both"'));
+check('approved plan applies only',()=>run('aaEl("aaPlanApprove").checked=true;aaApply();aaEl("aaRoute").value==="lesson"&&aaDraft===null'));
+check('run needs approval',()=>run('aaExecute();aaDraft===null'));
+check('run approved',()=>run('aaEl("aaRunApprove").checked=true;aaExecute();aaDraft.ok&&aaEl("aaOut").value===aaDraft.text'));
+check('export blocked until approved',()=>run('var aaExports=[];sxDownload=(n,b)=>aaExports.push({n,b});aaExport();aaExports.length===0'));
+check('export cancel',()=>run('aaEl("aaApprove").checked=true;confirm=()=>false;aaExport();aaExports.length===0'));
+check('export approved',()=>run('confirm=()=>true;aaExport();aaExports.length===1&&aaExports[0].b instanceof Blob'));
+check('changed topic blocked',()=>run('aaEl("aaTopic").value="AI";aaExport();aaExports.length===1'));
+check('leave clears draft',()=>run('ecoStop();aaDraft===null&&aaProposal===null&&aaAdvice===""'));
+check('QA',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
+check('shell assets',()=>html.includes('src="advanced-agents.js"')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("'./advanced-agents.js'")&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0'));
+(async()=>{
+run(`aaHub();aaEl('aaRequest').value='Tạo câu hỏi';var mockMessages=[];localEngine={chat:{completions:{create:async o=>{mockMessages.push(o.messages);return (async function*(){yield {choices:[{delta:{content:'{"route":"assessment"}'}}]};})();}}}};localBusy=false;confirm=()=>false;`);
+await run('aaModel("plan")');check('AI consent required',()=>run('mockMessages.length===0'));
+run('confirm=()=>true');await run('aaModel("plan")');check('AI plan no execution or memory',()=>run('aaProposal.route==="assessment"&&aaDraft===null&&mockMessages.length===1&&Object.keys(JSON.parse(mockMessages[0][1].content)).join() === "request"'));
+run(`localEngine.chat.completions.create=async()=> (async function*(){yield {choices:[{delta:{content:'{"route":"shell"}'}}]};})();`);await run('aaModel("plan")');check('AI invalid response rejected',()=>run('aaProposal===null&&!localBusy'));
+run(`localEngine.chat.completions.create=async()=> (async function*(){aaLeave();yield {choices:[{delta:{content:'{"route":"lesson"}'}}]};})();`);await run('aaModel("plan")');check('late model output discarded',()=>run('aaProposal===null&&!localBusy'));
+run(`aaHub();aaEl('aaTopic').value='RAG';aaEl('aaGoal').value='Giải thích';aaEl('aaGrade').value='12';aaEl('aaMinutes').value='45';aaEl('aaScope').value='builtin';aaEl('aaConcept').value='-1';aaEl('aaRoute').value='both';aaEl('aaPersonal').checked=false;aaEl('aaRunApprove').checked=true;aaExecute();aaEl('aaMemory').value=amx.id;localEngine.chat.completions.create=async o=>{mockMessages.push(o.messages);return (async function*(){yield {choices:[{delta:{content:'Rà soát nguồn.'}}]};})();};confirm=()=>false;`);
+await run('aaModel("review")');check('review consent required',()=>run('mockMessages.length===1&&aaAdvice===""'));
+run('confirm=()=>true');await run('aaModel("review")');check('review includes selected memory only',()=>run('var revPayload=JSON.parse(mockMessages.at(-1)[1].content);revPayload.memory.text==="Học RAG"&&Object.keys(revPayload).sort().join() === "draft,memory"&&aaAdvice==="Rà soát nguồn."&&!aaEl("aaApprove").checked'));
+check('memory selection clears advice',()=>run('aaMemoryChange();aaAdvice===""&&!aaEl("aaApprove").checked'));
+run(`aaEl('aaMemory').value=amx.id;localEngine.chat.completions.create=async()=> (async function*(){amWrite([]);yield {choices:[{delta:{content:'Góp ý cũ'}}]};})();`);await run('aaModel("review")');check('deleted memory during review rejected',()=>run('aaAdvice===""&&!localBusy'));
+check('private source export blocked after deletion',()=>run('kbWrite(sample);aaEl("aaScope").value="personal";aaEl("aaPersonal").checked=true;aaEl("aaRunApprove").checked=true;aaExecute();aaEl("aaApprove").checked=true;kbWrite([]);var beforeExports=aaExports.length;aaExport();aaExports.length===beforeExports&&aaEl("aaStatus").textContent.includes("thay đổi")'));
+results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);
+})().catch(e=>{console.error(e);process.exitCode=1});

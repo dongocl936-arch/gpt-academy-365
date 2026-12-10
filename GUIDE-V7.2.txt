@@ -1,0 +1,22 @@
+GPT ACADEMY 365 V7.2 — SECURITY & PRIVACY (FREE PILOT)
+
+1. Cập nhật
+Từ bản đang sử dụng, sao lưu dữ liệu trước. Giải nén V7.2, tải các tệp vào kho GitHub Pages thử nghiệm. Giữ cloud-config.js đã cấu hình (chỉ khóa công khai, không secret key). Lưu công việc và đóng mọi tab/PWA cũ sau khi bản mới triển khai. Không xóa dữ liệu trang web để ép cập nhật. Xác nhận tiêu đề V7.2.
+
+2. Sao lưu mã hóa
+Mở Security Center → Quản lý dữ liệu (hoặc Trung tâm dữ liệu → Sao lưu mã hóa / khôi phục có xem trước). Trong mục Bản sao mã hóa, nhập mật khẩu riêng dài, khó đoán từ 12 đến 128 đơn vị UTF-16; nhập lại và tải tệp GA365-v72-encrypted.json. Không dùng mật khẩu tài khoản hoặc thông tin cá nhân. Giữ tệp và mật khẩu riêng biệt. Không có chức năng lấy lại mật khẩu. Không xóa bản sao cũ trước khi thử khôi phục thành công. Bản sao JSON thường vẫn có, nhưng không mã hóa. Bản sao thô cũ chỉ dùng phục hồi thủ công và không đảm bảo nhập được.
+
+3. Khôi phục
+Mở Quản lý dữ liệu → Xem trước khôi phục. Chọn chế độ giữ nhóm không có trong tệp (mặc định) hoặc thay thế toàn bộ. Chế độ giữ nhóm không trộn từng bản ghi; nhóm xuất hiện trong tệp sẽ thay thế nguyên nhóm. Nhập mật khẩu trước khi chọn tệp mã hóa; để trống nếu JSON cũ. Trường mật khẩu được xóa sau khi bắt đầu đọc. Đối chiếu nhóm thêm, thay thế, xóa. Sao lưu trước, đóng tab khác, đánh dấu xác nhận rồi áp dụng. Nếu dữ liệu thay đổi từ lúc xem trước, chọn lại tệp. Nếu sai mật khẩu hoặc tệp đã bị sửa, hệ thống không tạo kế hoạch khôi phục. Không có tính nguyên tử giữa các tab; hoàn tác khi lỗi lưu trữ chỉ là nỗ lực tốt nhất. Không dùng tệp của nguồn không tin cậy.
+
+4. Định dạng và giới hạn
+Mã hóa bằng Web Crypto trên thiết bị, AES-GCM khóa 256 bit, tag 128 bit, IV ngẫu nhiên 12 byte; PBKDF2-SHA256 600.000 vòng, salt ngẫu nhiên 16 byte. AAD cố định định danh phiên bản và bộ tham số; chỉ chấp nhận đúng bộ tham số, kích thước, trường và Base64 chuẩn. Mỗi lần xuất dùng salt và IV mới. Tệp JSON GA365-encrypted v1 chứa format, version, kdf, iterations, cipher, salt, iv, ciphertext (Base64 gồm tag); không chứa mật khẩu, khóa hay dữ liệu gốc. Kiểm tra cấu trúc GA365-platform v1 trước mã hóa và sau giải mã; không khôi phục trực tiếp. Tối đa 10.000.000 byte dữ liệu JSON trước mã hóa; tệp mã hóa tối đa 14.000.000 byte. Cần HTTPS hoặc ngữ cảnh an toàn có Web Crypto. Nếu không có thì chức năng mã hóa không hoạt động; không tự chuyển sang xuất bản thường. Mật khẩu yếu vẫn có thể bị dò ngoại tuyến, PBKDF2 chỉ làm tăng chi phí dò. Dung lượng, tốc độ KDF và lưu trữ phụ thuộc thiết bị.
+
+5. Kiểm soát nguồn Local AI
+Chat Studio (hỏi theo nguồn/tạo câu hỏi), Intelligent RAG và Knowledge Studio hiển thị nội dung tối đa ba đoạn trước khi chuyển vào mô hình; cảnh báo mẫu chỉ dẫn đáng chú ý tiếng Việt/Anh. Có thể từ chối. Không sửa văn bản gốc. Bộ dò theo mẫu có thể báo nhầm (ví dụ bài học về prompt injection) hoặc bỏ sót; không phải cơ chế chống prompt injection hoặc kiểm duyệt đáng tin cậy. Các luồng Agent Builder, Teaching Assistant, Orchestrator khác vẫn dùng xác nhận trước đây, chưa được nâng cấp bộ dò. Không gửi dữ liệu riêng tư; kiểm chứng nội dung AI. Mô hình và thư viện bên ngoài vẫn cần tải về; không coi tính cục bộ là chứng nhận an toàn tuyệt đối.
+
+6. Ranh giới quyền riêng tư
+Mã hóa chỉ áp dụng cho tệp sao lưu xuất ra. Dữ liệu đang sử dụng trong localStorage vẫn không mã hóa; mật khẩu không lưu vào kho, nhưng không bảo đảm xóa sạch bộ nhớ JavaScript. Không bảo vệ trước mã JavaScript độc hại, extension, thiết bị bị chiếm quyền hoặc người có quyền truy cập trình duyệt. Phần Supabase tùy chọn, phiên đăng nhập, dữ liệu máy chủ, trọng số mô hình, tệp gốc, hội thoại tạm và tùy chọn UI riêng không nằm trong bản sao. Không có phân quyền cấp trường hay kiểm định bảo mật toàn diện. Không đưa dữ liệu thật học sinh, hồ sơ mật hoặc bài thi chính thức vào bản thử nghiệm.
+
+7. Kiểm thử
+Chạy node TEST-V7.2.cjs và từng TEST-*.cjs. Web Crypto thật của Node.js được dùng cho phép mã hóa/giải mã, giao diện và lưu trữ mô phỏng. Chưa kiểm thử tốc độ PBKDF2 trên thiết bị di động, trình duyệt thật, Supabase, hoặc chống XSS/prompt injection toàn diện. Kiểm tra với dữ liệu giả lập trước khi triển khai thực tế. Bản này giữ nguyên 48 công cụ và các khóa dữ liệu.

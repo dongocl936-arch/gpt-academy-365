@@ -1,0 +1,56 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context);const results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+
+const throws=s=>{try{run(s);return false}catch{return true}};
+check('45 catalog tools resolve',()=>run(`epRoutes.length===49&&epRoute('mmHub')&&epRoutes.every(r=>typeof globalThis[r.fn]==='function')`));
+check('student and teacher workspaces',()=>run(`v3Menus.student.some(x=>x[1]==='mmHub')&&v3Menus.teacher.some(x=>x[1]==='mmHub')`));
+check('all 60 lesson decks preserve full original body and detail',()=>run(`lessons.every(l=>{const d=mmBuild('lesson',l.id);return d.facts.map(f=>f.text).join('\\n')===[l.body,...l.detail].filter(x=>typeof x==='string'&&x.trim()).join('\\n')&&d.slides.length===d.facts.length+2&&d.cards.length===d.facts.length&&d.video===Math.ceil(l.id/10)})`));
+check('no nonexistent lesson',()=>throws(`mmBuild('lesson',61)`));
+check('no unsupported input kind',()=>throws(`mmBuild('url','https://example.com')`));
+check('source locations',()=>run(`mmBuild('lesson',1).facts.every((f,i)=>f.ref==='S'+(i+1)&&f.loc.length>0)`));
+run(`var sample={...csPaste('Tài liệu thử','DNS phân giải tên miền thành địa chỉ IP. Mạng máy tính kết nối các thiết bị.'),id:'CS-'+crypto.randomUUID(),date:new Date().toISOString()};csWrite([sample]);var libraryDeck=mmBuild('library',sample.id)`);
+check('library source exact',()=>run(`libraryDeck.source===sample.source&&libraryDeck.facts.every(f=>sample.parts.some(p=>p.loc===f.loc&&p.text.includes(f.text)))`));
+check('library deck retains eight slides',()=>run(`libraryDeck.slides.length===8&&libraryDeck.video===null`));
+check('missing library source',()=>throws(`mmBuild('library','missing')`));
+check('voice filter rejects nonlocal and non-Vietnamese',()=>run(`mmVoiceList([{localService:true,lang:'vi-VN'},{localService:false,lang:'vi-VN'},{lang:'vi'},{localService:true,lang:'en-US'}]).length===1`));
+check('rate allowlist',()=>run(`mmRate('1.25')===1.25&&mmRate(100)===.9&&mmRate(NaN)===.9`));
+check('index boundary',()=>run(`mmIndex(-1,3)===null&&mmIndex(3,3)===null&&mmIndex(.5,3)===null&&mmIndex(0,3)===0`));
+run(`mmHub(12)`);
+check('selected lesson and UI',()=>run(`mmSession.data.id===12&&mmSession.page===0&&app.innerHTML.includes('mmRoot')&&mmEl('mmStage').innerHTML.includes('Slide 1/')`));
+check('no autoplay',()=>run(`mmEl('mmStage').innerHTML.indexOf('autoplay')===-1`));
+run(`mmMove(1);mmMove(-1)`);
+check('next slide and bounds',()=>run(`mmSession.page===1&&mmEl('mmStage').innerHTML.includes('Slide 2/')`));
+run(`mmSetTab('map');mmNode(1);mmNode(999)`);
+check('map selected source',()=>run(`mmSession.node===1&&mmEl('mmStage').innerHTML.includes('aria-pressed="true"')&&mmEl('mmStage').innerHTML.includes(exEsc(mmSession.data.facts[1].text))`));
+run(`mmSetTab('cards');mmFlip()`);
+check('flashcard answer and original source',()=>run(`mmSession.flip&&mmEl('mmStage').innerHTML.includes(exEsc(mmSession.data.cards[0].text))`));
+run(`mmCard(1)`);
+check('next card resets answer',()=>run(`mmSession.card===1&&!mmSession.flip`));
+run(`mmSetTab('video');mmVideo(6);mmVideo(7)`);
+check('six local videos with guide',()=>run(`mmSession.video===6&&mmEl('mmStage').innerHTML.includes('src="video-6.mp4"')&&mmEl('mmStage').innerHTML.includes(exEsc(tutorials[5][2][0]))`));
+run(`mmSetTab('invalid')`);
+check('unknown tab rejected',()=>run(`mmSession.tab==='video'`));
+run(`mmSetTab('audio')`);
+check('text fallback with no speech API',()=>run(`mmEl('mmStage').innerHTML.includes(exEsc(mmSession.data.facts[0].text))&&mmEl('mmAudioStatus').textContent.includes('Không tìm thấy')`));
+run(`mmSpeak('all')`);
+check('no speech API fails safely',()=>run(`mmEl('mmAudioStatus').textContent.includes('không hỗ trợ')`));
+run(`var localVoice={localService:true,lang:'vi-VN',name:'Local VI',voiceURI:'local-vi'},remoteVoice={localService:false,lang:'vi-VN',name:'Remote VI',voiceURI:'remote-vi'},voiceMock=[localVoice,remoteVoice],lastSpoken=null,cancelCount=0,spoken=[];globalThis.speechSynthesis={getVoices:()=>voiceMock,cancel(){cancelCount++},speak(u){lastSpoken=u;spoken.push(u)}};globalThis.SpeechSynthesisUtterance=function(t){this.text=t};mmRefreshVoices();mmEl('mmVoice').value='0';mmSetRate('1.1');mmSpeak('all')`);
+check('speak exact source with local voice and rate',()=>run(`(()=>{while(mmUtterance)mmUtterance.onend();return spoken.map(u=>u.text).join('')===mmSession.data.facts.map(f=>f.text).join('\\n')&&spoken.every(u=>u.voice===localVoice&&u.rate===1.1)})()`));
+run(`var stale=lastSpoken.onend;mmStop();stale()`);
+check('stale audio callback ignored',()=>run(`mmEl('mmAudioStatus').textContent==='Đã dừng đọc.'&&mmUtterance===null`));
+run(`voiceMock=[remoteVoice];lastSpoken=null;mmSpeak('all')`);
+check('voice revalidated before use',()=>run(`lastSpoken===null&&mmEl('mmAudioStatus').textContent.includes('Chưa có')`));
+run(`mmOpen('library',sample.id)`);
+check('library source loaded and no lesson assessment',()=>run(`mmSession.data.kind==='library'&&!mmEl('mmStage').innerHTML.includes('Mở bài học và kiểm tra gốc')`));
+run(`mmLeave()`);
+check('leave clears transient session',()=>run(`mmSession===null&&mmUtterance===null`));
+check('no new storage keys',()=>run(`!v3Keys.some(k=>/multimedia/i.test(k))`));
+check('all video assets present',()=>Array.from({length:6},(_,i)=>fs.statSync(path.join(dir,`video-${i+1}.mp4`)).size>0).every(Boolean));
+check('service worker shell includes CSS and JS',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.0'")&&s.includes('./multimedia.js')&&s.includes('./multimedia.css')});
+check('integration QA remains 14/14',()=>run(`epChecks().length===14&&epChecks().every(x=>x.ok)`));
+results.forEach((x,i)=>console.log(`${i+1}. PASS ${x}`));console.log('TOTAL '+results.length);

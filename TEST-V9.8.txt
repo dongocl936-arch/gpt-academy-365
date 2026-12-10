@@ -1,0 +1,37 @@
+GPT Academy 365 V9.8 — Kiểm thử Node.js/DOM giả lập
+44 bộ kiểm thử, 1642 PASS (1611 hồi quy + 31 mới).
+Cú pháp 73 JavaScript; 83 tài nguyên shell; 69 script cục bộ. SQL, cloud-config và dữ liệu giáo trình đối chiếu không đổi.
+Không kiểm thử thiết bị thật, GPU, Office, Supabase hoặc triển khai GitHub; không kiểm định bảo mật độc lập. Các điều kiện phiên bản và số tài nguyên trong test cũ được cập nhật.
+
+1. PASS 18 items in six groups
+2. PASS 15 required and 3 optional
+3. PASS default pending not ready
+4. PASS fixed destinations exist
+5. PASS unknown id rejected
+6. PASS unknown state rejected
+7. PASS required skip rejected
+8. PASS optional skip accepted
+9. PASS manual pass increments required
+10. PASS manual fail counted
+11. PASS pending clears state
+12. PASS all required alone insufficient
+13. PASS all optional evaluated gives internal readiness
+14. PASS optional failure blocks readiness
+15. PASS corrupt storage blocks readiness and redacts content
+16. PASS QA review blocks readiness
+17. PASS integration failure blocks readiness
+18. PASS report contains limits
+19. PASS no storage writes by checklist
+20. PASS home and readiness links
+21. PASS render required and optional
+22. PASS unapproved export blocked
+23. PASS changing checklist invalidates preview
+24. PASS changed automatic checks invalidate preview
+25. PASS approved report export
+26. PASS unknown tool cannot navigate
+27. PASS fixed QA tool navigation invalidates preview
+28. PASS cancel reset retains state
+29. PASS reset clears checklist only
+30. PASS 49 routes 10 groups and QA retained
+31. PASS PWA shell resources
+TOTAL 31

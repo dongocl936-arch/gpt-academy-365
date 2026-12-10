@@ -1,0 +1,15 @@
+GPT ACADEMY 365 V8.8 FREE — SCHOOL AUTOMATION (LOCAL PILOT)
+
+1. Sao lưu dữ liệu và mã nguồn hiện tại. Giữ cloud-config.js đã cấu hình; không thay đổi SQL V8.5.
+2. Giải nén ZIP vào kho GitHub Pages thử nghiệm. Tải nội dung thư mục gốc, không tải nguyên ZIP. Sau khi triển khai, đóng các tab cũ rồi mở lại. Không xóa dữ liệu trang để cập nhật.
+3. Mở Quản lý > School Management > School Automation V8.8. Cũng có lối vào từ School Intelligence và AI Automation.
+4. Nhập dữ liệu tổng hợp giả lập trong Sổ kế hoạch chuyên môn. Không nhập hồ sơ học sinh, thông tin cá nhân hoặc dữ liệu mật.
+5. Chọn năm học, học kỳ, tổ, tuần kết thúc và một trong ba chế độ: tiến độ, học liệu, tổng hợp. Bấm Tạo báo cáo và checklist nháp. Danh mục học liệu không lọc theo năm/học kỳ vì schema hiện có không có trường thời gian.
+6. Đọc chỉ báo và bản nháp. Số tiết là tự khai, không phải tổng số tiết thực dạy. Không có dữ liệu không đồng nghĩa với không hoàn thành. Dòng còn tiết cần đối chiếu không mặc nhiên quá hạn. Không xếp hạng tổ hay cá nhân.
+7. Xác nhận rà soát rồi chọn xuất TXT/Word/Excel hoặc lưu checklist. Hộp thoại xác nhận bổ sung trước mỗi lần xuất/lưu. Sau thành công cần xác nhận lại. Tệp xuất không mã hóa.
+8. Checklist lưu vào Workflow Center hiện có (tối đa 30 kế hoạch chung). Các bước đều chưa xác nhận. Không sửa sổ kế hoạch, không tự đánh dấu hoàn thành. Checklist giống tên và mục tiêu được từ chối; nếu nội dung mục tiêu thay đổi có thể tạo checklist mới. Mở Workflow Center để tự thực hiện các bước. Không tự giao việc, không tự lập lịch hay gửi thông báo.
+9. Nếu sổ, bộ lọc, nội dung nháp hoặc danh sách workflow liên quan đã thay đổi, tạo lại bản nháp. Kiểm tra snapshot cục bộ không phải khóa giao dịch nhiều tab.
+10. Tùy chọn Chuẩn bị yêu cầu Local AI chỉ tạo câu hỏi chung; không kèm tên tổ, số liệu, lịch sử hoặc ghi chú bộ nhớ. Không tự gọi AI. Local AI vẫn yêu cầu thiết bị tương thích và tải mô hình nếu dùng.
+
+Không cần API AI trả phí; không có chi phí Cloud bắt buộc cho chức năng mới. Không thêm khóa localStorage, dịch vụ mạng hoặc SQL. 49 công cụ và 10 phân hệ được giữ nguyên.
+KIỂM THỬ: node TEST-V8.8.cjs. Các suite TEST-*.cjs dùng Node.js và DOM giả lập; chưa kiểm thử thiết bị, GPU, Supabase hoặc triển khai GitHub thực tế; chưa kiểm định bảo mật độc lập. Tệp Word/Excel được kiểm tra tạo Blob, chưa mở bằng Office.

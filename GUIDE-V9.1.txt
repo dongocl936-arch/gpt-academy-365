@@ -1,0 +1,11 @@
+GPT ACADEMY 365 V9.1 FULL FREE — SCHOOL PILOT
+Tiếp nối V9.0, không thêm tài khoản, dịch vụ mạng, khóa lưu trữ hay công cụ đăng ký. Giữ định dạng phiếu V5.1 và schema sao lưu. Xem GUIDE-V9.0.txt cho quy trình triển khai nền tảng; thay nhãn phiên bản bằng V9.1.
+1. Thử nghiệm nhỏ, tự nguyện, dùng dữ liệu giả lập, có giáo viên giám sát. Không thu tên, email, mã học sinh, bài làm, điểm thật, ảnh, nhật ký hoặc thông tin nhận dạng.
+2. School Pilot → Tạo tệp phản hồi. Chọn mục cố định; xác nhận xuất JSON; tự quyết định gửi cho điều phối viên qua kênh riêng. Không đăng lên kho công khai.
+3. School Pilot → Điều phối thử nghiệm: nhập JSON hợp lệ (tối đa 500 phiếu), kiểm tra checklist 12 mục. Trùng UUID giống hệt được bỏ qua; xung đột bị từ chối. Phiếu không phải người duy nhất.
+4. Trung tâm điều phối V9.1: lọc cục bộ theo vai trò, thiết bị hoặc phân hệ. Tỷ lệ hoàn thành = số phiếu hoàn thành / số phiếu có đánh giá kết quả, không gồm bỏ qua.
+5. Ưu tiên theo số báo lỗi chặn, lớn, nhẹ. Đây là báo cáo lịch sử, không phải lỗi đã tái hiện hoặc xác nhận sửa. Thử lại bằng dữ liệu giả; ghi nhận riêng, không xóa báo cáo để làm đẹp số liệu.
+6. Ngưỡng nội bộ đề xuất: checklist không lỗi/chưa kiểm, >=20 phiếu có đánh giá, >=80% hoàn thành, không có phiếu lỗi lớn/chặn. Mục tùy chọn có thể không áp dụng nếu không dùng. Không phải tiêu chuẩn chính thức hoặc quyền triển khai; cần kiểm định riêng.
+7. Xuất TXT sau rà soát: tổng hợp toàn bộ, không UUID hay từng phiếu. Chỉ hiện phân hệ có >=5 phiếu, không chia vai trò/thiết bị, không bảo đảm ẩn danh. Không tự gửi; kiểm tra trước chia sẻ. Nếu dữ liệu thay đổi, mở lại và xác nhận.
+8. Sao lưu mã hóa và giữ mật khẩu riêng; không đưa bản sao lên GitHub. Chỉ thử trên kho riêng. Giữ cloud-config.js, không SQL mới. Đóng tab cũ rồi mở lại sau khi triển khai; không xóa dữ liệu trang. Nếu lỗi, quay về commit V9.0 sau sao lưu.
+Chưa thử với người dùng, trình duyệt/GPU/Office/Supabase thực tế hoặc kiểm định độc lập. Không dùng dữ liệu thật của học sinh. Không theo dõi tự động, gửi phản hồi tự động, quản lý ticket có trạng thái hay khảo sát trực tuyến.

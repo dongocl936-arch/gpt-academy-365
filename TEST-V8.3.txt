@@ -1,0 +1,53 @@
+V8.3 — Kết quả kiểm thử Node.js VM
+1. PASS 49 routes unchanged
+2. PASS new envelope strict schema
+3. PASS JSON round trip canonical
+4. PASS legacy envelope compatible
+5. PASS unknown schema
+6. PASS extra envelope field
+7. PASS unknown format
+8. PASS malformed JSON
+9. PASS oversize text
+10. PASS oversize UTF8
+11. PASS missing field
+12. PASS extra record field
+13. PASS invalid numeric type
+14. PASS orphan plan
+15. PASS completed exceeds plan
+16. PASS quality counts
+17. PASS similar names warning only
+18. PASS empty quality not zero percentage
+19. PASS normalization explicit preserves counts and IDs
+20. PASS normalization NFC
+21. PASS merge new rows
+22. PASS identical rows skip
+23. PASS field order irrelevant
+24. PASS changed same ID
+25. PASS business key conflict
+26. PASS department name collision
+27. PASS resource key conflict
+28. PASS cross group ID collision
+29. PASS CSV formula neutralization
+30. PASS CSV quoting and Unicode
+31. PASS rectangular Excel rows
+32. PASS real Excel Blob
+33. PASS preview read only
+34. PASS unapproved apply rejected
+35. PASS modified preview rejected
+36. PASS stale data rejected
+37. PASS approved fresh merge persists
+38. PASS leaving discards pending
+39. PASS export blocked without preview
+40. PASS export stale data blocked
+41. PASS export uses preview and one approval
+42. PASS navigation links
+43. PASS no new storage key
+44. PASS QA 14/14
+45. PASS PWA version and module
+46. PASS approved normalization persists without changing numeric data
+47. PASS CSV and Excel export produce blobs
+48. PASS invalid stored register fails closed
+49. PASS late import discarded
+TOTAL 49
+Hồi quy: 993/993 (28 bộ), tổng 1042/1042 (29 bộ).
+Chưa chạy trình duyệt/điện thoại thật, mở Excel thực tế, kiểm định bảo mật độc lập hoặc triển khai GitHub.

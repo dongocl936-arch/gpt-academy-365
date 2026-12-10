@@ -1,0 +1,54 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',value:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,btoa,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context),results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+function reject(name,s){check(name,()=>{assert.throws(()=>run(s));return true})}
+run(`var dep1={id:'SM-'+'a'.repeat(32),name:'Tin học'},dep2={id:'SM-'+'b'.repeat(32),name:'Toán'},dep3={id:'SM-'+'c'.repeat(32),name:'Chưa có kế hoạch'},p=(i,department,week,grade,planned,completed,year=2026,term=1)=>({id:'SM-'+i.toString(16).padStart(32,'0'),department,year,term,week,grade,subject:'Môn '+grade,topic:'Chủ đề '+i,planned,completed}),s={departments:[dep1,dep2,dep3],plans:[p(1,dep1.id,1,10,4,4),p(2,dep1.id,2,11,6,3),p(3,dep2.id,2,12,10,5),p(4,dep1.id,3,12,4,0),p(5,dep2.id,1,10,7,7,2025),p(6,dep1.id,1,10,8,8,2026,2)],resources:[{id:'SM-'+'d'.repeat(32),department:dep1.id,title:'Tài liệu A',type:smTypes[0],status:smStates[0]},{id:'SM-'+'e'.repeat(32),department:dep2.id,title:'Tài liệu B',type:smTypes[1],status:smStates[1]}]},v={year:2026,term:1,department:'all',week:2},r=siBuild(s,v);`);
+check('valid fixture',()=>run('smValid(s)'));
+check('filter count',()=>run('r.total.entries===3'));
+check('weighted aggregate',()=>run('r.total.planned===20&&r.total.completed===12&&r.total.remaining===8&&r.total.rate===60'));
+check('later excluded',()=>run('r.later===1'));
+check('department ordering unchanged',()=>run('r.byDepartment.map(d=>d.id).join()===s.departments.map(d=>d.id).join()'));
+check('department subtotal',()=>run('r.byDepartment[0].planned===10&&r.byDepartment[0].completed===7'));
+check('empty department no percentage',()=>run('r.byDepartment[2].rate===null'));
+check('grade subtotal',()=>run('r.byGrade.map(x=>x.planned).join()=== "4,6,10"'));
+check('week totals',()=>run('r.weeks.map(x=>x.planned).join()==="4,16"'));
+check('pending count and remaining',()=>run('r.pending.length===2&&r.pending.reduce((n,p)=>n+p.remaining,0)===8'));
+check('no topic text in pending',()=>run('r.pending.every(x=>!Object.hasOwn(x,"topic"))'));
+check('resource scope all terms',()=>run('r.resources.all===2&&r.resources.reviewed===1&&r.resources.draft===1'));
+check('department filter',()=>run('siBuild(s,{...v,department:dep1.id}).total.rate===70&&siBuild(s,{...v,department:dep1.id}).resources.all===1'));
+check('year and term filter',()=>run('siBuild(s,{...v,year:2025}).total.planned===7&&siBuild(s,{...v,term:2}).total.planned===8'));
+check('week boundary',()=>run('siBuild(s,{...v,week:1}).total.planned===4&&siBuild(s,{...v,week:53}).total.planned===24'));
+check('empty school',()=>run('siBuild(smEmpty(),v).total.rate===null&&siBuild(smEmpty(),v).notes[0].includes("Chưa có dòng")'));
+check('empty weeks not zero achievement',()=>run('siBuild(s,{...v,week:5}).weeks[4].rate===null'));
+check('no overdue assertion',()=>run('r.notes.some(x=>x.includes("không kết luận quá hạn"))'));
+check('pure build no storage',()=>run('localStorage.getItem(smKey)===null'));
+reject('week 0','siBuild(s,{...v,week:0})');reject('week 54','siBuild(s,{...v,week:54})');reject('fractional week','siBuild(s,{...v,week:1.5})');reject('invalid dept','siBuild(s,{...v,department:"fake"})');reject('invalid term','siBuild(s,{...v,term:3})');reject('extra input','siBuild(s,{...v,student:"test"})');reject('corrupt source','siBuild({...s,plans:[{...s.plans[0],completed:99}]},v)');
+check('report labels',()=>run('siText(r).includes("BÁO CÁO NHÁP")&&siText(r).includes("mọi kỳ")&&siText(r).includes("không phải báo cáo chính thức")'));
+check('HTML escaped',()=>run('siRender(siBuild({...s,departments:s.departments.map((d,i)=>i===0?{...d,name:"<script>"}:d)},v)).includes("&lt;script&gt;")'));
+run('smWrite(s);smHub()');
+check('entry and search',()=>run('app.innerHTML.includes("siHub()")&&epSearch("School Intelligence").some(x=>x.fn==="smHub")'));
+run('siHub();var fill=()=>{for(const [id,value] of Object.entries({siYear:"2026",siTerm:"1",siDepartment:"all",siWeek:"2",siFocus:"planning"}))siEl(id).value=value;};fill();siExecute();var exports=[];sxDownload=(name,b)=>exports.push({name,b});');
+check('draft preview',()=>run('siDraft.total.rate===60&&siEl("siOut").value===siText(siDraft)'));
+reject('unapproved','siApproved()');
+check('unapproved export blocked',()=>run('siExport("excel");exports.length===0'));
+run('siEl("siApprove").checked=true;');
+check('approved export blobs',()=>run('siExport("word");siExport("excel");exports.length===2&&exports.every(x=>x.b instanceof Blob&&x.b.size>100)'));
+check('invalid export blocked',()=>run('siExport("other");exports.length===2'));
+check('changed filter blocks',()=>run('siEl("siWeek").value="3";siExport("word");exports.length===2'));
+run('fill();siExecute();siEl("siApprove").checked=true;siEl("siOut").value="tampered";');
+check('tampered preview blocks',()=>run('siExport("word");exports.length===2'));
+run('fill();siExecute();siEl("siApprove").checked=true;smWrite({...s,plans:s.plans.map((p,i)=>i===1?{...p,completed:4}:p)});');
+check('changed register blocks',()=>run('siExport("word");exports.length===2'));
+run('smWrite(s);fill();siExecute();siEl("siApprove").checked=true;');
+check('AI prompt focus only',()=>run('Object.keys(siFocus).every(k=>!siPromptText(k).includes(dep1.name)&&!siPromptText(k).includes("12/20"))'));
+reject('invalid prompt focus','siPromptText("constructor")');
+check('prepare prompt only, no call',()=>run('var calls=0;localEngine={chat:{completions:{create(){calls++}}}};siPrompt();calls===0&&siEl("localQuestion").value===siPromptText("planning")&&!siEl("localUseHistory").checked&&!siEl("amUse").value&&siEl("localScope").value==="lesson"'));
+check('navigation clears draft',()=>run('siDraft===null'));
+check('read only register unchanged',()=>run('JSON.stringify(smRead())===JSON.stringify(s)'));
+check('49 routes QA',()=>run('epRoutes.length===49&&epChecks().length===14&&epChecks().every(x=>x.ok)'));
+check('PWA assets',()=>html.includes('src="school-intelligence.js"')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./school-intelligence.js')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0'));
+results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

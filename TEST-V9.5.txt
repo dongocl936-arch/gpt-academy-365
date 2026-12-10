@@ -1,0 +1,82 @@
+GPT ACADEMY 365 V9.5 — TEST REPORT
+41 bộ Node.js VM: 1.512 hồi quy + 35 mới = 1.547 kiểm thử đạt. 70 JS syntax checked; 66 external script paths; 80 PWA asset paths. SQL, cloud-config.js, platform.js identical to V9.4. DOM mock, no browser/GPU/Supabase/Office tests or independent security audit. No live deployment. Existing tests updated current version and cache count. UI navigation history may update via existing UI mechanism; no automatic writes of educational records.
+
+1. PASS 49 tools and ten groups
+2. PASS integration hub reachable
+3. PASS invalid lesson rejected
+4. PASS source copy independent of original
+5. PASS oversized source rejected
+6. PASS cancelled lesson no draft or data change
+7. PASS lesson handoff exact source, not autoapproved
+8. PASS lesson source included in confirmation
+9. PASS destination content displays transfer controls
+10. PASS unapproved content rejected
+11. PASS unknown transfer destination rejected
+12. PASS cancel content keeps original draft
+13. PASS approval revoked while confirming rejected
+14. PASS teacher copy includes exact derived text, no save
+15. PASS cannot use stale content from teacher screen
+16. PASS assessment copy preserves quotes and no bank writes
+17. PASS assessment requires independent approval
+18. PASS approved assessment stores only selected question with source
+19. PASS edit source clears pending assessment
+20. PASS RAG handoff available at result
+21. PASS RAG invalid index rejected
+22. PASS RAG exact quote and provenance
+23. PASS RAG cannot reuse prior session after switch
+24. PASS personal source consent revoked blocks transfer
+25. PASS personal deleted after query blocks transfer
+26. PASS personal deletion during approval blocks transfer
+27. PASS personal accepted transfers exact quote with no educational data write
+28. PASS personal copy warning displayed
+29. PASS HTML escaped in imported source
+30. PASS teaching unapproved blocked
+31. PASS teaching edited draft blocked
+32. PASS teaching approved exact plan, no save
+33. PASS QA all fourteen
+34. PASS PWA asset count and existence
+35. PASS script referenced and lesson buttons available
+TOTAL 35
+
+Regression counts:
+TEST-V4.3.cjs.log: 22
+TEST-V4.4.cjs.log: 22
+TEST-V4.5.cjs.log: 33
+TEST-V5.0.cjs.log: 26
+TEST-V5.1.cjs.log: 29
+TEST-V5.2.cjs.log: 32
+TEST-V5.3.cjs.log: 34
+TEST-V5.4.cjs.log: 34
+TEST-V5.5.cjs.log: 44
+TEST-V6.0.cjs.log: 41
+TEST-V6.1.cjs.log: 30
+TEST-V6.2.cjs.log: 30
+TEST-V6.3.cjs.log: 31
+TEST-V6.4.cjs.log: 40
+TEST-V6.5.cjs.log: 40
+TEST-V7.0.cjs.log: 36
+TEST-V7.1.cjs.log: 28
+TEST-V7.2.cjs.log: 35
+TEST-V7.3.cjs.log: 36
+TEST-V7.4.cjs.log: 40
+TEST-V7.5.cjs.log: 43
+TEST-V7.6.cjs.log: 42
+TEST-V7.7.cjs.log: 37
+TEST-V7.8.cjs.log: 43
+TEST-V7.9.cjs.log: 44
+TEST-V8.0.cjs.log: 38
+TEST-V8.1.cjs.log: 47
+TEST-V8.2.cjs.log: 36
+TEST-V8.3.cjs.log: 49
+TEST-V8.4.cjs.log: 42
+TEST-V8.5.cjs.log: 49
+TEST-V8.6.cjs.log: 49
+TEST-V8.7.cjs.log: 54
+TEST-V8.8.cjs.log: 47
+TEST-V8.9.cjs.log: 26
+TEST-V9.0.cjs.log: 52
+TEST-V9.1.cjs.log: 39
+TEST-V9.2.cjs.log: 40
+TEST-V9.3.cjs.log: 37
+TEST-V9.4.cjs.log: 35
+TEST-V9.5.cjs.log: 35

@@ -1,0 +1,84 @@
+GPT Academy 365 V9.1 — School Pilot
+Node.js + DOM giả lập; 37 bộ kiểm thử, 1400 PASS (1361 hồi quy, 39 mới).
+Không kiểm thử người dùng, trình duyệt, GPU, Office, Supabase thực tế hoặc kiểm định độc lập.
+Cú pháp 68 tệp JavaScript: đạt. 64 script tham chiếu và 78 tài nguyên PWA: tồn tại.
+Các kiểm thử cũ cập nhật điều kiện nhãn/cache, số tài nguyên.
+
+1. PASS empty data no rate and no readiness
+2. PASS strict filter default
+3. PASS unknown role rejected
+4. PASS unknown device rejected
+5. PASS extra field rejected
+6. PASS missing field rejected
+7. PASS invalid data rejected
+8. PASS all data counts
+9. PASS skipped excluded denominator
+10. PASS severity counted
+11. PASS ease separate from outcome
+12. PASS role filter
+13. PASS device filter
+14. PASS module filter
+15. PASS intersection empty
+16. PASS filtered view never changes global gates
+17. PASS blocker priority before major
+18. PASS 20 rated successful and complete checklist passes reference gates
+19. PASS 19 rated fails minimum
+20. PASS 80 percent boundary passes
+21. PASS 75 percent fails
+22. PASS major fails even when completed
+23. PASS blocker fails even when completed
+24. PASS pending checklist fails
+25. PASS failed checklist fails
+26. PASS no mutation
+27. PASS report excludes UUID and small group details
+28. PASS report independent of filter
+29. PASS hub link on original tool
+30. PASS hub renders and no storage writes
+31. PASS no approval blocks export
+32. PASS approved export
+33. PASS changed data blocks export
+34. PASS cancel confirmation blocks export
+35. PASS changed during confirmation blocks export
+36. PASS navigation clears approval snapshot and invalidates import
+37. PASS bad stored data not deleted
+38. PASS schema and catalog unchanged
+39. PASS current shell files present
+TOTAL 39
+
+Hồi quy theo bộ:
+TEST-V4.3.cjs.log: 22 PASS
+TEST-V4.4.cjs.log: 22 PASS
+TEST-V4.5.cjs.log: 33 PASS
+TEST-V5.0.cjs.log: 26 PASS
+TEST-V5.1.cjs.log: 29 PASS
+TEST-V5.2.cjs.log: 32 PASS
+TEST-V5.3.cjs.log: 34 PASS
+TEST-V5.4.cjs.log: 34 PASS
+TEST-V5.5.cjs.log: 44 PASS
+TEST-V6.0.cjs.log: 41 PASS
+TEST-V6.1.cjs.log: 30 PASS
+TEST-V6.2.cjs.log: 30 PASS
+TEST-V6.3.cjs.log: 31 PASS
+TEST-V6.4.cjs.log: 40 PASS
+TEST-V6.5.cjs.log: 40 PASS
+TEST-V7.0.cjs.log: 36 PASS
+TEST-V7.1.cjs.log: 28 PASS
+TEST-V7.2.cjs.log: 35 PASS
+TEST-V7.3.cjs.log: 36 PASS
+TEST-V7.4.cjs.log: 40 PASS
+TEST-V7.5.cjs.log: 43 PASS
+TEST-V7.6.cjs.log: 42 PASS
+TEST-V7.7.cjs.log: 37 PASS
+TEST-V7.8.cjs.log: 43 PASS
+TEST-V7.9.cjs.log: 44 PASS
+TEST-V8.0.cjs.log: 38 PASS
+TEST-V8.1.cjs.log: 47 PASS
+TEST-V8.2.cjs.log: 36 PASS
+TEST-V8.3.cjs.log: 49 PASS
+TEST-V8.4.cjs.log: 42 PASS
+TEST-V8.5.cjs.log: 49 PASS
+TEST-V8.6.cjs.log: 49 PASS
+TEST-V8.7.cjs.log: 54 PASS
+TEST-V8.8.cjs.log: 47 PASS
+TEST-V8.9.cjs.log: 26 PASS
+TEST-V9.0.cjs.log: 52 PASS

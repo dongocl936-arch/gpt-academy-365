@@ -13,7 +13,7 @@ check('Vietnamese search unaccented and casefold',()=>run(`epSearch('LOP HOC','c
 check('combined words and scope',()=>run(`epSearch('python olympic','coding').some(r=>r.fn==='olympicHub')&&epSearch('python','teacher').length===0`));
 check('no arbitrary route or markup query',()=>run(`!epRoute('eval')&&epSearch('<script>').length===0`));
 check('six guided paths, valid routes',()=>run(`epPaths.length===6&&epPaths.every(p=>p[1].every(fn=>epRoute(fn)))`));
-check('dashboard renders',()=>run(`epHub();app.innerHTML.includes('V5.0')&&app.innerHTML.includes('epCatalog')`));
+check('dashboard renders',()=>run(`epHub();app.innerHTML.includes('V10.0')&&app.innerHTML.includes('epCatalog')`));
 check('catalog results render',()=>run(`document.getElementById('epSearch').value='python';document.getElementById('epGroup').value='coding';epRender();document.getElementById('epCatalog').innerHTML.includes('Coding Lab')&&!document.getElementById('epCatalog').innerHTML.includes('Teacher Studio')`));
 check('guided path renders',()=>run(`epPath(1);app.innerHTML.includes('Multi-Agent Education')&&app.innerHTML.includes('PowerPoint Studio')`));
 check('unknown route does not execute',()=>run(`app.innerHTML='unchanged';epOpen('eval');app.innerHTML==='unchanged'`));
@@ -29,7 +29,7 @@ check('restore apply exact target',()=>run(`(()=>{let m=new Map([['academyTheme'
 check('restore rollback after injected storage failure',()=>run(`(()=>{let m=new Map([['academyTheme','dark']]),fail=true;let s={getItem:k=>m.get(k)??null,setItem:(k,v)=>{if(fail){fail=false;throw Error('quota')}m.set(k,v)},removeItem:k=>m.delete(k)};try{epApply({academyScores:'{"1":4}'},s);return false}catch{return m.get('academyTheme')==='dark'&&!m.has('academyScores')}})()`));
 check('new integrated QA 14/14',()=>run(`(()=>{let q=epChecks();if(q.some(x=>!x.ok))throw Error(JSON.stringify(q));return q.length===14})()`));
 check('mobile guidance accurate',()=>run(`epMobile();app.innerHTML.includes('không đồng bộ dữ liệu')&&app.innerHTML.includes('có thể cần mạng')`));
-check('PWA manifest and cache version',()=>JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V5.0')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'5.0'"));
+check('PWA manifest and cache version',()=>JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'"));
 check('all shell assets exist',()=>[...fs.readFileSync(path.join(dir,'sw.js'),'utf8').matchAll(/'\.\/([^']+)'/g)].every(m=>fs.existsSync(path.join(dir,m[1]))));
 check('old cloud config blank',()=>run(`ccDefaults.url===''&&ccDefaults.key===''`));
 results.forEach((s,i)=>console.log(`${i+1}. PASS ${s}`));console.log('TOTAL',results.length,'ROUTES',run('epRoutes.length'));

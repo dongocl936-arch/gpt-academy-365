@@ -1,0 +1,11 @@
+GPT Academy 365 V7.9 — AI School Intelligence — Free Pilot
+Nâng cấp V7.8, giữ nguyên 49 công cụ / 10 phân hệ. Không thêm khóa lưu trữ.
+1. Mở Giáo viên hoặc Quản lý → School Management → School Intelligence V7.9. Tìm kiếm School Intelligence cũng dẫn tới School Management.
+2. Tạo dữ liệu giả lập theo tổ, khối, môn, tuần trong sổ kế hoạch; danh mục học liệu dùng chung các kỳ. Không nhập thông tin định danh hay hồ sơ mật.
+3. Chọn năm bắt đầu năm học, học kỳ, tổ (hoặc tất cả), mốc tuần 1–53. Nhấn tạo báo cáo tổng hợp. Chỉ tính dòng đến hết mốc tuần; tách các dòng ở tuần sau. Tỷ lệ = tổng tiết hoàn thành tự khai / tổng tiết kế hoạch, làm tròn 1 chữ số. Không có kế hoạch thì tỷ lệ không xác định, không phải 0%.
+4. Xem tổng, theo tổ (không xếp hạng), khối, tuần, danh mục học liệu mọi kỳ và gợi ý rà soát. Danh sách dòng còn tiết chưa hoàn thành nằm trong báo cáo nháp; đây không phải kết luận quá hạn hoặc vi phạm.
+5. Rà soát và đánh dấu xác nhận trước khi xuất Word/Excel. Nếu dữ liệu sổ, phạm vi hay văn bản nháp thay đổi thì tạo và duyệt lại. Bản nháp lưu RAM, mất khi rời phân hệ; không tự lưu hoặc ghi đè sổ. Tệp xuất không tự mã hóa.
+6. Management Copilot: chọn một trong ba mục tiêu hỗ trợ (tiến độ, học liệu, minh chứng). Nút chuẩn bị chỉ điền câu hỏi chung vào Chat Studio sau xác nhận báo cáo; không đưa dữ liệu sổ, tên tổ, điểm, bộ nhớ hay lịch sử vào câu hỏi, không tự gọi AI. Người dùng tự quyết định có gửi hay không.
+7. Các lối tắt đến sổ kế hoạch, học liệu mở, trung tâm điều hành và quản lý dữ liệu. Sử dụng bản sao mã hóa V7.2 nếu cần sao lưu thử nghiệm. Dữ liệu hoạt động trong localStorage chưa mã hóa.
+Triển khai: sao lưu, giải nén toàn bộ vào repo thử nghiệm GitHub Pages, giữ cloud-config.js đã cấu hình; đóng tab cũ và mở lại sau khi GitHub triển khai. Không xóa dữ liệu trang web.
+Giới hạn: tổng hợp dữ liệu tự khai, không phải số tiết thực dạy của toàn trường, không đánh giá hiệu quả giáo viên hoặc năng lực cá nhân, không phải báo cáo chính thức; cần đối chiếu minh chứng. Không có quản lý nhân sự, quyền truy cập riêng, đồng bộ trực tuyến mới hay kho tri thức tập trung. Chưa kiểm thử thiết bị/GPU thật, chưa kiểm định bảo mật độc lập, chưa triển khai GitHub. Chỉ dùng dữ liệu giả lập.

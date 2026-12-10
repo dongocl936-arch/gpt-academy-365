@@ -1,0 +1,87 @@
+V8.5 — RESULTS (Node.js VM, mocked DOM/network; SQL static checks only)
+
+1. PASS all 49 routes and 10 groups preserved
+2. PASS assessment namespace intact
+3. PASS IAM link in data center
+4. PASS IAM link in school management
+5. PASS IAM link in school data
+6. PASS IAM link in cloud center
+7. PASS offline no IAM session or network
+8. PASS three valid roles
+9. PASS invalid role
+10. PASS invalid UID
+11. PASS invalid alias HTML
+12. PASS invalid status
+13. PASS invalid revision
+14. PASS extra account property
+15. PASS empty list valid
+16. PASS duplicate UID
+17. PASS duplicate alias
+18. PASS list limit
+19. PASS valid audit event
+20. PASS audit rejects duplicate event
+21. PASS audit rejects other action
+22. PASS audit rejects extra property
+23. PASS RPC requires active session
+24. PASS login validates server role and clears password
+25. PASS session stored only in RAM
+26. PASS arbitrary RPC blocked
+27. PASS manager list loads
+28. PASS manager target blocked
+29. PASS preview without write
+30. PASS unapproved mutation blocked
+31. PASS approved disable uses expected revision
+32. PASS approved enable
+33. PASS audit loads event metadata
+34. PASS conflict clears old list without retry
+35. PASS student sees own role without management UI
+36. PASS student list blocked before network
+37. PASS student mutation blocked before network
+38. PASS disabled account blocked
+39. PASS unprovisioned account blocked
+40. PASS expired session blocked
+41. PASS refresh revocation clears session
+42. PASS leaving ignores late list
+43. PASS no IAM backup storage key
+44. PASS QA 14/14
+45. PASS SQL static: two RLS tables and revoked access
+46. PASS SQL static: manager and target role checks, revision lock
+47. PASS SQL static: both cloud RPCs gate active teacher
+48. PASS SQL static: mutation and audit transaction
+49. PASS PWA module and version
+TOTAL 49
+
+Regression suites:
+TEST-V4.3: 22 PASS
+TEST-V4.4: 22 PASS
+TEST-V4.5: 33 PASS
+TEST-V5.0: 26 PASS
+TEST-V5.1: 29 PASS
+TEST-V5.2: 32 PASS
+TEST-V5.3: 34 PASS
+TEST-V5.4: 34 PASS
+TEST-V5.5: 44 PASS
+TEST-V6.0: 41 PASS
+TEST-V6.1: 30 PASS
+TEST-V6.2: 30 PASS
+TEST-V6.3: 31 PASS
+TEST-V6.4: 40 PASS
+TEST-V6.5: 40 PASS
+TEST-V7.0: 36 PASS
+TEST-V7.1: 28 PASS
+TEST-V7.2: 35 PASS
+TEST-V7.3: 36 PASS
+TEST-V7.4: 40 PASS
+TEST-V7.5: 43 PASS
+TEST-V7.6: 42 PASS
+TEST-V7.7: 37 PASS
+TEST-V7.8: 43 PASS
+TEST-V7.9: 44 PASS
+TEST-V8.0: 38 PASS
+TEST-V8.1: 47 PASS
+TEST-V8.2: 36 PASS
+TEST-V8.3: 49 PASS
+TEST-V8.4: 42 PASS
+TOTAL 1133 PASS / 31 suites.
+JavaScript syntax: 63 files. App shell: 71 assets, 59 external scripts in index all exist.
+No actual PostgreSQL, Supabase, browser, GPU, phone or security audit. No GitHub deployment.

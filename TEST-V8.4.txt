@@ -1,0 +1,76 @@
+V8.4: Node.js VM, DOM, localStorage and network mocks; real Web Crypto.
+1. PASS 49 routes and 10 groups
+2. PASS navigation links
+3. PASS offline hub no session
+4. PASS no new backup key
+5. PASS encrypted schema only
+6. PASS ciphertext valid
+7. PASS real crypto roundtrip
+8. PASS random salt and IV
+9. PASS wrong password
+10. PASS tampered cipher
+11. PASS short password
+12. PASS invalid source schema
+13. PASS unknown envelope version
+14. PASS unknown envelope property
+15. PASS invalid salt
+16. PASS empty remote revision zero
+17. PASS tombstone revision retained
+18. PASS revision zero cannot have payload
+19. PASS invalid revision
+20. PASS unknown response field
+21. PASS upload preview shows both versions
+22. PASS replace preview no mutation
+23. PASS merge preserves old
+24. PASS merge rejects changed record
+25. PASS no remote merge
+26. PASS unknown mode
+27. PASS delete preview has no result
+28. PASS RPC requires login
+29. PASS login uses auth and role check only
+30. PASS arbitrary RPC blocked
+31. PASS prepare upload only reads cloud
+32. PASS unapproved write blocked
+33. PASS confirmed upload only encrypted payload
+34. PASS restore preview not writing
+35. PASS remote revision changed blocks restore
+36. PASS local stale snapshot blocked
+37. PASS approved restore succeeds
+38. PASS server conflict does not retry
+39. PASS delete retains revision
+40. PASS leaving invalidates response and session
+41. PASS QA 14/14
+42. PASS PWA includes script and version
+TOTAL 42
+Regression suites:
+TEST-V4.3: 
+TEST-V4.4: TOTAL 22
+TEST-V4.5: TOTAL 33
+TEST-V5.0: TOTAL 26 ROUTES 49
+TEST-V5.1: TOTAL 29
+TEST-V5.2: TOTAL 32
+TEST-V5.3: TOTAL 34
+TEST-V5.4: TOTAL 34
+TEST-V5.5: TOTAL 44
+TEST-V6.0: TOTAL 41
+TEST-V6.1: TOTAL 30
+TEST-V6.2: TOTAL 30
+TEST-V6.3: TOTAL 31
+TEST-V6.4: TOTAL 40
+TEST-V6.5: TOTAL 40
+TEST-V7.0: TOTAL 36
+TEST-V7.1: TOTAL 28
+TEST-V7.2: TOTAL 35
+TEST-V7.3: TOTAL 36
+TEST-V7.4: TOTAL 40
+TEST-V7.5: TOTAL 43
+TEST-V7.6: TOTAL 42
+TEST-V7.7: TOTAL 37
+TEST-V7.8: TOTAL 43
+TEST-V7.9: TOTAL 44
+TEST-V8.0: TOTAL 38
+TEST-V8.1: TOTAL 47
+TEST-V8.2: TOTAL 36
+TEST-V8.3: TOTAL 49
+TEST-V8.4: TOTAL 42
+30 suites, 1084 checks passed; SQL and actual Supabase not executed.

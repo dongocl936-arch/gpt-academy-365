@@ -1,0 +1,70 @@
+GPT Academy 365 V7.5 — Kiểm thử Node.js / DOM giả lập
+TEST-V4.3: 22/22
+TEST-V4.4: 22/22
+TEST-V4.5: 33/33
+TEST-V5.0: 26/26
+TEST-V5.1: 29/29
+TEST-V5.2: 32/32
+TEST-V5.3: 34/34
+TEST-V5.4: 34/34
+TEST-V5.5: 44/44
+TEST-V6.0: 41/41
+TEST-V6.1: 30/30
+TEST-V6.2: 30/30
+TEST-V6.3: 31/31
+TEST-V6.4: 40/40
+TEST-V6.5: 40/40
+TEST-V7.0: 36/36
+TEST-V7.1: 28/28
+TEST-V7.2: 35/35
+TEST-V7.3: 36/36
+TEST-V7.4: 40/40
+TEST-V7.5: 43/43
+TOTAL: 706/706
+
+1. PASS empty memory default
+2. PASS strict record and random id
+3. PASS creation does not write
+4. PASS unknown kind rejected
+5. PASS empty title rejected
+6. PASS long title rejected
+7. PASS long content rejected
+8. PASS control characters rejected
+9. PASS unknown key rejected
+10. PASS invalid revision rejected
+11. PASS duplicate ID rejected
+12. PASS 51 items rejected
+13. PASS persisted notes reload
+14. PASS duplicate save refused
+15. PASS accentless search
+16. PASS category filter
+17. PASS no match empty
+18. PASS invalid filter rejected
+19. PASS option labels escaped
+20. PASS edit keeps id increments revision
+21. PASS stale update blocked
+22. PASS stale deletion blocked
+23. PASS no automatic memory on localPrepare
+24. PASS memory forbidden in grounded study
+25. PASS missing id refused
+26. PASS only selected note attached
+27. PASS memory treated as data
+28. PASS declining prevents model invocation
+29. PASS approved request excludes history
+30. PASS selection resets after send
+31. PASS memory turn tagged and not reused
+32. PASS sending never persists chat or modifies notes
+33. PASS backup accepts memory
+34. PASS backup rejects malformed memory
+35. PASS old backup merge retains memory
+36. PASS old backup replace removes memory
+37. PASS encrypted backup round trip includes memory
+38. PASS deletion persists and preserves other item
+39. PASS clear declined preserves note
+40. PASS clear confirmed removes key
+41. PASS corrupt storage fails closed
+42. PASS panel and QA
+43. PASS PWA version and new asset
+TOTAL 43
+
+Cú pháp JS, inline script và tài nguyên shell: đạt. Kiểm thử mã hóa Web Crypto thật. Chưa chạy GPU, trình duyệt hoặc điện thoại thật. Chưa kiểm định bảo mật hoặc triển khai GitHub. Các điều kiện phiên bản trong test cũ cập nhật sang 7.5.

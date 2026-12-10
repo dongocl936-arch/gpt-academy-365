@@ -1,0 +1,10 @@
+GPT ACADEMY 365 V9.4 FULL FREE — PERFORMANCE OPTIMIZATION
+
+Nâng cấp từ V9.3. Giữ 49 công cụ, 10 phân hệ, dữ liệu, cấu hình Cloud và SQL.
+1. Smart Search: lưu chỉ mục chuẩn hóa của danh mục cố định trong RAM khi cần; không lưu truy vấn người dùng.
+2. Intelligent RAG: chỉ đếm tần suất tài liệu cho từ truy vấn, tính IDF một lần, dùng lại nội dung chuẩn hóa của các đoạn và nhóm kết quả theo mã tài liệu. Không đổi công thức, điểm, thứ tự hoặc nguồn trả về.
+3. Bộ TF-IDF cũ chỉ được tạo khi gọi ragBuild() yêu cầu vector; tra cứu RAG và QA chỉ lấy danh mục. Không lưu tài liệu cá nhân trong cache mới.
+4. Thiết bị > Trung tâm hiệu năng > Đo Smart Search và RAG V9.4: trung vị 3 đợt, mỗi đợt 120 tìm công cụ hoặc 4 truy vấn RAG tích hợp. Đợt đầu không nhất thiết là cold cache. Không gửi dữ liệu ra ngoài. Không thay đổi cách nạp mô hình Local AI, PWA hay thư viện PPTX theo nhu cầu.
+5. Sao lưu dữ liệu và mã nguồn V9.3, giải nén ZIP vào thư mục thử nghiệm. Giữ cloud-config.js đang sử dụng. Tải các tệp lên repo thử nghiệm, chờ GitHub triển khai, lưu bản nháp và đóng mọi tab trước khi mở lại. Không xóa dữ liệu trình duyệt. Không đưa dữ liệu học sinh thật vào thử nghiệm.
+6. Chạy node TEST-V9.4.cjs và các TEST-*.cjs. Kết quả đo trong Node VM khác trình duyệt thật. Kiểm tra Chrome/Android/Safari/Windows, GPU, Supabase và Office trước khi mở rộng triển khai.
+7. Không thêm tính năng tải module mới ngoài cơ chế PPTX hiện có, không có đo bộ nhớ GPU hay thời gian tải trang thực tế trong bản kiểm thử. Không chứng nhận bảo mật.

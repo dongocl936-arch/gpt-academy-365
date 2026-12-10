@@ -1,0 +1,42 @@
+GPT ACADEMY 365 V9.3 — KẾT QUẢ KIỂM THỬ NODE VM
+39 bộ; 1477 kiểm thử đạt (1440 hồi quy + 37 mới). Cú pháp 69 tệp JS, 65 script HTML và 79 tài nguyên PWA tồn tại. SQL, cloud-config.js, platform.js và icon đối chiếu byte với V9.2.
+Kiểm thử cũ cập nhật điều kiện phiên bản. Không thử trình duyệt, GPU, Supabase hoặc Office thật, chưa kiểm định bảo mật độc lập.
+
+1. PASS diagnostics classify all empty groups
+2. PASS diagnostics classify read denial
+3. PASS diagnostics classify malformed record
+4. PASS diagnostics contain no exception details
+5. PASS unknown fault type ignored
+6. PASS summary is a copy
+7. PASS invalid route is rejected
+8. PASS normal route opens
+9. PASS cleanup failure stops invocation
+10. PASS cleanup error does not reveal exception text
+11. PASS route failure counted and sanitized
+12. PASS journey uses same failure boundary
+13. PASS diagnostic screen has totals and no raw exception
+14. PASS diagnostic screen invalidates pending restore
+15. PASS navigation clears all three passphrase fields
+16. PASS data center links diagnostics
+17. PASS encrypted export locks duplicate request
+18. PASS late encryption after navigation does not download
+19. PASS modified snapshot blocks export
+20. PASS unchanged snapshot permits export
+21. PASS export errors sanitized and lock released
+22. PASS all 49 tools and 14 QA checks retained
+23. PASS cache hit no network
+24. PASS cache response preferred
+25. PASS cache miss falls back to network
+26. PASS cache exception falls back to network
+27. PASS offline navigation returns safe 503
+28. PASS fallback page disallows external resources
+29. PASS offline script failure never returns HTML
+30. PASS unrelated path bypassed
+31. PASS cross origin bypassed
+32. PASS POST bypassed
+33. PASS range bypassed
+34. PASS failed old cache deletion does not block others or touch current/other caches
+35. PASS cache enumeration failure does not block activation
+36. PASS failed precache still rejects install
+37. PASS current version and all shell resources exist
+TOTAL 37

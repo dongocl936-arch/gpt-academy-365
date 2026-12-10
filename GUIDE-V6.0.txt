@@ -1,0 +1,17 @@
+GPT Academy 365 V6.0 — Open Education Ecosystem — Free Pilot
+
+1. Cập nhật: sao lưu dữ liệu cũ bằng Quản lý dữ liệu; thử trên kho GitHub Pages riêng. Giải nén ZIP, tải tệp vào thư mục gốc của kho. Giữ cloud-config.js đang dùng nếu đã cấu hình Supabase; không đưa secret/service-role key lên GitHub. Đóng các tab cũ rồi mở lại sau khi GitHub triển khai. Không xóa dữ liệu trình duyệt để ép cập nhật.
+
+2. Mở Tổng quan, tìm “Thư viện học liệu mở” (AI Knowledge) hoặc vào Học sinh/Giáo viên/AI. Tạo tài nguyên văn bản bằng tiêu đề, ghi công, nguồn, mã giấy phép, mô tả thay đổi và nội dung. Chỉ dùng tài liệu do mình có quyền cấp phép hoặc đã được phép chia sẻ theo đúng giấy phép; không chọn lại giấy phép cho tài liệu của người khác nếu không có quyền. Các mã hỗ trợ là CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0. Cần kiểm tra điều khoản và ghi công đầy đủ tại nguồn; công cụ không xác minh quyền tác giả hoặc giấy phép. Nếu không biết quyền chia sẻ, không nhập vào thư viện mở. Không nhập dữ liệu cá nhân, bài làm của học sinh hoặc hồ sơ mật.
+
+3. Xem nguồn để kiểm tra toàn văn và ghi công. Xuất JSON cho một mục hoặc cả thư viện, xác nhận trước khi xuất. Tự chuyển tệp qua kênh được phép; không có máy chủ chia sẻ tự động. Nhập tệp JSON tối đa 2 MB, xem chi tiết từng mục, kiểm tra quyền riêng tư rồi xác nhận. Nhập theo phương thức gộp, bỏ qua bản trùng nguyên vẹn; nếu trùng mã nhưng khác nội dung thì từ chối cả gói. Không ghi dữ liệu ở bước xem trước. Tránh thao tác đồng thời trên nhiều tab.
+
+4. Chép một mục vào Kho tri thức khi đã xác nhận. Thông tin ghi công nằm trong đoạn riêng, nội dung văn bản nằm trong đoạn nguyên văn. Không tự đưa tài liệu vào RAG, không tự gửi cho Local AI. Khi sử dụng nội dung trong RAG hoặc Content Studio, phải đối chiếu và bổ sung ghi công/giấy phép vào sản phẩm: trích xuất tự động có thể không lấy đoạn ghi công. Xóa một mục ở thư viện không xóa bản đã chép vào kho tri thức. Giới hạn kho cũ vẫn áp dụng.
+
+5. Tối đa 30 tài nguyên, 20.000 ký tự nội dung mỗi tài nguyên, 200.000 ký tự nội dung cả thư viện. JSON là văn bản không mã hóa. Sao lưu nền tảng nhận diện khóa academyOpenEducationV60, không đổi các khóa V5.5. Khi khôi phục bản cũ, ưu tiên chế độ gộp để giữ thư viện mới. Các giới hạn localStorage phụ thuộc thiết bị; không sử dụng làm bản lưu duy nhất.
+
+6. Danh mục mô-đun (Security Center): xem 10 phân hệ và 44 tuyến công cụ. Đây là danh mục cố định do nhà phát triển đăng ký, không phải bộ cài plugin hay chợ ứng dụng. Có thể mở công cụ trực tiếp; chỉ báo hàm có mặt, không đảm bảo chạy thực tế. Nhà phát triển muốn bổ sung mô-đun cần tạo file JS đáng tin cậy, thêm script vào index.html, đăng ký tuyến trong epGroups, cập nhật SW cache, thêm kiểm thử và khóa sao lưu/validator nếu có dữ liệu mới. Không nạp mã tùy ý từ tệp trao đổi.
+
+7. V6.0 chưa có thư viện đám mây, đồng bộ trường học, giấy phép mã nguồn mở được xác lập cho toàn dự án, kiểm chứng giấy phép tài liệu tự động hay thực thi plugin bên thứ ba. Không sử dụng thông tin thật của học sinh hoặc thi chính thức. Supabase, Local AI và các CDN tùy chọn kế thừa giới hạn bản trước. Không bắt buộc API AI trả phí; dịch vụ bên ngoài có hạn mức riêng.
+
+8. Kiểm thử: chạy node TEST-V6.0.cjs và các tệp TEST-V*.cjs. Kiểm tra thực tế trên trình duyệt, Office, iPhone/Android và máy chủ Supabase trước khi mở rộng. Báo cáo TEST-V6.0.txt.

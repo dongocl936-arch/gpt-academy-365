@@ -1,0 +1,84 @@
+V8.6 — 49 kiểm thử mới, 1.133 hồi quy = 1.182 kiểm thử đạt (32 bộ). Node.js VM; không thử trình duyệt thật hoặc Supabase.
+1. PASS 49 routes 10 groups
+2. PASS RAG link
+3. PASS advanced hub default built-in
+4. PASS 38 concepts
+5. PASS 370 built-in rows
+6. PASS 60 lessons
+7. PASS 100 prompts
+8. PASS 210 practices
+9. PASS personal chunks preserve text
+10. PASS combined rows
+11. PASS invalid scope
+12. PASS invalid personal schema
+13. PASS invalid concept
+14. PASS fractional concept
+15. PASS empty query no concept
+16. PASS overlong query
+17. PASS concept only query
+18. PASS filter keeps exact concept
+19. PASS query results bounded
+20. PASS no result for unmatched query
+21. PASS Vietnamese without accents
+22. PASS graph counts unique documents not chunks
+23. PASS graph links observed concepts
+24. PASS empty graph
+25. PASS graph caps
+26. PASS inventory distinguishes chunks and documents
+27. PASS inventory group category
+28. PASS empty inventory
+29. PASS source exact verification
+30. PASS source edited body refused
+31. PASS source edited offset refused
+32. PASS source changed location refused
+33. PASS source deleted refused
+34. PASS source changed title refused
+35. PASS built-in search independent of corrupt personal store
+36. PASS personal consent required before read
+37. PASS personal inventory consent required
+38. PASS consented search renders result
+39. PASS check current source
+40. PASS stale source check
+41. PASS stale source export blocked
+42. PASS permission revoked blocks export
+43. PASS export needs explicit confirmation
+44. PASS approved current export creates blob
+45. PASS input change invalidates session
+46. PASS leave removes session
+47. PASS no additional backup key
+48. PASS QA
+49. PASS new module in shell
+TOTAL 49
+Các bộ hồi quy: 
+TEST-V4.3.cjs.log: 22
+TEST-V4.4.cjs.log: 22
+TEST-V4.5.cjs.log: 33
+TEST-V5.0.cjs.log: 26
+TEST-V5.1.cjs.log: 29
+TEST-V5.2.cjs.log: 32
+TEST-V5.3.cjs.log: 34
+TEST-V5.4.cjs.log: 34
+TEST-V5.5.cjs.log: 44
+TEST-V6.0.cjs.log: 41
+TEST-V6.1.cjs.log: 30
+TEST-V6.2.cjs.log: 30
+TEST-V6.3.cjs.log: 31
+TEST-V6.4.cjs.log: 40
+TEST-V6.5.cjs.log: 40
+TEST-V7.0.cjs.log: 36
+TEST-V7.1.cjs.log: 28
+TEST-V7.2.cjs.log: 35
+TEST-V7.3.cjs.log: 36
+TEST-V7.4.cjs.log: 40
+TEST-V7.5.cjs.log: 43
+TEST-V7.6.cjs.log: 42
+TEST-V7.7.cjs.log: 37
+TEST-V7.8.cjs.log: 43
+TEST-V7.9.cjs.log: 44
+TEST-V8.0.cjs.log: 38
+TEST-V8.1.cjs.log: 47
+TEST-V8.2.cjs.log: 36
+TEST-V8.3.cjs.log: 49
+TEST-V8.4.cjs.log: 42
+TEST-V8.5.cjs.log: 49
+TEST-V8.6.cjs.log: 49

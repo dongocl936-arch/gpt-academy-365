@@ -1,0 +1,51 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context);const results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+
+const throws=s=>{try{run(s);return false}catch{return true}};
+run(`var p=coMake('Dự án AI','Tìm hiểu AI có trách nhiệm','Nguồn mở mẫu');var task={id:coId(),title:'Tra cứu nguồn',role:coRoles[1],state:coStates[0]};var note={id:coId(),role:coRoles[3],text:'Kiểm tra nguồn trước khi dùng.'};var p2=coRev(p,{tasks:[task],notes:[note]});var p3=coRev(p2,{tasks:[{...task,state:coStates[3]}]});`);
+check('47 registered routes',()=>run(`epRoutes.length===49&&epRoute('coHub')&&epRoutes.every(r=>typeof globalThis[r.fn]==='function')`));
+check('role access',()=>run(`['student','teacher','manager','ai'].every(r=>uiMatches('collaborative','all',r).some(x=>x.fn==='coHub'))`));
+check('create project',()=>run(`coProject(p)&&p.id===p.origin&&p.revision===1&&p.tasks.length===0`));
+check('blank title rejected',()=>throws(`coMake(' ','Mục tiêu')`));
+check('extra field rejected',()=>run(`!coProject({...p,secret:'x'})`));
+check('invalid id rejected',()=>run(`!coProject({...p,id:'<script>'})`));
+check('invalid role and state rejected',()=>run(`!coTask({...task,role:'Tên riêng'})&&!coTask({...task,state:'invalid'})`));
+check('note length and control characters',()=>run(`!coNote({...note,text:'x'.repeat(1001)})&&!coNote({...note,text:'a'+String.fromCharCode(0)})`));
+check('duplicate nested ID rejected',()=>run(`!coProject({...p2,notes:[{...note,id:task.id}]})`));
+check('task limit',()=>run(`!coProject({...p,tasks:Array.from({length:31},()=>({...task,id:coId()}))})`));
+check('project limit',()=>run(`!coValid(Array.from({length:21},()=>coMake('a','b'))) `));
+check('revision preserves origin',()=>run(`p3.revision===3&&p3.origin===p.origin&&p2.tasks[0].state===coStates[0]`));
+check('revision cannot change ID',()=>throws(`coRev(p,{id:coId()})`));
+check('progress empty and done',()=>run(`coStats(p).percent===0&&coStats(p3).percent===100&&coStats(p2).done===0`));
+check('review count',()=>run(`coStats(coRev(p2,{tasks:[{...task,state:coStates[2]}]})).review===1`));
+check('JSON roundtrip',()=>run(`coFingerprint(coDecode(JSON.parse(JSON.stringify(coEnvelope(p2)))))===coFingerprint(p2)`));
+check('wrong envelope rejects',()=>throws(`coDecode({...coEnvelope(p),format:'other'})`));
+check('extra envelope rejects',()=>throws(`coDecode({...coEnvelope(p),script:'x'})`));
+check('new project import',()=>run(`coPlan([],p2).kind==='new'&&coPlan([],p2).all.length===1`));
+check('exact duplicate no extra copy',()=>run(`coPlan([p2],p2).kind==='duplicate'&&coPlan([p2],p2).all.length===1`));
+check('conflicting snapshot forks without overwriting',()=>run(`var plan=coPlan([p2],p3);plan.kind==='copy'&&plan.all.length===2&&plan.all[0]===p2&&plan.project.id!==p3.id&&plan.project.origin===p3.origin&&plan.project.revision===3`));
+check('reimport original fork deduplicates',()=>run(`coPlan(plan.all,p3).kind==='duplicate'`));
+check('same revision divergent content forks',()=>run(`coPlan([p2],{...p2,title:'Khác'}).kind==='copy'`));
+check('capacity blocks import',()=>throws(`coPlan(Array.from({length:20},()=>coMake('a','b')),p)`));
+check('report retains goal source and review',()=>run(`coReport(p2).includes(p2.goal)&&coReport(p2).includes(p2.source)&&coReport(p2).includes(note.text)`));
+check('exports create blobs',()=>run(`sxDoc(coReport(p2)).size>100&&sxSheet(coRows(p2)).size>100`));
+check('agent sharing removes personal data fields',()=>run(`var a={...abPreset(0),memory:'private'};var shared=coAgent(a);abValid(shared)&&shared.id!==a.id&&shared.memory===''&&shared.scope==='builtin'&&a.memory==='private'`));
+check('personal-only scope removed',()=>run(`coAgent(abPreset(4)).scope==='none'`));
+check('agent import compatible',()=>run(`abMerge({format:'GA365-agents',version:1,agents:[shared]},[]).added===1`));
+check('backup validates project',()=>run(`coWrite([p2]);v3Validate({format:'GA365-platform',version:1,data:{[coKey]:JSON.stringify([p2])}})[coKey]===JSON.stringify([p2])`));
+check('backup invalid project rejects',()=>throws(`v3Validate({format:'GA365-platform',version:1,data:{[coKey]:'[{}]'}})`));
+check('old backup merge retains project',()=>run(`epRestorePlan({},epSnapshot(),'merge').target[coKey]===JSON.stringify([p2])`));
+check('UI opens and escapes text',()=>run(`coWrite([{...p2,title:'<script>alert(1)</script>'}]);coHub();app.innerHTML.includes('&lt;script&gt;')&&!app.innerHTML.includes('<script>')`));
+check('stale project edit blocked',()=>run(`coWrite([p2]);coOpen(p2.id);coWrite([p3]);try{coFresh();false}catch{true}`));
+check('export requires explicit approval',()=>run(`coOpen(p3.id);coEl('coShareConsent').checked=false;coExport('json');coEl('coStatus').textContent.includes('xác nhận')`));
+check('import requires explicit approval',()=>run(`coPending={before:localStorage.getItem(coKey),plan:coPlan([p3],p2)};coEl('coImportConsent').checked=false;coCommit();coRead().length===1&&coEl('coStatus').textContent.includes('xác nhận')`));
+check('stale import blocked',()=>run(`coEl('coImportConsent').checked=true;coWrite([]);coCommit();coRead().length===0&&coEl('coStatus').textContent.includes('thay đổi')`));
+check('approved import preserves existing',()=>run(`coWrite([p3]);coPending={before:localStorage.getItem(coKey),plan:coPlan([p3],p2)};coEl('coImportConsent').checked=true;coCommit();coRead().length===2&&coRead()[0].revision===3`));
+check('QA 14/14',()=>run(`epChecks().length===14&&epChecks().every(x=>x.ok)`));
+check('PWA cache and version',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'")&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./collaborative.js')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0'));
+results.forEach((x,i)=>console.log(`${i+1}. PASS ${x}`));console.log('TOTAL '+results.length);

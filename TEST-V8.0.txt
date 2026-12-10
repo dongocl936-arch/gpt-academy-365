@@ -1,0 +1,69 @@
+GPT Academy 365 V8.0 — Node.js automated tests
+38 new checks, 872 regression checks, total 910 in 26 suites. Version assertions updated. DOM and browser interfaces simulated; no actual browser or GPU tests.
+1. PASS 12 unique shortcuts
+2. PASS all shortcut functions resolve
+3. PASS catalog stays 49 and 10
+4. PASS overview includes all
+5. PASS student direct learning
+6. PASS teacher direct copilot
+7. PASS manager direct intelligence
+8. PASS AI direct multi-agent
+9. PASS unknown role empty
+10. PASS role filtering no new permission
+11. PASS immutable shortcut registry
+12. PASS dashboard panel
+13. PASS student panel filters
+14. PASS manager panel filters
+15. PASS invalid shortcut no navigation
+16. PASS adaptive opens
+17. PASS teaching opens
+18. PASS school opens
+19. PASS agents opens
+20. PASS direct route recorded by parent
+21. PASS privacy link opens
+22. PASS snapshot no writes
+23. PASS snapshot counts
+24. PASS states reconcile
+25. PASS manual defaults not verified
+26. PASS set and clear manual
+27. PASS invalid manual input rejected
+28. PASS manual retained across navigation only session
+29. PASS readiness view labels
+30. PASS manual reset
+31. PASS report contains counts not content
+32. PASS invalid data reported, not overwritten
+33. PASS export TXT Blob
+34. PASS manual marks never change automatic checks
+35. PASS cache asset coverage
+36. PASS manifest version
+37. PASS sidebar readiness button
+38. PASS mobile CSS
+TOTAL 38
+All suite totals:
+TEST-V4.3: 22 passed
+TEST-V4.4: 22 passed
+TEST-V4.5: 33 passed
+TEST-V5.0: 26 passed
+TEST-V5.1: 29 passed
+TEST-V5.2: 32 passed
+TEST-V5.3: 34 passed
+TEST-V5.4: 34 passed
+TEST-V5.5: 44 passed
+TEST-V6.0: 41 passed
+TEST-V6.1: 30 passed
+TEST-V6.2: 30 passed
+TEST-V6.3: 31 passed
+TEST-V6.4: 40 passed
+TEST-V6.5: 40 passed
+TEST-V7.0: 36 passed
+TEST-V7.1: 28 passed
+TEST-V7.2: 35 passed
+TEST-V7.3: 36 passed
+TEST-V7.4: 40 passed
+TEST-V7.5: 43 passed
+TEST-V7.6: 42 passed
+TEST-V7.7: 37 passed
+TEST-V7.8: 43 passed
+TEST-V7.9: 44 passed
+TEST-V8.0: 38 passed
+TOTAL 910

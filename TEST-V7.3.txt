@@ -1,0 +1,63 @@
+V7.3 — KIỂM THỬ TỰ ĐỘNG (Node.js, DOM/localStorage giả lập)
+TEST-V4.3: 22/22 PASS
+TEST-V4.4: 22/22 PASS
+TEST-V4.5: 33/33 PASS
+TEST-V5.0: 26/26 PASS
+TEST-V5.1: 29/29 PASS
+TEST-V5.2: 32/32 PASS
+TEST-V5.3: 34/34 PASS
+TEST-V5.4: 34/34 PASS
+TEST-V5.5: 44/44 PASS
+TEST-V6.0: 41/41 PASS
+TEST-V6.1: 30/30 PASS
+TEST-V6.2: 30/30 PASS
+TEST-V6.3: 31/31 PASS
+TEST-V6.4: 40/40 PASS
+TEST-V6.5: 40/40 PASS
+TEST-V7.0: 36/36 PASS
+TEST-V7.1: 28/28 PASS
+TEST-V7.2: 35/35 PASS
+TEST-V7.3: 36/36 PASS
+Tổng: 623/623 (587 hồi quy, 36 mới).
+Các bộ test cũ chỉ cập nhật các điều kiện nhận diện bản phát hành/danh mục và cache giả lập từ V7.2 sang V7.3.
+Cú pháp JavaScript, script nội tuyến, tài nguyên PWA: đạt.
+Không kiểm thử trên trình duyệt/thiết bị thật; chỉ kiểm tra tạo Blob Word/PPTX, chưa xác nhận hiển thị Office. Không kiểm định bảo mật hay triển khai GitHub.
+
+CHI TIẾT V7.3
+1. PASS 49 registered routes, all resolve
+2. PASS 14 existing QA checks pass
+3. PASS all templates valid
+4. PASS pipeline order and actual results
+5. PASS source to content carries exact selected sentences
+6. PASS plan uses goal and duration
+7. PASS time allocation exactly 45
+8. PASS report contains all earlier outputs
+9. PASS eight slides carried from Content Studio
+10. PASS run has no persistent writes
+11. PASS custom allowed ordering
+12. PASS plan-only no slide output
+13. PASS reject duplicate tool
+14. PASS reject unknown tool and arbitrary route
+15. PASS reject missing source, wrong final step
+16. PASS reject invalid duration
+17. PASS reject personal read without consent
+18. PASS reject school read without consent
+19. PASS missing source fails closed
+20. PASS personal scope reads only selected source
+21. PASS builtin excludes personal text
+22. PASS empty school fails closed
+23. PASS school report real aggregate
+24. PASS school semester filtered
+25. PASS UI blocks save and export before review
+26. PASS UI blocks modified result even when checkbox selected
+27. PASS UI blocks stale configuration
+28. PASS approved DOCX and PPTX blobs generated
+29. PASS approved Teacher Studio save once
+30. PASS reviewed history no topic, source or product
+31. PASS history integrates with validated backup
+32. PASS invalid history cannot restore
+33. PASS history cap 100
+34. PASS legacy backup unchanged
+35. PASS invalidate removes draft and consent
+36. PASS module included in PWA and manifest
+TOTAL 36

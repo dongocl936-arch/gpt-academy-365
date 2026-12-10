@@ -1,0 +1,50 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',value:'',isConnected:true,dataset:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,f){this[k]=f},replaceChildren(){this.innerHTML=""},append(){},focus(){this.focused=true},scrollIntoView(){this.scrolled=true}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},createElement(){return element()},createTextNode(t){return t},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({performance:require("perf_hooks").performance,console,document,atob,btoa,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context),results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+
+const throws=s=>{try{run(s);return false}catch{return true}};
+const saved=()=>run('JSON.stringify(epSnapshot())');
+check('existing 49 tools and 10 groups',()=>run('epRoutes.length===49&&epGroups.length===10'));
+check('seven journeys and 29 unique keys',()=>run('dsJourneys.length===7&&uw96Routes.length===29&&new Set(uw96Routes.map(r=>r.key)).size===29'));
+check('registry immutable',()=>run('Object.isFrozen(uw96Routes)&&uw96Routes.every(Object.isFrozen)'));
+check('all keys map exact fixed subroute and label',()=>run('uw96Routes.every(r=>{const s=dsFind(r.id).steps[r.index];return r.fn===s[0]&&r.parent===s[1]&&r.label===s[2]&&uw96Route(r.key)===r})'));
+check('unknown and prototype identifiers rejected',()=>run('!wfRoute("constructor")&&!wfRoute("uw96_manage_9")&&!wfRoute("uw96_manage_00")&&!wfRoute("uw96_learn_0;alert(1)")&&!wfRoute("wfHub")'));
+check('all seven plans valid with ordered unique keys',()=>run('dsJourneys.every(j=>{const p=uw96Make(j.id);return wfPlan(p)&&p.steps.length===j.steps.length&&p.steps.every((s,i)=>s.fn===uw96Keys(j.id)[i]&&!s.done)})'));
+check('same parent steps not collapsed',()=>run('var p96=uw96Make("manage");p96.steps.length===4&&p96.steps.slice(0,3).every(s=>uw96Route(s.fn).parent==="smHub")&&new Set(p96.steps.map(s=>s.fn)).size===4'));
+check('deploy has five separate steps',()=>run('uw96Make("deploy").steps.length===5'));
+check('old templates and plan structure valid',()=>run('var old96=wfMake("Kế hoạch cũ","",wfTemplates[0][1]);wfTemplates.length===7&&wfPlan(old96)&&!uw96IsGuided(old96)'));
+check('invalid journey or title rejected',()=>throws('uw96Make("constructor")')&&throws('uw96Make("teach","x".repeat(121))')&&throws('uw96Make("learn",null)'));
+check('duplicate step rejected',()=>throws('wfMake("x","",["uw96_learn_0","uw96_learn_0"])'));
+check('old and new plans share same validated key',()=>run('wfWrite([old96,p96]);wfRead().length===2&&v3Keys.filter(k=>k===wfKey).length===1&&uw96IsGuided(p96)'));
+check('backup validation accepts combined plans',()=>run('v3Validate({format:"GA365-platform",version:1,data:epSnapshot()})[wfKey]===JSON.stringify([old96,p96])'));
+check('backup rejects forged step',()=>throws('v3Validate({format:"GA365-platform",version:1,data:{[wfKey]:JSON.stringify([{...p96,steps:[{fn:"uw96_manage_99",done:false}]}])}})'));
+check('restore plan and apply exact data',()=>run('var backup96=epSnapshot();wfWrite([]);epApply(epRestorePlan(backup96,epSnapshot(),"merge").target);JSON.stringify(wfRead())===JSON.stringify([old96,p96])'));
+check('hub accessible from dashboard and guides',()=>run('uxStartPanel().includes("uw96Hub()")&&dsJourney("manage")&&app.innerHTML.includes("uw96Hub(\'manage\')")&&uxGuide("teach")&&app.innerHTML.includes("uw96Hub(\'teach\')")'));
+check('render all seven previews no writes',()=>{const before=saved();return run('dsJourneys.every(j=>uw96Hub(j.id)&&app.innerHTML.includes(j.title)&&app.innerHTML.includes(wfLabel(uw96Keys(j.id).at(-1))))')&&before===saved()});
+run('var form96=(id="teach",title="Kế hoạch mới",goal="Dữ liệu mẫu")=>{uw96Hub(id);wfEl("uw96Journey").value=id;wfEl("uw96Title").value=title;wfEl("uw96Goal").value=goal;wfEl("uw96Approve").checked=true;};form96();');
+check('unapproved create no mutation',()=>{const before=saved();return run('wfEl("uw96Approve").checked=false;!uw96Create("teach")')&&before===saved()});
+check('wrong selected journey rejected',()=>{const before=saved();return run('form96();!uw96Create("manage")')&&before===saved()});
+check('cancelled confirmation no mutation',()=>{const before=saved();context.confirm=()=>false;const ok=run('form96();!uw96Create("teach")');context.confirm=()=>true;return ok&&before===saved()});
+check('changed approval during confirmation rejected',()=>{const before=saved();context.confirm=()=>{run('wfEl("uw96Approve").checked=false');return true};const ok=run('form96();!uw96Create("teach")');context.confirm=()=>true;return ok&&before===saved()});
+check('changed title during confirmation rejected',()=>{const before=saved();context.confirm=()=>{run('wfEl("uw96Title").value="Mới"');return true};const ok=run('form96();!uw96Create("teach")');context.confirm=()=>true;return ok&&before===saved()});
+check('concurrent plan change rejected and preserved',()=>{context.confirm=()=>{run('wfWrite([old96,wfRev(p96,{title:"Thay đổi"})])');return true};const ok=run('form96();!uw96Create("teach")&&wfRead().length===2&&wfRead()[1].title==="Thay đổi"');context.confirm=()=>true;return ok});
+check('approved creates new plan only',()=>run('form96();uw96Create("teach")&&wfRead().length===3&&wfRead()[0].id===old96.id&&wfRead()[1].title==="Thay đổi"&&wfCurrent.title==="Kế hoạch mới"&&wfStats(wfCurrent).done===0'));
+check('plan UI exact step labels and safe handler',()=>run('app.innerHTML.includes("wfOpenStep(\'uw96_teach_0\')")&&app.innerHTML.includes("Tra cứu và đối chiếu nguồn")'));
+check('manual progress persists across reopen',()=>run('var new96=wfCurrent.id;wfToggle("uw96_teach_0");wfHub();wfOpen(new96);wfStats(wfCurrent).done===1&&wfStats(wfCurrent).next==="uw96_teach_1"'));
+check('manual status reversible',()=>run('wfToggle("uw96_teach_0");wfStats(wfCurrent).done===0'));
+check('unknown step and stale plan open rejected',()=>run('!wfOpenStep("uw96_learn_0")&&(wfWrite(wfRead().map(p=>p.id===new96?wfRev(p,{title:"Sửa"}):p)),!wfOpenStep("uw96_teach_0"))'));
+check('actual RAG step opens exact screen, no progress change',()=>{const before=saved();return run('wfOpen(new96);wfOpenStep("uw96_teach_0")&&app.innerHTML.includes("akQ")&&wfCurrent===null')&&before===saved()});
+check('all 29 step dispatches pass exact fn and parent',()=>run('var original96=secOpenRoute,calls96=[];secOpenRoute=(fn,parent)=>{calls96.push([fn,parent]);return true};var success96=dsJourneys.every(j=>{const p=uw96Make(j.id);wfWrite([p]);return p.steps.every(s=>{wfOpen(p.id);return wfOpenStep(s.fn)&&wfStats(wfRead()[0]).done===0})});secOpenRoute=original96;success96&&JSON.stringify(calls96)===JSON.stringify(uw96Routes.map(r=>[r.fn,r.parent]))'));
+check('guided report uses labels and self-attested status',()=>run('var r96=uw96Make("teach");var rows96=wfReport(r96);rows96[4][1]===wfLabel("uw96_teach_0")&&rows96[4][2]==="Chưa xác nhận"&&sxSheet(rows96).size>100'));
+check('XSS text escaped in plan list',()=>run('wfWrite([uw96Make("learn","<img src=x onerror=alert(1)>")]);uw96Hub();app.innerHTML.includes("&lt;img")&&!app.innerHTML.includes("<img src=x")'));
+check('capacity full rejects create without overwriting',()=>{run('wfWrite(Array.from({length:30},(_,i)=>uw96Make("learn","Mẫu "+i)));form96()');const before=saved();return run('!uw96Create("teach")&&wfRead().length===30')&&saved()===before});
+check('write failure handled without removing plans',()=>{run('wfWrite([old96]);form96()');const before=saved();const orig=context.localStorage.setItem;context.localStorage.setItem=()=>{throw Error('quota')};const ok=run('!uw96Create("teach")');context.localStorage.setItem=orig;return ok&&before===saved()});
+check('corrupt data not overwritten',()=>run('localStorage.setItem(wfKey,"bad");!uw96Hub()&&localStorage.getItem(wfKey)==="bad"'));
+check('delete after concurrent change refused',()=>{run('wfWrite([p96]);wfOpen(p96.id)');context.confirm=()=>{run('wfWrite([wfRev(p96,{title:"Mới"})])');return true};run('wfDelete()');context.confirm=()=>true;return run('wfRead().length===1&&wfRead()[0].title==="Mới"')});
+check('QA 14 checks',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
+check('PWA version and assets',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8'),a=[...s.matchAll(/'\.\/([^']+)'/g)].map(x=>x[1]);return a.length===83&&new Set(a).size===83&&a.every(x=>fs.existsSync(path.join(dir,x)))&&a.includes('unified-workflow.js')&&s.includes("prefix+'10.0'")&&html.includes('src="unified-workflow.js"')});
+results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

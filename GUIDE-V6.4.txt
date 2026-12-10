@@ -1,0 +1,14 @@
+GPT ACADEMY 365 V6.4 — INTELLIGENT ASSESSMENT (FREE PILOT)
+
+Cập nhật: Sao lưu JSON qua Quản lý dữ liệu trước. Giải nén toàn bộ ZIP vào kho GitHub Pages thử nghiệm, giữ cloud-config.js đã cấu hình. Đóng các tab cũ sau khi bản mới triển khai. Chưa triển khai thực tế.
+
+Mở Giáo viên hoặc Học sinh → AI Assessment → Intelligent Assessment.
+1. Nếu ngân hàng trống, mở Assessment Studio và thêm câu mẫu hoặc nhập Excel qua công cụ Nhập Excel. Câu hỏi dự thảo cần giáo viên rà soát.
+2. Ma trận: chọn chủ đề, mức Nhận biết/Thông hiểu/Vận dụng, dạng MCQ/TF/TF4/short, số câu, điểm mỗi câu (tối đa 2 số thập phân), yêu cầu cần đạt. Mỗi nhóm chỉ có một dòng; tối đa 60 dòng và 100 câu mỗi đề. Tổng điểm đúng 10 và đủ ngân hàng mới tạo đề. Xuất Excel có cột số câu có sẵn và thiếu.
+3. Tạo bốn mã 101–104 (15/45/90 phút), cùng tập câu hỏi và điểm, hoán vị thứ tự câu và phương án MCQ; có thể trùng thứ tự ngẫu nhiên. Xem từng mã và đáp án, xác nhận rà soát rồi xuất đề Word và đáp án Word riêng. Đề đang tạo và ma trận chỉ lưu trong phiên; xuất trước khi rời trang. Không tổ chức thi thật: đáp án trong trình duyệt.
+4. Tạo câu theo nguồn: chọn bài AI hoặc dán nội dung được phép dùng. Tối đa sáu câu điền khuyết mức Nhận biết. Đối chiếu đoạn nguồn, chọn câu và xác nhận trước khi lưu. Nguồn lưu kèm câu hỏi trong JSON; xuất Excel ngân hàng cũ không chứa metadata nguồn; chỉnh sửa câu hỏi bằng Assessment Studio sẽ bỏ nguồn cũ để tránh gắn nguồn sai. Cần giữ tài liệu gốc.
+5. Luyện thích ứng: chọn chủ đề, tối đa 10 câu mỗi lượt, ưu tiên điểm phần trung bình thấp và câu chưa gặp. Câu đã sửa được nhận diện bằng dấu vân tay nội dung 64-bit không dùng cho bảo mật; không dùng để xác định cá nhân. Không lặp câu trong một lượt. Đúng/sai 4 ý dùng quy tắc 0/0,1/0,25/0,5/1 điểm phần. Trả lời ngắn so khớp Unicode NFC, bỏ khoảng trắng hai đầu và không phân biệt hoa thường; không tự nhận diện đáp án tương đương về nghĩa.
+6. Phân tích: số lượt, tỷ lệ đúng hoàn toàn, điểm phần trung bình của mỗi câu trong 500 lượt gần nhất. Không phải chỉ số độ khó chuẩn hóa hay độ phân biệt; một thiết bị có thể dùng nhiều lần. Xuất Excel hoặc xóa riêng lịch sử. Không thu câu trả lời thô, tên hoặc mã học sinh. Không gộp vào lịch sử đề cũ.
+7. Rubric: 4 tiêu chí chỉnh sửa được, trọng số nguyên dương tổng 100%, mỗi tiêu chí mức 0–4. Điểm = tổng(trọng số x mức)/40. Mô tả mức chung cần tùy chỉnh theo nhiệm vụ. Xuất Word, không tự chấm bằng AI.
+
+Bảo vệ dữ liệu: academyAssessmentV64 được thêm vào sao lưu chung. Bản sao cũ nhập gộp sẽ giữ lịch sử mới, nhập thay thế có thể xóa. Bản sao chưa mã hóa; không nhập thông tin cá nhân, hồ sơ mật. Không yêu cầu API mới. Free Engine dựa trên quy tắc, không gọi LLM. Chưa kiểm thử trình duyệt, Office hoặc Supabase thật. Các bài và đáp án cần thẩm định chuyên môn. Chỉ thử nghiệm tự nguyện với dữ liệu giả lập, được nhà trường cho phép.

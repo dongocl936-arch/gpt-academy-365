@@ -1,0 +1,42 @@
+GPT Academy 365 V9.4 — kiểm thử thực tế
+Node.js VM, DOM giả lập. 39 bộ hồi quy: 1477 PASS; V9.4: 35 PASS; tổng 1512 PASS / 40 bộ. 69 JS node --check đạt. 79 tài nguyên PWA tồn tại. SQL, cloud-config.js, platform.js giữ nguyên bytes.
+
+1. PASS 49 tools, ten groups retained
+2. PASS lazy catalog only
+3. PASS builtin search does not allocate legacy vectors
+4. PASS QA does not allocate legacy vectors
+5. PASS explicit legacy builder remains supported
+6. PASS repeat legacy vector reused
+7. PASS UX catalog index reused
+8. PASS RAG scores and ordered results identical hybrid all
+9. PASS RAG scores and ordered results identical hybrid lesson
+10. PASS RAG scores and ordered results identical hybrid prompt
+11. PASS RAG scores and ordered results identical hybrid practice
+12. PASS RAG scores and ordered results identical lexical all
+13. PASS RAG scores and ordered results identical lexical lesson
+14. PASS RAG scores and ordered results identical lexical prompt
+15. PASS RAG scores and ordered results identical lexical practice
+16. PASS limits 0, 1, 12 and over 12 preserve results
+17. PASS empty rows preserve output
+18. PASS duplicates and overlap preserve output
+19. PASS mixed personal and builtin preserve scores
+20. PASS personal changes are not cached
+21. PASS duplicate IDs different content preserve results
+22. PASS UX matches baseline across all groups all
+23. PASS UX matches baseline across all groups student
+24. PASS UX matches baseline across all groups teacher
+25. PASS UX matches baseline across all groups manager
+26. PASS UX matches baseline across all groups ai
+27. PASS invalid role and group rejected
+28. PASS median odd/even/empty
+29. PASS invalid timings ignored
+30. PASS benchmark bounded, aggregate only, no writes
+31. PASS new benchmark accessible
+32. PASS benchmark output distinguishes first batch from cold
+33. PASS QA 14/14 remains
+34. PASS PWA assets exist and cache version
+35. PASS benchmark hit totals identical
+TOTAL 35
+Node VM benchmark {"rag":{"baseline":26.1,"optimized":10.5,"match":true,"baselineRuns":[33.9,25.1,31.1,26.1,25.8],"optimizedRuns":[10.3,10.5,12.9,10.2,11]},"ux":{"baseline":108.1,"optimized":3.3,"match":true,"baselineRuns":[108.1,106.2,107.2,108.7,108.9],"optimizedRuns":[3,3.3,3.5,3.3,3.5]},"ragQueries":16,"uxQueries":520,"rounds":5}
+
+Phép đo trung vị 5 đợt, thứ tự đo luân phiên, bộ nhớ đệm đã ấm, so sánh mã V9.3 với V9.4 trong cùng VM. 16 truy vấn RAG/batch, 520 Smart Search/batch. Không suy rộng ra tốc độ tải trang, trình duyệt, GPU hoặc thiết bị yếu. Không kiểm thử Supabase hay triển khai GitHub.

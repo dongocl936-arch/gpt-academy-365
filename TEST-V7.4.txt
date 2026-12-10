@@ -1,0 +1,70 @@
+V7.4 — kết quả kiểm thử Node.js, DOM / lưu trữ / mô hình giả lập
+40 kiểm thử mới + 623 hồi quy = 663 kiểm thử đạt. 20 bộ kiểm thử.
+Điều chỉnh các điều kiện phiên bản trong test cũ, giữ nguyên kiểm thử chức năng.
+Chưa chạy GPU, trình duyệt, Supabase, Office thực tế.
+
+TEST-V5.0.cjs 0 TOTAL 26 ROUTES 49
+TEST-V4.4.cjs 0 TOTAL 22
+TEST-V5.2.cjs 0 TOTAL 32
+TEST-V4.3.cjs 0 22. PASS disable preserves scores
+TEST-V4.5.cjs 0 TOTAL 33
+TEST-V5.1.cjs 0 TOTAL 29
+TEST-V5.5.cjs 0 TOTAL 44
+TEST-V6.0.cjs 0 TOTAL 41
+TEST-V5.3.cjs 0 TOTAL 34
+TEST-V5.4.cjs 0 TOTAL 34
+TEST-V6.1.cjs 0 TOTAL 30
+TEST-V6.2.cjs 0 TOTAL 30
+TEST-V6.3.cjs 0 TOTAL 31
+TEST-V6.4.cjs 0 TOTAL 40
+TEST-V6.5.cjs 0 TOTAL 40
+TEST-V7.0.cjs 0 TOTAL 36
+TEST-V7.4.cjs 0 TOTAL 40
+TEST-V7.3.cjs 0 TOTAL 36
+TEST-V7.1.cjs 0 Node VM benchmark, 160 query workload, first pass ms 378.1, repeat ms 275.2
+TEST-V7.2.cjs 0 TOTAL 35
+
+Chi tiết V7.4:
+1. PASS all five routes are valid and frozen
+2. PASS accept route lesson
+3. PASS accept route content
+4. PASS accept route both
+5. PASS accept route contentfirst
+6. PASS accept route school
+7. PASS reject {"route":"eval"}
+8. PASS reject {"route":"__proto__"}
+9. PASS reject {"route":"constructor"}
+10. PASS reject {"route":"school","allowSchool":true}
+11. PASS reject {"route":["school","report"]}
+12. PASS reject {"route":"both","steps":["eval"]}
+13. PASS reject ```json
+{"route":"both"}
+```
+14. PASS reject {"route":"unsupported"}
+15. PASS reject null
+16. PASS reject []
+17. PASS reject xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+18. PASS free Vietnamese route
+19. PASS free ambiguous request fails closed
+20. PASS free unsupported fails closed
+21. PASS request limits
+22. PASS panel exists and route not applied automatically
+23. PASS apply blocked without review
+24. PASS approved application changes only route
+25. PASS no persistent writes during suggestion or apply
+26. PASS stale request blocks apply
+27. PASS request edit invalidates approval
+28. PASS messages include only request and system instructions
+29. PASS unloaded model fails closed
+30. PASS declined consent never calls model
+31. PASS mock streamed JSON proposes school only
+32. PASS approved school route does not grant consent
+33. PASS existing executor refuses school without permission
+34. PASS invalid model route leaves no proposal
+35. PASS cancelled generation discarded
+36. PASS late reply after request edit discarded
+37. PASS late reply after returning to hub discarded
+38. PASS leaving tool clears task proposal
+39. PASS 49 routes and QA
+40. PASS PWA contains module
+TOTAL 40

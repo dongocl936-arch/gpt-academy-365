@@ -1,0 +1,6 @@
+GPT Academy 365 V9.7 — Quality Assurance / Full Free
+Mở Bắt đầu > Rà soát chất lượng hoặc Kiểm tra tích hợp > Rà soát chất lượng V9.7.
+16 kiểm tra thuộc 6 nhóm: học liệu, đánh giá, lập trình, tri thức, quy trình, dữ liệu. Đếm lỗi cấu trúc và dấu hiệu câu dẫn trùng (không kết luận sai chuyên môn). Báo cáo chỉ xuất nhãn và số đếm; không xuất nội dung dữ liệu cá nhân. Không tự sửa dữ liệu. Xác nhận trước khi xuất TXT; nếu kết quả tổng hợp thay đổi, chạy lại. Không phải xác minh đáp án, độ khó, chương trình GDPT, bảo mật, trình duyệt hoặc thực thi Python.
+Giữ 49 công cụ, 10 phân hệ, dữ liệu và SQL. Mã bước V9.6 cần V9.6 trở lên để khôi phục.
+Triển khai thử nghiệm: sao lưu mã nguồn/dữ liệu V9.6, giữ cloud-config.js, giải nén ZIP và tải tệp lên repo thử nghiệm. Đóng mọi tab/PWA cũ sau triển khai. Không xóa dữ liệu trình duyệt. Chỉ dùng dữ liệu giả lập; chưa kiểm định độc lập, chưa thử Supabase/thiết bị thật.
+Giáo viên cần thẩm định nội dung, đáp án, độ khó, sự phù hợp chương trình và chạy lời giải trên bộ test độc lập trước khi sử dụng chính thức.

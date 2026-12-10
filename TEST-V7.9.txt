@@ -1,0 +1,48 @@
+V7.9 — Node.js VM / DOM và localStorage giả lập; kiểm tra logic, không phải kiểm thử trình duyệt.
+1. PASS valid fixture
+2. PASS filter count
+3. PASS weighted aggregate
+4. PASS later excluded
+5. PASS department ordering unchanged
+6. PASS department subtotal
+7. PASS empty department no percentage
+8. PASS grade subtotal
+9. PASS week totals
+10. PASS pending count and remaining
+11. PASS no topic text in pending
+12. PASS resource scope all terms
+13. PASS department filter
+14. PASS year and term filter
+15. PASS week boundary
+16. PASS empty school
+17. PASS empty weeks not zero achievement
+18. PASS no overdue assertion
+19. PASS pure build no storage
+20. PASS week 0
+21. PASS week 54
+22. PASS fractional week
+23. PASS invalid dept
+24. PASS invalid term
+25. PASS extra input
+26. PASS corrupt source
+27. PASS report labels
+28. PASS HTML escaped
+29. PASS entry and search
+30. PASS draft preview
+31. PASS unapproved
+32. PASS unapproved export blocked
+33. PASS approved export blobs
+34. PASS invalid export blocked
+35. PASS changed filter blocks
+36. PASS tampered preview blocks
+37. PASS changed register blocks
+38. PASS AI prompt focus only
+39. PASS invalid prompt focus
+40. PASS prepare prompt only, no call
+41. PASS navigation clears draft
+42. PASS read only register unchanged
+43. PASS 49 routes QA
+44. PASS PWA assets
+TOTAL 44
+Hồi quy: 24 bộ, 828 kiểm thử đạt; cập nhật điều kiện phiên bản shell trong bộ test cũ.
+Tổng: 872 kiểm thử. Word/Excel: kiểm tra Blob, chưa mở bằng Office.

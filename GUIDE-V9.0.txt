@@ -1,0 +1,20 @@
+GPT ACADEMY 365 V9.0 FULL FREE — AI DIGITAL SCHOOL ECOSYSTEM
+Bản tích hợp thử nghiệm, không phải bản đã được chứng nhận triển khai chính thức.
+
+BẮT ĐẦU
+Mở Tổng quan → Lộ trình công việc. Chọn một trong bảy lộ trình: học AI, chuẩn bị bài dạy, chuẩn bị kiểm tra, lập trình, quản lý chuyên môn, khai thác tri thức và trợ lý, chuẩn bị triển khai. Các bước chỉ là lối tắt tới công cụ đã có, không tự thực thi, không chuyển dữ liệu tự động. Lưu bản nháp trước khi chuyển bước. Bộ lọc vai trò không cấp quyền truy cập. Tìm kiếm toàn bộ 49 công cụ ở Tổng quan. Smart School vẫn có 12 lối tắt cũ.
+
+CHẾ ĐỘ SỬ DỤNG
+Cục bộ: các chức năng cốt lõi không yêu cầu API AI trả phí. Dữ liệu localStorage chưa mã hóa; dùng bản sao mã hóa khi sao lưu. PWA cần tải thành công lần đầu; một số công cụ cần Internet để tải thư viện/mô hình. Local AI là tùy chọn, cần WebGPU phù hợp, không đảm bảo chất lượng. Cloud là tùy chọn, cần Supabase và cấu hình hợp lệ; chi phí phụ thuộc gói và mức sử dụng. Không lưu dữ liệu cá nhân thật trong giai đoạn thử nghiệm.
+
+TRIỂN KHAI VÀ QUAY VỀ BẢN CŨ
+1. Sao lưu mã nguồn V8.9 và dữ liệu bằng bản sao mã hóa, lưu mật khẩu riêng. Không xóa dữ liệu trang. Không đăng bản sao dữ liệu lên GitHub.
+2. Giải nén ZIP vào thư mục gốc kho thử nghiệm riêng. Giữ cloud-config.js đã cấu hình, chỉ dùng publishable key; không dùng secret/service_role. Commit và chờ GitHub Pages triển khai.
+3. Đóng tab/PWA cũ, mở lại và kiểm tra tiêu đề V9.0. Không ép xóa dữ liệu trình duyệt. Kiểm tra ngoại tuyến sau khi app shell được tải thành công.
+4. Mở Kiểm tra sẵn sàng, chạy kiểm tra tích hợp và checklist. Kiểm tra từng lộ trình, tìm kiếm, sao lưu và khôi phục bằng dữ liệu giả lập; đóng tab khác trước khi khôi phục. Chế độ giữ nhóm thay thế toàn bộ nhóm có trong tệp, không gộp từng bản ghi. Hoàn tác có thể thất bại nếu bộ nhớ tiếp tục từ chối ghi.
+5. Thử trên Windows Chrome/Edge, Android Chrome, iPhone/iPad Safari. Kiểm tra giọng Việt, video, Office, bàn phím, PWA, WebGPU. Nếu dùng Cloud, thử riêng theo GUIDE-V8.4.txt và GUIDE-V8.5.txt, không cần SQL mới; kiểm tra quyền RLS/RPC, truy cập chéo tài khoản, khóa quyền và xung đột phiên bản. Hệ thống lớp kết nối V4.4 có danh mục quyền riêng.
+6. Kiểm định bảo mật, quyền riêng tư, bản quyền, nội dung và độ phù hợp chuyên môn trước khi dùng thật. Chỉ đánh dấu những mục đã kiểm tra thực tế. Không coi kết quả Node.js là chứng nhận an toàn.
+7. Nếu lỗi, triển khai lại commit V8.9 đã sao lưu, đóng tab cũ, kiểm tra version. Không khôi phục đè dữ liệu nếu chưa sao lưu dữ liệu hiện tại. Không cần đổi SQL.
+
+THAY ĐỔI KỸ THUẬT
+Thêm digital-school.js, 7 lộ trình gồm 29 bước điều hướng, hướng dẫn tích hợp. Không thêm công cụ đăng ký, khóa localStorage, schema hoặc API mới. Giữ nguyên học liệu, dữ liệu, SQL, quy trình phê duyệt V8.9. Cập nhật cache PWA và nhãn phiên bản. Xem TEST-V9.0.txt về kiểm thử và giới hạn.

@@ -1,0 +1,35 @@
+GPT Academy 365 V9.7 — Quality Assurance
+Node.js VM / DOM giả lập, không thực hiện kết nối Cloud, trình duyệt hoặc GPU.
+43 bộ kiểm thử; 1611 ca đạt, trong đó 1585 hồi quy, 26 mới.
+72 tệp JavaScript qua node --check; 82 tài nguyên PWA.
+16 tiêu chí QA mới đạt trên dữ liệu tích hợp và bộ nhớ thử nghiệm trống.
+Chỉ kiểm tra cấu trúc, không xác minh đáp án chuyên môn hoặc chạy lời giải Python.
+Điều kiện phiên bản và số tài nguyên PWA trong kiểm thử cũ đã cập nhật.
+
+1. PASS 16 checks across six groups
+2. PASS normalized duplicate choices rejected
+3. PASS invalid answer rejected
+4. PASS explanation required
+5. PASS fixed choices duplicate rejected
+6. PASS bank invalid answer rejected
+7. PASS empty input output allowed
+8. PASS duplicate coding input rejected
+9. PASS document requires type and body
+10. PASS missing lesson detected
+11. PASS broken answer detected
+12. PASS duplicate question flagged for review
+13. PASS malformed coding test detected
+14. PASS corrupt storage counted without content
+15. PASS empty storage not issue
+16. PASS read-only audit
+17. PASS unavailable check redacts exception
+18. PASS summary counts distinct states
+19. PASS report limits validation
+20. PASS dashboard and health links
+21. PASS audit approval and count
+22. PASS unapproved export blocked
+23. PASS changed summary blocks export
+24. PASS approved TXT export
+25. PASS 14 integration checks
+26. PASS release shell assets
+TOTAL 26

@@ -1,0 +1,89 @@
+GPT Academy 365 V8.8 — test report
+Node.js / mocked DOM. No real browser, server or GPU test.
+34 suites; 1283 PASS; 47 new; 1236 regression.
+66 JS syntax checks; 1 inline script checks; 74 PWA assets present; 62 script references present.
+Prior version-label assertions updated.
+
+TEST-V4.3: 22 PASS
+TEST-V4.4: 22 PASS
+TEST-V4.5: 33 PASS
+TEST-V5.0: 26 PASS
+TEST-V5.1: 29 PASS
+TEST-V5.2: 32 PASS
+TEST-V5.3: 34 PASS
+TEST-V5.4: 34 PASS
+TEST-V5.5: 44 PASS
+TEST-V6.0: 41 PASS
+TEST-V6.1: 30 PASS
+TEST-V6.2: 30 PASS
+TEST-V6.3: 31 PASS
+TEST-V6.4: 40 PASS
+TEST-V6.5: 40 PASS
+TEST-V7.0: 36 PASS
+TEST-V7.1: 28 PASS
+TEST-V7.2: 35 PASS
+TEST-V7.3: 36 PASS
+TEST-V7.4: 40 PASS
+TEST-V7.5: 43 PASS
+TEST-V7.6: 42 PASS
+TEST-V7.7: 37 PASS
+TEST-V7.8: 43 PASS
+TEST-V7.9: 44 PASS
+TEST-V8.0: 38 PASS
+TEST-V8.1: 47 PASS
+TEST-V8.2: 36 PASS
+TEST-V8.3: 49 PASS
+TEST-V8.4: 42 PASS
+TEST-V8.5: 49 PASS
+TEST-V8.6: 49 PASS
+TEST-V8.7: 54 PASS
+TEST-V8.8: 47 PASS
+
+1. PASS catalog unchanged
+2. PASS three modes
+3. PASS source valid
+4. PASS correct cutoff
+5. PASS four review suggestions
+6. PASS missing not zero performance
+7. PASS resource count
+8. PASS term filter
+9. PASS department filter
+10. PASS later week included
+11. PASS progress only
+12. PASS resources only
+13. PASS resources all terms explicitly
+14. PASS no overclaim
+15. PASS empty scope
+16. PASS no flags not proof
+17. PASS pure build
+18. PASS invalid mode
+19. PASS invalid week
+20. PASS invalid year
+21. PASS invalid term
+22. PASS invalid department
+23. PASS extra field
+24. PASS invalid source
+25. PASS fixed workflow routes
+26. PASS link from school management
+27. PASS link from school intelligence
+28. PASS link from automation
+29. PASS execute draft no write
+30. PASS export blocked without approval
+31. PASS save blocked without approval
+32. PASS cancel export
+33. PASS approved TXT
+34. PASS approved Word
+35. PASS approved Excel
+36. PASS invalid format blocked
+37. PASS changed preview blocked
+38. PASS changed filter blocked
+39. PASS changed source blocked
+40. PASS cancel save
+41. PASS workflow saved with pending steps
+42. PASS stale workflow blocked
+43. PASS duplicate workflow blocked
+44. PASS generic AI prompt no names or data
+45. PASS leave clears draft
+46. PASS QA
+47. PASS shell assets
+TOTAL 47

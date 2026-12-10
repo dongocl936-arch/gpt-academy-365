@@ -1,0 +1,15 @@
+GPT Academy 365 V7.3 — AI Automation (Free Pilot)
+
+Nâng cấp từ V7.2. Giữ các khóa dữ liệu cũ và 48 công cụ, thêm AI Automation (49 công cụ). Không cần API, mô hình AI hay máy chủ cho công cụ này.
+
+Cài đặt: sao lưu V7.2 trước, giải nén gói ZIP vào thư mục gốc kho thử nghiệm GitHub Pages. Nếu đã cấu hình Supabase thì giữ cloud-config.js hiện tại. Commit, lưu công việc ở các tab cũ, đóng và mở lại sau khi bản mới được triển khai. Không xóa dữ liệu trình duyệt để ép cập nhật.
+
+Sử dụng: mở Lớp học → AI Automation hoặc Workflow Center → AI Automation. Chọn mẫu, thứ tự hợp lệ, chủ đề, mục tiêu, khối lớp, thời lượng. Với báo cáo chuyên môn, chọn năm bắt đầu năm học và học kỳ, cho phép đọc sổ kế hoạch. Với kho cá nhân, chọn phạm vi và bật cho phép đọc. Không nhập hồ sơ mật hay dữ liệu cá nhân thật của học sinh.
+
+4 mẫu: Soạn bài và học liệu; Bộ học liệu từ nguồn; Kế hoạch bài dạy; Báo cáo chuyên môn. 5 chuỗi bước hợp lệ: source,plan,content,report; source,content,plan,report; source,content,report; source,plan,report; school,report. Chỉ công cụ định sẵn. Bước tra cứu lấy tối đa 3 nguồn; Content Studio dùng lại nguyên văn đoạn nguồn (tối đa 6 câu đủ điều kiện). Kế hoạch là khung theo thời lượng, không xác nhận chương trình chính thức. Báo cáo chuyên môn sử dụng số liệu tự khai theo năm/học kỳ từ School Management. Không có nguồn hoặc dữ liệu cần thiết thì dừng, không tự tạo số liệu.
+
+Chạy quy trình: tạo bản nháp trong bộ nhớ; không tự lưu, không ghi nhật ký, không gửi mạng. Rà soát toàn bộ bản nháp và nguồn; đánh dấu xác nhận. Chọn xuất Word, PowerPoint 8 slide nếu có bước Content Studio, hoặc lưu Teacher Studio (xác nhận thêm); có thể ghi nhật ký riêng. Lưu ý: Word và Teacher Studio chứa bản sao đoạn nguồn, cần kiểm tra quyền chia sẻ và quyền riêng tư. PPTX là bản trích xuất, cần rà soát bố cục. Sửa cấu hình sẽ hủy bản nháp; rời công cụ có thể mất bản chưa lưu. Không tự động tiếp tục hay lên lịch nền.
+
+Nhật ký: tối đa 100 mục đã xác nhận, chỉ thời điểm, tên bước, trạng thái rà soát; không lưu chủ đề, nguồn hay bản nháp. Xóa nhật ký không xóa học liệu đã lưu. Nhật ký có trong sao lưu toàn hệ thống (kể cả bản sao mã hóa V7.2); bản sao V7.2 cũ không có khóa mới. Dùng chế độ gộp để giữ dữ liệu nhóm vắng mặt. Dữ liệu trình duyệt đang dùng vẫn chưa mã hóa.
+
+Giới hạn: quy trình tuần tự hữu hạn, không thực thi mã tùy ý, không gọi LLM, không giao bài/chấm điểm, không truy cập lớp kết nối, không ghi vào sổ kế hoạch, không gửi dữ liệu. Không có xác thực mới, không thay thế việc thẩm định. Không tích hợp tự động mọi công cụ trong danh mục. Đây là bản thử nghiệm: chưa kiểm thử trình duyệt thật, Office, GPU, Supabase hay triển khai GitHub. Chỉ dùng dữ liệu giả lập và sao lưu trước khi nâng cấp.

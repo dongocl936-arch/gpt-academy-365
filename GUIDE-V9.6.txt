@@ -1,0 +1,9 @@
+GPT ACADEMY 365 V9.6 FULL FREE — UNIFIED EDUCATION WORKFLOW
+Bản thử nghiệm. Không nhập dữ liệu thật của học sinh.
+1. Sao lưu mã nguồn V9.5 và dữ liệu JSON (ưu tiên bản mã hóa). Giữ cloud-config.js hiện tại. Không thay đổi SQL.
+2. Giải nén, triển khai tại thư mục gốc kho GitHub thử nghiệm. Chờ GitHub Pages hoàn tất, đóng tab cũ rồi mở lại. Không xóa dữ liệu trình duyệt.
+3. Tổng quan > Bắt đầu > Quy trình giáo dục thống nhất. Chọn lộ trình, xem 4 hoặc 5 bước, nhập tên/mục tiêu không chứa thông tin cá nhân, xác nhận và tạo.
+4. Mở bước tiếp theo, làm việc và lưu kết quả trong công cụ. Quay lại Trung tâm điều hành, mở đúng kế hoạch, xác nhận hoàn thành. Có thể sửa thứ tự, thêm/bỏ bước, hoàn tác trạng thái và xuất Excel sau rà soát. Không tự chạy AI, chuyển nội dung hay xác nhận kết quả. Các đường chuyển dữ liệu V9.5 vẫn được dùng riêng.
+5. Dùng lại academyWorkflowV70, tối đa 30 kế hoạch tổng cộng, 12 bước/kế hoạch, 100.000 ký tự JSON. Mã bước uw96_* chỉ được chấp nhận nếu nằm trong 29 bước cố định. Kế hoạch cũ tương thích; bản sao chứa bước V9.6 cần V9.6 trở lên. Quay về V9.5 bằng bản sao trước nâng cấp, không khôi phục bản mới chứa bước uw96_*.
+6. Không đồng bộ trực tiếp, không ghi nhận kết quả học tập thật, không bảo đảm giao dịch nguyên tử giữa các tab. Tiến độ tự khai; có thể mất bản nháp chưa lưu. Không coi kiểm thử là chứng nhận bảo mật.
+7. Kiểm thử thủ công trước mở rộng: Windows Chrome, Safari iOS/iPadOS, Android, PWA offline, các công cụ con, xuất Excel, khôi phục bản mã hóa, Supabase thử nghiệm nếu dùng. Chỉ dùng dữ liệu giả lập.

@@ -1,0 +1,76 @@
+GPT Academy 365 V10.0 — Báo cáo kiểm thử
+Node.js v22.16.0, DOM và dịch vụ giả lập. 46/46 bộ, 1682/1682 kiểm thử (1660 hồi quy, 22 mới). Các điều kiện nhận diện phiên bản và tên giao diện trong kiểm thử cũ được cập nhật; không thay tiêu chí nghiệp vụ.
+73 tệp JS kiểm tra cú pháp; 83 tài nguyên PWA tồn tại; đối chiếu SQL và cloud-config.js không thay đổi từ V9.9. Chưa thử thiết bị/GPU/Cloud/Office thật, chưa thẩm định chuyên môn hoặc kiểm định bảo mật độc lập, chưa triển khai GitHub.
+
+PASS TEST-V4.3.cjs — 22
+PASS TEST-V4.4.cjs — 22
+PASS TEST-V4.5.cjs — 33
+PASS TEST-V5.0.cjs — 26
+PASS TEST-V5.1.cjs — 29
+PASS TEST-V5.2.cjs — 32
+PASS TEST-V5.3.cjs — 34
+PASS TEST-V5.4.cjs — 34
+PASS TEST-V5.5.cjs — 44
+PASS TEST-V6.0.cjs — 41
+PASS TEST-V6.1.cjs — 30
+PASS TEST-V6.2.cjs — 30
+PASS TEST-V6.3.cjs — 31
+PASS TEST-V6.4.cjs — 40
+PASS TEST-V6.5.cjs — 40
+PASS TEST-V7.0.cjs — 36
+PASS TEST-V7.1.cjs — 28
+PASS TEST-V7.2.cjs — 35
+PASS TEST-V7.3.cjs — 36
+PASS TEST-V7.4.cjs — 40
+PASS TEST-V7.5.cjs — 43
+PASS TEST-V7.6.cjs — 42
+PASS TEST-V7.7.cjs — 37
+PASS TEST-V7.8.cjs — 43
+PASS TEST-V7.9.cjs — 44
+PASS TEST-V8.0.cjs — 38
+PASS TEST-V8.1.cjs — 47
+PASS TEST-V8.2.cjs — 36
+PASS TEST-V8.3.cjs — 49
+PASS TEST-V8.4.cjs — 42
+PASS TEST-V8.5.cjs — 49
+PASS TEST-V8.6.cjs — 49
+PASS TEST-V8.7.cjs — 54
+PASS TEST-V8.8.cjs — 47
+PASS TEST-V8.9.cjs — 26
+PASS TEST-V9.0.cjs — 52
+PASS TEST-V9.1.cjs — 39
+PASS TEST-V9.2.cjs — 40
+PASS TEST-V9.3.cjs — 37
+PASS TEST-V9.4.cjs — 35
+PASS TEST-V9.5.cjs — 35
+PASS TEST-V9.6.cjs — 38
+PASS TEST-V9.7.cjs — 26
+PASS TEST-V9.8.cjs — 31
+PASS TEST-V9.9.cjs — 18
+PASS TEST-V10.0.cjs — 22
+46/46 suites passed; 1682 numbered PASS checks in passing suites.
+
+CHI TIẾT V10.0
+1. PASS release dashboard present at start
+2. PASS release counts derived from catalog
+3. PASS fresh session not ready
+4. PASS current structure and integration counts
+5. PASS release dashboard renders actual counts
+6. PASS dashboard links to current guides
+7. PASS dashboard links to QA, pilot and deployment
+8. PASS dashboard states pilot-only limitation
+9. PASS release view does not write local storage
+10. PASS required passed but optional pending does not qualify
+11. PASS all required and optional addressed qualifies only for sample pilot
+12. PASS failed optional service blocks readiness
+13. PASS failed required item blocks readiness
+14. PASS broken route blocks readiness
+15. PASS report refresh reflects changes
+16. PASS safe error display does not disclose exception
+17. PASS previous approval invalidated on release navigation
+18. PASS checklist state retained on navigation
+19. PASS guide remains reachable with release dashboard link
+20. PASS manifest and cache release versions match
+21. PASS PWA assets unique and present
+22. PASS current docs include backup, compatibility and no certification
+TOTAL 22

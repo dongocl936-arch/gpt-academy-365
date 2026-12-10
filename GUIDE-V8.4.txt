@@ -1,0 +1,25 @@
+GPT Academy 365 V8.4 — Cloud Integration — Free Pilot
+
+PHẠM VI
+Giữ 49 công cụ, 10 phân hệ. Bổ sung Cloud Integration bên trong School Management, School Data Intelligence và Quản lý dữ liệu. Chỉ đồng bộ bản sao sổ kế hoạch/danh mục học liệu tổng hợp theo schema 1; không đồng bộ các công cụ khác. Không tự động đồng bộ, không gửi dữ liệu nền. Sử dụng cục bộ không cần máy chủ. Không nhập dữ liệu cá nhân thật, hồ sơ mật, tên học sinh hoặc điểm cá nhân. Không có bảo đảm dịch vụ cloud miễn phí không giới hạn.
+
+CẤU HÌNH (QUẢN TRỊ VIÊN, DỰ ÁN THỬ NGHIỆM RIÊNG)
+1. Sao lưu mã nguồn, dữ liệu cục bộ và cấu hình cũ. Dùng kho GitHub thử nghiệm, HTTPS.
+2. Tạo dự án Supabase thử nghiệm riêng. Nếu chưa cài V4.4, chạy CLOUD-V4.4.sql một lần. Tiếp theo chạy CLOUD-V8.4.sql một lần qua SQL Editor của dự án thử nghiệm. Không chạy lên cơ sở dữ liệu sản xuất; SQL mới chưa được chạy/kiểm định trên PostgreSQL thật.
+3. Theo CLOUD-SETUP-V4.4.txt, cấp tài khoản thử nghiệm có role teacher trong ga44_accounts. Không dùng dữ liệu người thật. Chỉ dùng project URL HTTPS dạng *.supabase.co và publishable key sb_publishable_...; tuyệt đối không đưa secret/service_role vào mã nguồn hay trình duyệt. Có thể nhập URL/key vào giao diện, không bắt buộc sửa cloud-config.js. Giữ cấu hình cũ nếu nâng cấp.
+4. Quản trị viên kiểm tra với hai tài khoản giáo viên giả lập khác nhau và một tài khoản học sinh giả lập: giáo viên chỉ đọc/ghi bản sao của chính mình, học sinh và phiên không xác thực bị từ chối, không truy cập trực tiếp bảng ga84_school_backup. Kiểm tra hai phiên cùng revision: chỉ một ghi thành công. Kiểm tra xóa rồi thử ghi bằng revision cũ phải thất bại. Chỉ tiếp tục pilot sau khi các kiểm tra máy chủ thành công.
+
+SỬ DỤNG
+- Quản lý → School Management → Cloud Integration V8.4. Đăng nhập bằng tài khoản thử nghiệm do quản trị viên cấp. Phiên không ghi localStorage; rời công cụ đóng phiên cục bộ (không đảm bảo thu hồi token máy chủ). Nút Đóng phiên yêu cầu logout scope=local; nếu mạng lỗi, token có thể còn hiệu lực đến khi hết hạn.
+- Sao lưu JSON hoặc bản sao mã hóa cục bộ trước. Chọn thao tác. Nhập mật khẩu mã hóa riêng dài 12–128 ký tự, không dùng mật khẩu đăng nhập. Tải và xem trước. Mật khẩu không được gửi cho Supabase; nếu đã có bản sao thì phải giải mã được để xem trước, kể cả thao tác xóa.
+- Upload: xem toàn bộ sổ cục bộ và bản từ xa (nếu có). Xác nhận để tải ciphertext lên, thay bản đang hoạt động. Không tự hợp nhất khi tải lên. Nếu server revision đã đổi, server từ chối; nếu mạng lỗi khi ghi, không thể biết chắc ghi thành công chưa, cần tải lại kiểm tra. Không tự thử lại.
+- Merge: xem trước sổ kết hợp. Chỉ thêm bản mới và bỏ qua bản giống hoàn toàn. Cùng ID khác nội dung hoặc khóa nghiệp vụ trùng thì từ chối toàn bộ.
+- Replace: thay toàn bộ sổ cục bộ bằng bản từ xa sau khi xác nhận. Không thay các nhóm dữ liệu khác. Hai chế độ tải về kiểm tra revision và local snapshot lần nữa trước khi ghi. Không có giao dịch xuyên thiết bị hoặc khóa giữa các tab.
+- Delete: xóa payload đang hoạt động, giữ revision tăng để tránh ghi đè bằng bản cũ. Không xóa sổ cục bộ; không đảm bảo xóa log hoặc backup của nhà cung cấp. Nếu quên mật khẩu mã hóa, liên hệ quản trị viên để xử lý bản sao thử nghiệm; không thể giải mã.
+- Hai thiết bị: dùng cùng tài khoản thử nghiệm và mật khẩu mã hóa. Chỉ đồng bộ thủ công; sau khi sửa dữ liệu cần đọc và xem trước bản từ xa mới nhất rồi quyết định tải lên/gộp/thay. Không chia sẻ mật khẩu đăng nhập giữa người dùng.
+
+KỸ THUẬT
+AES-256-GCM, PBKDF2-SHA256 600.000 vòng, salt 16 byte, IV 12 byte, tag 128 bit, AAD riêng định dạng GA365-school-cloud v1. Bản sao trường tối đa 2 MB UTF-8 trước mã hóa, JSON ciphertext tối đa 2.700.000 ký tự. Một hàng/UID giáo viên, revision CAS tại SQL, tombstone khi xóa. RPC ga84_get và ga84_write; security definer, search_path rỗng, kiểm tra auth.uid và role teacher, không cấp quyền truy cập bảng cho anon/authenticated. Server chỉ kiểm tra định dạng vỏ và kích thước, không giải mã hay xác minh chất lượng dữ liệu bên trong. Token và khóa phiên chỉ trong RAM; dữ liệu trực tiếp localStorage chưa mã hóa. Không có quản lý khóa tập trung hay khôi phục mật khẩu mã hóa. Trình duyệt hoặc mã JavaScript bị xâm nhập có thể đọc nội dung lúc đang sử dụng.
+
+KIỂM THỬ
+Node.js VM, DOM/storage/network giả lập, Web Crypto thật. SQL chưa chạy trên máy chủ thật, chưa kiểm thử PostgREST, thiết bị thật, bảo mật độc lập, triển khai GitHub, chi phí/giới hạn dự án Supabase. Kiểm tra server và thiết bị bằng dữ liệu giả lập trước mọi pilot; không sử dụng chính thức.

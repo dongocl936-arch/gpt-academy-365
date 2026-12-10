@@ -1,0 +1,46 @@
+V7.6 — Multi-Agent System — Free Pilot
+748 kiểm thử tự động đạt: 42 mới + 706 hồi quy (22 bộ). Node.js VM/DOM giả lập; Local AI giả lập; xuất tài liệu kiểm tra Blob. 51 script và 60 tài nguyên PWA tồn tại, JavaScript qua node --check. Không kiểm thử thiết bị/GPU thật, không kiểm định bảo mật, chưa triển khai GitHub. Các điều kiện phiên bản của bộ kiểm thử cũ đã cập nhật.
+
+1. PASS four unique roles
+2. PASS four section draft
+3. PASS valid source count
+4. PASS source matches exact retrieval
+5. PASS facts grounded
+6. PASS eight slides
+7. PASS minutes preserved
+8. PASS minimum duration
+9. PASS maximum duration
+10. PASS assessment bounded
+11. PASS answer exact
+12. PASS review checks
+13. PASS bad answer detected
+14. PASS bad timing detected
+15. PASS bad source detected
+16. PASS missing goal warning
+17. PASS invalid scope
+18. PASS personal consent required
+19. PASS unknown tool property
+20. PASS bad grade
+21. PASS bad duration
+22. PASS empty topic
+23. PASS no persistent writes
+24. PASS explicit personal scope reads synthetic document
+25. PASS builtin scope excludes personal document
+26. PASS actual export blobs
+27. PASS payload excludes full raw source and history
+28. PASS UI renders four agents
+29. PASS unapproved export blocked
+30. PASS approved exports
+31. PASS stale input blocks export
+32. PASS declined AI call
+33. PASS AI preview only two messages
+34. PASS AI review not auto-approved
+35. PASS draft unchanged by AI
+36. PASS tampered review blocks export
+37. PASS reset clears draft and AI
+38. PASS cancel discards partial output
+39. PASS navigation discards draft and late output
+40. PASS catalog and existing QA
+41. PASS entry visible
+42. PASS PWA and script
+TOTAL 42

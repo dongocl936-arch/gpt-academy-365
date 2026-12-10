@@ -1,0 +1,47 @@
+GPT Academy 365 V9.6 — Báo cáo kiểm thử
+Node.js VM, DOM giả lập; không kiểm thử thiết bị/GPU/Supabase thật.
+42 bộ kiểm thử; 1.547 hồi quy + 38 mới = 1.585 kết quả PASS.
+Điều kiện nhãn phiên bản, cache và số tài nguyên của kiểm thử cũ đã cập nhật.
+71 tệp JavaScript kiểm tra cú pháp, 81 tài nguyên PWA tồn tại.
+Tệp SQL và cloud-config.js không đổi so với V9.5.
+Không chứng nhận bảo mật hoặc độ chính xác học liệu.
+
+1. PASS existing 49 tools and 10 groups
+2. PASS seven journeys and 29 unique keys
+3. PASS registry immutable
+4. PASS all keys map exact fixed subroute and label
+5. PASS unknown and prototype identifiers rejected
+6. PASS all seven plans valid with ordered unique keys
+7. PASS same parent steps not collapsed
+8. PASS deploy has five separate steps
+9. PASS old templates and plan structure valid
+10. PASS invalid journey or title rejected
+11. PASS duplicate step rejected
+12. PASS old and new plans share same validated key
+13. PASS backup validation accepts combined plans
+14. PASS backup rejects forged step
+15. PASS restore plan and apply exact data
+16. PASS hub accessible from dashboard and guides
+17. PASS render all seven previews no writes
+18. PASS unapproved create no mutation
+19. PASS wrong selected journey rejected
+20. PASS cancelled confirmation no mutation
+21. PASS changed approval during confirmation rejected
+22. PASS changed title during confirmation rejected
+23. PASS concurrent plan change rejected and preserved
+24. PASS approved creates new plan only
+25. PASS plan UI exact step labels and safe handler
+26. PASS manual progress persists across reopen
+27. PASS manual status reversible
+28. PASS unknown step and stale plan open rejected
+29. PASS actual RAG step opens exact screen, no progress change
+30. PASS all 29 step dispatches pass exact fn and parent
+31. PASS guided report uses labels and self-attested status
+32. PASS XSS text escaped in plan list
+33. PASS capacity full rejects create without overwriting
+34. PASS write failure handled without removing plans
+35. PASS corrupt data not overwritten
+36. PASS delete after concurrent change refused
+37. PASS QA 14 checks
+38. PASS PWA version and assets
+TOTAL 38

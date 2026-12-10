@@ -1,0 +1,66 @@
+V7.7 — 37 kiểm thử mới + 748 hồi quy = 785
+Node.js VM, DOM/localStorage giả lập; không kiểm thử thiết bị thật hoặc GPU. Các kiểm thử phiên bản cũ cập nhật nhãn phiên bản và cache. V4.3 có 22 dòng PASS không có TOTAL.
+
+1. PASS 60 AI items
+2. PASS 180 Python items
+3. PASS group totals conserved
+4. PASS zero is attempted
+5. PASS invalid scores unknown
+6. PASS AC retained after later failed attempt
+7. PASS invalid AC ignored
+8. PASS failed Python attempt
+9. PASS stale review ignored
+10. PASS matching review retained
+11. PASS seven days
+12. PASS due review first
+13. PASS future review not assigned early
+14. PASS due tomorrow included
+15. PASS never repeat
+16. PASS daily budget
+17. PASS passed without review not recommended
+18. PASS reasons explain data
+19. PASS AI-only track
+20. PASS Python-only track
+21. PASS level filter keeps due review
+22. PASS empty evidence not weakness
+23. PASS mixed recommendation uses both tracks
+24. PASS all passed produces empty plan
+25. PASS pure functions no writes
+26. PASS invalid date
+27. PASS invalid track
+28. PASS insufficient Python time
+29. PASS invalid level
+30. PASS invalid target ignored
+31. PASS dashboard renders
+32. PASS entry in existing Smart Learning
+33. PASS session customization
+34. PASS invalid config preserves old session
+35. PASS AI tutor prepares only title, no scores or history
+36. PASS catalog and QA intact
+37. PASS PWA shell
+TOTAL 37
+
+Regression:
+TEST-V4.3.cjs.log: 22
+TEST-V4.4.cjs.log: TOTAL 22
+TEST-V4.5.cjs.log: TOTAL 33
+TEST-V5.0.cjs.log: TOTAL 26 ROUTES 49
+TEST-V5.1.cjs.log: TOTAL 29
+TEST-V5.2.cjs.log: TOTAL 32
+TEST-V5.3.cjs.log: TOTAL 34
+TEST-V5.4.cjs.log: TOTAL 34
+TEST-V5.5.cjs.log: TOTAL 44
+TEST-V6.0.cjs.log: TOTAL 41
+TEST-V6.1.cjs.log: TOTAL 30
+TEST-V6.2.cjs.log: TOTAL 30
+TEST-V6.3.cjs.log: TOTAL 31
+TEST-V6.4.cjs.log: TOTAL 40
+TEST-V6.5.cjs.log: TOTAL 40
+TEST-V7.0.cjs.log: TOTAL 36
+TEST-V7.1.cjs.log: TOTAL 28
+TEST-V7.2.cjs.log: TOTAL 35
+TEST-V7.3.cjs.log: TOTAL 36
+TEST-V7.4.cjs.log: TOTAL 40
+TEST-V7.5.cjs.log: TOTAL 43
+TEST-V7.6.cjs.log: TOTAL 42
+TEST-V7.7.cjs.log: TOTAL 37

@@ -1,0 +1,17 @@
+GPT Academy 365 V7.4 — AI Agent Intelligence · Free Pilot
+
+Nâng cấp từ V7.3. Giữ nguyên 49 công cụ, 10 phân hệ và khóa lưu trữ cũ; bổ sung bộ đề xuất quy trình trong AI Automation. Không cần API trả phí. Không phải AI Agent tự hành.
+
+Cài đặt: sao lưu trước khi nâng cấp. Giải nén ZIP và đưa tệp vào thư mục gốc kho GitHub Pages thử nghiệm. Giữ cloud-config.js hiện tại nếu đã cấu hình Supabase. Đóng các tab cũ sau khi lưu công việc, rồi mở lại khi bản mới được triển khai. Không xóa dữ liệu trang web để ép cập nhật.
+
+1. Mở Lớp học > AI Automation (hoặc tìm AI Agent Intelligence).
+2. Nhập yêu cầu công việc tối đa 1.500 ký tự, không nhập thông tin cá nhân hoặc bí mật. Ví dụ: “Soạn bài và học liệu về AI”.
+3. Gợi ý Free: đối sánh từ khóa tiếng Việt không dấu, không gọi mô hình. Nếu không nhận diện được hoặc yêu cầu kết hợp báo cáo chuyên môn và soạn bài, công cụ yêu cầu chọn thủ công/tách yêu cầu.
+4. Local AI: trước tiên mở Chat Studio, tải một mô hình WebLLM được hỗ trợ (cần WebGPU, Internet, dung lượng và RAM phù hợp; chưa kiểm thử GPU thật). Quay lại AI Automation. Chọn Đề xuất bằng Local AI, xem và xác nhận yêu cầu gửi vào mô hình. Không gửi nội dung kho tri thức, dữ liệu trường hoặc lịch sử chat. Mô hình chỉ trả JSON một trường route; phần trả lời không hợp lệ bị từ chối, không tự chạy. Không tải mã/mô hình từ địa chỉ do AI đưa ra.
+5. Xem chuỗi bước đề xuất. Đánh dấu đã rà soát rồi bấm Áp dụng thứ tự bước. Chỉ trường thứ tự bước thay đổi; chủ đề, mục tiêu, lớp, thời lượng, phạm vi, năm học và quyền truy cập vẫn do người dùng lựa chọn. Nếu sửa yêu cầu phải tạo lại đề xuất. Có thể sửa thứ tự thủ công bằng danh sách cho phép.
+6. Chọn nguồn và các tham số phù hợp; quyền đọc kho cá nhân hoặc sổ kế hoạch chuyên môn chỉ do người dùng cấp bằng checkbox tương ứng. Nhấn Chạy quy trình để thực hiện bộ máy V7.3, không gọi AI. Không có dữ liệu/nguồn phù hợp thì dừng.
+7. Rà soát bản nháp và nguồn, xác nhận trước khi lưu Teacher Studio hoặc xuất Word/PPTX. PPTX chỉ có ở quy trình tạo học liệu. Nhật ký xác nhận vẫn chỉ chứa thời điểm và tên bước; không có yêu cầu hay nội dung. Đề xuất trong RAM mất khi rời công cụ, không có bộ nhớ dài hạn. Không có tác vụ nền.
+
+5 chuỗi cho phép: lesson=source,plan,report; content=source,content,report; both=source,plan,content,report; contentfirst=source,content,plan,report; school=school,report. Tối đa 4 bước tự động, 60 token đầu ra yêu cầu từ bộ chạy, tối đa 300 ký tự phản hồi JSON. AI không được đặt tham số quyền đọc, không thực thi mã, không gửi dữ liệu ra ngoài, không giao bài/chấm điểm, không sửa sổ kế hoạch. Phản hồi đến muộn sau hủy/sửa yêu cầu/rời công cụ bị bỏ qua. Mô hình có thể đề xuất sai chuỗi hợp lệ; kiểm tra thủ công bắt buộc. Free Engine chỉ đối sánh từ khóa, không hiểu ngữ nghĩa/phủ định đầy đủ. Không lập kế hoạch tự do hoặc tự đánh giá rồi tái lập kế hoạch bằng mô hình.
+
+Bảo mật: bản sao mã hóa V7.2 được giữ nguyên. Dữ liệu đang hoạt động vẫn không mã hóa. Không dùng dữ liệu thật của học sinh, hồ sơ mật hay tổ chức thi chính thức. Chưa kiểm thử trực tiếp trình duyệt, thiết bị, GPU, Supabase hay Office. Không bảo đảm chống mọi prompt injection. Chưa triển khai GitHub.

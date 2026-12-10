@@ -1,0 +1,22 @@
+GPT ACADEMY 365 V10.0 FULL FREE — AI EDUCATION PLATFORM
+Bản phát hành thử nghiệm | 10/12/2026 | Chỉ sử dụng dữ liệu mẫu.
+I. MỤC ĐÍCH VÀ PHẠM VI
+49 công cụ, 10 phân hệ; 7 lộ trình 29 bước, 5 đường chuyển bản nháp, 16 tiêu chí QA cấu trúc, 18 mục triển khai (15 bắt buộc, 3 tùy chọn), 14 kiểm tra tích hợp. V10.0 hợp nhất nhận diện và bổ sung Trung tâm phát hành. Không bổ sung khóa lưu trữ, SQL, dịch vụ mạng hay thay schema từ V9.9.
+Ba chế độ: Free Engine theo quy tắc tại máy; Local AI tùy chọn cần trình duyệt/WebGPU và tải mô hình; Cloud tùy chọn cần Supabase thử nghiệm và cấu hình phù hợp. Không bắt buộc API AI trả phí; dịch vụ tùy chọn, Internet, thiết bị có thể phát sinh chi phí.
+II. BẮT ĐẦU
+Từ trang tổng quan: Bắt đầu > Trung tâm phát hành V10.0. Xem QA, tích hợp và checklist; dùng nút làm mới. Kết quả tự động chỉ kiểm tra cấu trúc, không thẩm định nội dung. Trạng thái checklist trong phiên; xuất báo cáo trước tải lại trang. Vai trò giao diện chỉ là bộ lọc, không phải quyền máy chủ.
+Học sinh: Hướng dẫn từng bước > Học AI; đọc bài, thực hành, tự đánh giá, xem tiến độ. Bồi dưỡng lập trình: Coding Lab, Online Judge và Olympic, dùng ca thử mẫu. Không nhập tên, email, điểm thật, hồ sơ hoặc mã học sinh. Không dùng làm điểm chính thức.
+Giáo viên: Hướng dẫn từng bước > Chuẩn bị bài dạy hoặc Chuẩn bị kiểm tra. Tra cứu nguồn, tạo học liệu, xem trước đường chuyển bản nháp, rà soát câu hỏi/đáp án, lưu tại công cụ đích. Không tự lưu, không tự chuyển dữ liệu ngược. Kiểm tra nguồn và mọi kết quả AI.
+Quản lý: Quy trình giáo dục thống nhất > Quản lý chuyên môn; dùng kế hoạch, báo cáo và checklist; xác nhận thủ công từng bước. Bắt đầu > Rà soát chất lượng / Chuẩn bị triển khai. Không tự chạy công cụ hoặc gửi báo cáo.
+Trợ lý AI: lộ trình Khai thác tri thức và trợ lý; RAG, Agent Builder, Advanced Agents, Local AI tùy chọn. Agent theo chuỗi được phép, cần phê duyệt, không tự cấp quyền. Không gửi dữ liệu nhạy cảm cho AI.
+III. TRIỂN KHAI THỬ NGHIỆM
+1. Giải nén ZIP vào thư mục riêng. Nếu có Node.js, chạy node VERIFY-RELEASE.cjs để kiểm tra tệp nguyên gốc trước chỉnh sửa. SHA-256 không thay chữ ký số. Không chạy mã từ nguồn không tin cậy.
+2. Sao lưu mã nguồn V9.9 và dữ liệu cục bộ mã hóa, cất mật khẩu riêng; giữ cloud-config.js đã cấu hình. Không đưa khóa service_role hoặc secret lên trình duyệt. Dữ liệu localStorage đang dùng không mã hóa; không bảo đảm riêng tư trên thiết bị chung.
+3. Tạo kho thử nghiệm HTTPS; đưa tệp ứng dụng lên thư mục gốc (GitHub Pages). Giữ cloud-config.js phù hợp. Không đưa bản sao dữ liệu, mật khẩu, thông tin cá nhân lên repo. Đóng tab/PWA cũ và mở lại sau deploy, không xóa dữ liệu trang. Kiểm tra đúng V10.0. PWA cần tải đủ shell trước khi thử ngoại tuyến; CDN, video, Local AI, Cloud có thể cần mạng.
+4. Thử Chrome/Edge Windows, Chrome Android, Safari iPhone/iPad, âm thanh, video và Office thật. Chọn máy cấu hình thấp đại diện. Nếu sử dụng Cloud, chỉ thử tài khoản/dữ liệu giả lập trên dự án tách biệt; không thay SQL hiện hành khi nâng từ V9.9. Nếu dùng Local AI, thử GPU thật.
+5. Tập huấn giáo viên, thẩm định bài học, câu hỏi, đáp án, lời giải và độ khó; tổ chức thử nghiệm tự nguyện, có giám sát phù hợp bằng dữ liệu giả lập. Thu phản hồi qua School Pilot theo định dạng cố định, không thu thông tin định danh. Không dùng điểm thật.
+6. Điều kiện nội bộ cho thử nghiệm dữ liệu mẫu: 16/16 QA cấu trúc, 14/14 tích hợp, 15/15 mục bắt buộc đã tự xác nhận, 3 mục tùy chọn đã đánh giá hoặc không dùng, không lỗi chặn. Chưa phải chứng nhận an toàn hay phê duyệt triển khai chính thức. Cần thẩm định và kiểm định độc lập trước khi mở rộng sang dữ liệu thật.
+IV. QUAY LUI VÀ KHÔI PHỤC
+Dừng thử nghiệm khi gặp lỗi chặn. Giữ bản sao trước nâng cấp và bản sao hiện tại. Khôi phục mã nguồn V9.9 tại kho thử nghiệm, kiểm tra phiên bản cache; không xóa storage. Khôi phục bản sao tương thích có xem trước và xác nhận. Bản sao có mã bước V9.6 yêu cầu V9.6 trở lên. Hoàn tác lưu trữ có thể thất bại nếu trình duyệt từ chối ghi. Không tự thay đổi SQL.
+V. KIỂM THỬ VÀ GIỚI HẠN
+Chạy node RUN-TESTS.cjs trong thư mục giải nén, hoặc từng TEST-*.cjs. Xem TEST-V10.0.txt. Kiểm thử Node.js/DOM giả lập không thay kiểm thử thiết bị thật, GPU, Supabase, Office, thẩm định học liệu hay kiểm định bảo mật độc lập. Chưa triển khai GitHub trong quá trình đóng gói. Không coi số kiểm thử đạt là chứng nhận chất lượng toàn diện.

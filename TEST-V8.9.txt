@@ -1,0 +1,32 @@
+V8.9 — Node.js VM — báo cáo kiểm thử mới
+1. PASS all routes, groups and checks
+2. PASS valid links
+3. PASS no writes for identical target
+4. PASS only changed key written
+5. PASS unrelated keys untouched
+6. PASS invalid target no writes
+7. PASS unknown target key no writes
+8. PASS removal before addition frees quota
+9. PASS rollback preserves untouched groups
+10. PASS rollback restores removed group after failed addition
+11. PASS rollback failure clearly reported
+12. PASS merge old backup retains other groups
+13. PASS replace previews deletion
+14. PASS preview binds selected mode
+15. PASS changed mode blocked before confirmation
+16. PASS cancel consumes approval without writing
+17. PASS change during confirmation blocked
+18. PASS change mode during confirmation blocked
+19. PASS leaving tool invalidates pending restore
+20. PASS leave during confirmation blocks apply
+21. PASS approved merge updates intended group
+22. PASS legacy direct import UI removed
+23. PASS release guide referenced
+24. PASS manifest version
+25. PASS shell version and files exist
+26. PASS public configuration remains empty
+TOTAL 26
+
+Hồi quy: 1283 PASS / 34 bộ. Tổng: 1309 PASS / 35 bộ.
+Cú pháp: 66 tệp JS và script inline đạt. 74 tài nguyên PWA tồn tại.
+Chưa kiểm thử thiết bị thật, SQL thực tế, triển khai GitHub hoặc kiểm định bảo mật độc lập.

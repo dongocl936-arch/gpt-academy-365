@@ -1,0 +1,24 @@
+GPT ACADEMY 365 V8.9 FREE — RELEASE CANDIDATE
+Mục tiêu: ổn định bản thử nghiệm V8.8, không mở rộng danh mục 49 công cụ/10 phân hệ.
+
+THAY ĐỔI
+- Khôi phục cục bộ: kiểm tra schema ngay trước ghi, bỏ qua nhóm không thay đổi, xóa nhóm được duyệt trước khi ghi nhóm mới, hoàn tác riêng những khóa đã thử thay đổi nếu lỗi. Hoàn tác có thể thất bại nếu trình duyệt tiếp tục từ chối ghi; không phải giao dịch nguyên tử.
+- Gắn xác nhận với chế độ xem trước; kiểm tra lại snapshot và chế độ sau hộp thoại xác nhận; hủy bản nháp khi chuyển công cụ. Chỉ dùng luồng xem trước ở Trung tâm dữ liệu; không còn nút nhập thay thế trực tiếp cũ.
+- Sao lưu JSON thường: không xuất nếu không đọc được đủ các nhóm; tên tệp cập nhật V8.9.
+- Giữ nguyên khóa lưu trữ, schema, SQL, dữ liệu học liệu, tên checklist của V8.8, 74 tài nguyên app shell và cấu hình Cloud mẫu trống. Không bổ sung API hoặc khóa dữ liệu.
+
+TRIỂN KHAI THỬ NGHIỆM
+1. Sao lưu mã nguồn và dữ liệu cục bộ bằng bản mã hóa; giữ mật khẩu ở nơi riêng tư. Bản sao mã hóa không bảo vệ localStorage đang sử dụng. Không xóa dữ liệu trình duyệt.
+2. Dùng kho GitHub thử nghiệm riêng, giải nén ZIP vào thư mục gốc kho, giữ cloud-config.js đã cấu hình (chỉ publishable key, không dùng service_role hoặc secret). Không đăng dữ liệu thật lên kho.
+3. Commit và kiểm tra GitHub Pages đã triển khai đúng phiên bản. Đóng các tab/PWA cũ rồi mở lại. Không ép xóa bộ nhớ đệm hoặc dữ liệu trang.
+4. Mở Smart School → Kiểm tra sẵn sàng, chạy QA, đánh dấu chỉ những mục đã kiểm tra thật.
+5. Chỉ dùng dữ liệu giả lập. Kiểm tra khôi phục chế độ giữ nhóm và thay thế toàn bộ trên kho thử nghiệm; xác nhận dữ liệu cũ được bảo toàn theo chế độ. Đóng tab khác trước khi thực hiện. Kiểm tra tình trạng thiếu dung lượng, mật khẩu sai, hủy thao tác.
+6. Windows Chrome/Edge, Android Chrome, iPhone/iPad Safari: kiểm tra màn hình nhỏ/lớn, menu, bàn phím, giọng Việt, video, xuất Word/Excel/PPTX, cài đặt PWA, ngoại tuyến và cập nhật. Zalo WebView có thể thiếu tính năng; mở trình duyệt ngoài. Local AI cần GPU phù hợp và có thể cần mạng.
+7. Cloud: nếu dùng, thiết lập Supabase thử nghiệm theo GUIDE-V8.4.txt và GUIDE-V8.5.txt; không cần migration mới. Kiểm tra quyền RLS/RPC với ba vai trò, tài khoản bị khóa, hết phiên, truy cập chéo tài khoản, xung đột revision và khôi phục bản sao mã hóa. SQL chưa được thực thi trong kiểm thử này. Không lưu dữ liệu thật trước khi kiểm định.
+8. Rà soát độc lập bảo mật, quyền riêng tư, bản quyền học liệu và sự phù hợp chuyên môn trước khi triển khai thật. Không coi số kiểm thử đạt là chứng nhận an toàn.
+
+ROLLBACK BẢN PHÁT HÀNH
+Dùng mã nguồn V8.8 đã sao lưu hoặc commit trước đó. Triển khai lại, đóng các tab cũ và kiểm tra version. Không cần thay đổi SQL. Không khôi phục đè dữ liệu nếu chưa sao lưu phiên bản hiện tại; dùng xem trước bản sao phù hợp nếu cần. PWA có thể vẫn phục vụ cache cũ đến khi các client đóng. Không có bảo đảm giao dịch giữa nhiều tab.
+
+KIỂM THỬ
+Node.js: node TEST-V8.9.cjs; chạy tất cả TEST-*.cjs trong thư mục gốc (35 bộ). 1.283 hồi quy + 26 mới = 1.309 PASS. Một số assertion phiên bản/cache đã cập nhật V8.9. Xem TEST-V8.9.txt. DOM, trình duyệt, máy chủ/GPU dùng giả lập trong các bài test liên quan; chưa thử thiết bị thật, SQL thật, kiểm định bảo mật độc lập hay GitHub Pages. Điều kiện phát hành V9.0 vẫn cần kiểm thử thực tế.

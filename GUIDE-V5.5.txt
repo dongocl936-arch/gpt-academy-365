@@ -1,0 +1,32 @@
+GPT ACADEMY 365 V5.5 — SCHOOL MANAGEMENT — FREE PILOT
+
+1. Mục đích: sổ kế hoạch chuyên môn cục bộ, không phải hệ thống quản trị trường chính thức.
+   Vào Tổng quan > School Management (AI Teacher), hoặc Giáo viên > School Management.
+2. Tạo tổ: chỉ nhập tên tổ, không nhập tên người. Tối đa 30 tổ.
+3. Lập kế hoạch: chọn tổ, năm bắt đầu năm học, học kỳ, tuần 1–53, khối 10–12,
+   môn, chủ đề, số tiết kế hoạch 1–40, số tiết hoàn thành 0–số tiết kế hoạch.
+   Mỗi tổ/năm/kỳ/tuần/khối/môn có một dòng; gộp các chủ đề cùng tuần nếu cần.
+   Không nhập chi tiết từng lớp, học sinh, điểm cá nhân hoặc hồ sơ mật.
+   Sửa dòng để cập nhật số tiết. Tổng tối đa 1.500 dòng qua mọi năm học.
+4. Bộ lọc: chọn năm/kỳ/tổ, bấm Áp dụng. Tổng hợp theo tổ và theo khối.
+   Tỷ lệ = tổng tiết hoàn thành / tổng tiết kế hoạch × 100, làm tròn 1 chữ số.
+   Không có kế hoạch thì không tính tỷ lệ. Đây là dữ liệu kế hoạch tự khai,
+   không phải số tiết thực dạy của toàn trường hay đánh giá giáo viên.
+5. Danh mục học liệu: tối đa 300 mục, gồm tổ, tiêu đề, loại, trạng thái tự khai.
+   Chỉ là danh mục metadata cục bộ; không chứa tệp hay liên kết chia sẻ, không lọc theo kỳ.
+   Không tự động truy cập Kho tri thức, Teacher Studio, lớp học hoặc dữ liệu học sinh.
+6. Báo cáo: xuất Excel chứa tổng hợp, chi tiết kế hoạch và danh mục học liệu;
+   xuất Word là bản dự thảo, người dùng phải bổ sung nhận xét, đối chiếu minh chứng.
+   Tệp xuất theo bộ lọc đã áp dụng. Không có tự động gửi hoặc AI tạo sinh báo cáo.
+7. Sao lưu riêng JSON gồm mọi năm học. Nhập JSON sẽ THAY THẾ toàn bộ sổ sau xác nhận.
+   Bản sao ứng dụng đầy đủ cũng bao gồm sổ. Khi khôi phục bản V5.4, chọn chế độ giữ
+   nhóm không có trong tệp để giữ sổ V5.5. Đóng các tab khác trước khi nhập.
+   Dữ liệu không mã hóa; không chia sẻ bản sao công khai. Dùng dữ liệu giả lập khi thử.
+8. Không xóa tổ nếu còn kế hoạch/học liệu liên quan. Chuyển hoặc xóa các mục trước.
+9. Triển khai: giải nén ZIP lên kho GitHub Pages thử nghiệm; giữ cloud-config.js
+   của bạn nếu đã cấu hình Supabase (chỉ public/publishable key, không secret).
+   Sao lưu dữ liệu cũ. Không xóa dữ liệu website để cập nhật PWA.
+   Đóng các tab cũ và mở lại sau khi GitHub triển khai. Không cần tạo backend cho sổ.
+10. Kiểm thử: chạy node TEST-V5.5.cjs và các TEST-*.cjs trong thư mục đã giải nén.
+    Kiểm tra trực tiếp trên trình duyệt với dữ liệu giả lập trước khi dùng.
+    Chưa có kiểm định bảo mật hoặc phân quyền/đồng bộ cấp trường.

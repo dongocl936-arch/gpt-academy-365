@@ -1,0 +1,26 @@
+GPT Academy 365 V9.9 — Release Candidate
+Node.js v22.16.0, VM/DOM and service worker mocks.
+45 suites: 1,660 PASS (1,642 regression + 18 new).
+Existing tests updated for current release labels only.
+73 JS syntax checks; 83 distinct PWA assets exist; SQL, cloud-config and selected education datasets unchanged compared to V9.8.
+No live device, GPU, Supabase, independent security review or GitHub deployment.
+New checks:
+1. PASS invalid catalog route returns false
+2. PASS valid catalog route returns true
+3. PASS explicit false result propagates
+4. PASS thrown route fails without raw exception text
+5. PASS smart school catalog failure propagates
+6. PASS smart school subtool false propagates
+7. PASS smart school catches cleanup exception
+8. PASS deployment catalog failure propagates
+9. PASS deployment subtool false propagates
+10. PASS QA preview invalidated on leaving
+11. PASS deployment preview invalidated on leaving
+12. PASS QA export blocked after leaving even if checkbox remains checked in mock
+13. PASS deployment export blocked after leaving even if checkbox remains checked in mock
+14. PASS leaving does not clear deployment checklist
+15. PASS cleanup invalidation does not write storage
+16. PASS current guide and report links
+17. PASS catalog invariants
+18. PASS current manifest and cache version
+TOTAL 18

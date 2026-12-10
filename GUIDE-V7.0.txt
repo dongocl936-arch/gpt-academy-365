@@ -1,0 +1,21 @@
+GPT ACADEMY 365 V7.0 — AI EDUCATION OPERATING SYSTEM (FREE PILOT)
+Ứng dụng web điều hành công việc giáo dục, không phải hệ điều hành máy tính.
+
+1. CẬP NHẬT
+Sao lưu dữ liệu JSON từ V6.5 trước. Giải nén ZIP và tải các tệp lên thư mục gốc của kho GitHub Pages thử nghiệm. Nếu đã cấu hình Supabase, giữ cloud-config.js đang dùng (chỉ dùng khóa công khai, không đưa secret lên GitHub). Đóng các tab/PWA phiên bản cũ rồi mở lại sau khi triển khai. Không xóa dữ liệu website chỉ để cập nhật.
+
+2. WORKFLOW CENTER
+Mở Trung tâm điều hành ở thanh bên hoặc Lớp học → Workflow Center. Chọn một trong 7 mẫu, nhập tên và mục tiêu tùy chọn, tạo kế hoạch. Mỗi kế hoạch có từ 1 đến 12 công cụ khác nhau. Có thể sửa tên, mục tiêu, thêm, bỏ, đổi thứ tự bước. Tối đa 30 kế hoạch, 100.000 ký tự JSON toàn bộ kho.
+Mở bước tiếp theo, thực hiện và lưu sản phẩm trong công cụ tương ứng. Quay lại Trung tâm điều hành, mở đúng kế hoạch, xác nhận hoàn thành bước. Có thể bỏ xác nhận nếu cần. Mở công cụ không tự đánh dấu hoàn thành. Tổng quan hiển thị số kế hoạch và kế hoạch chưa hoàn thành được tạo gần nhất. Tiến độ chỉ là số bước tự xác nhận, không phải điểm năng lực. Khi xuất Excel, rà soát tiêu đề, mục tiêu và xác nhận trước khi tải. Không tự chuyển tài liệu giữa các công cụ hoặc chạy AI thay người dùng.
+
+3. BẢO TOÀN DỮ LIỆU
+Kế hoạch dùng khóa academyWorkflowV70; dữ liệu V6.5 không đổi. Quản lý dữ liệu có chế độ xem trước nhập JSON. Chọn giữ các nhóm không có trong tệp khi khôi phục bản cũ để giữ kế hoạch mới. Thay thế toàn bộ sẽ xóa nhóm thiếu. Nếu kế hoạch bị sửa trong tab khác từ khi mở, mở lại kế hoạch trước khi cập nhật. Không sửa cùng lúc ở nhiều tab; kiểm tra xung đột không phải giao dịch nguyên tử. Bản sao không mã hóa; không nhập thông tin định danh, hồ sơ mật hay dữ liệu thật học sinh. Chỉ xuất/chia sẻ sau khi rà soát.
+
+4. PWA VÀ KIỂM TRA THỬ NGHIỆM
+Dùng HTTPS GitHub Pages. Trên Windows Chrome/Edge hoặc Android Chrome, sử dụng mục cài đặt ứng dụng nếu trình duyệt cung cấp; iPhone Safari dùng Chia sẻ → Thêm vào màn hình chính nếu có. Trình duyệt trong ứng dụng khác có thể thiếu tính năng. Service Worker V7.0 lưu phần vỏ và các mô-đun cục bộ, không bảo đảm toàn bộ tính năng AI, video hay CDN hoạt động ngoại tuyến. Không cài trên dữ liệu chính trước khi kiểm tra: tạo kế hoạch, đánh dấu bước, mở lại trang, xuất Excel, thử khôi phục bằng dữ liệu giả lập. Sau đó thử từng công cụ trọng yếu trên thiết bị thật. Chưa kiểm định bảo mật, WebGPU, Supabase hoặc trình duyệt thực tế trong lần nâng cấp.
+
+5. KIẾN TRÚC
+workflow-center.js: dữ liệu, quy tắc, giao diện kế hoạch; workflow-center.css: lớp giao diện; education-platform.js: đăng ký tuyến wfHub; professional-ui.js: tóm tắt trên dashboard; platform.js: đăng ký khóa sao lưu; sw.js: cache phiên bản; manifest.json: tên V7.0. Không cài plugin bên thứ ba hoặc thực thi mã từ cấu hình. Vai trò giao diện không phải phân quyền. Chức năng cốt lõi không yêu cầu API trả phí.
+
+6. KIỂM THỬ
+Node.js: node TEST-V7.0.cjs; chạy các TEST-*.cjs để hồi quy. Xem TEST-V7.0.txt. Các test cũ cập nhật điều kiện đếm công cụ và nhận diện phiên bản, không thay đổi điều kiện chức năng khác. Đây là kiểm thử logic với DOM/lưu trữ giả lập, không thay thế nghiệm thu thực tế.

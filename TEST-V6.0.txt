@@ -1,0 +1,60 @@
+GPT Academy 365 V6.0 — báo cáo kiểm thử tự động
+Node.js VM, DOM/localStorage giả lập; không phải kiểm thử trình duyệt thực.
+41 kiểm thử mới; 276 kiểm thử hồi quy: 317 đạt.
+Cập nhật điều kiện số tuyến, tên phiên bản/cache và tiêu đề dashboard trong test cũ; không bỏ điều kiện chức năng.
+Tất cả JS qua node --check; script và tài nguyên cache tồn tại.
+Chưa kiểm thử trình duyệt, thiết bị, Supabase, Local AI hoặc bảo mật toàn diện. Chưa triển khai GitHub.
+
+1. PASS empty library valid
+2. PASS requires explicit rights acknowledgement
+3. PASS new ID and schema
+4. PASS reject extra fields
+5. PASS reject array identifier
+6. PASS reject unsupported license
+7. PASS reject absent credit
+8. PASS reject absent source
+9. PASS reject absent change declaration
+10. PASS reject control characters
+11. PASS reject CR in incoming source
+12. PASS reject excessive length
+13. PASS reject duplicate ID
+14. PASS reject collection budget
+15. PASS reject collection count
+16. PASS strict envelope roundtrip
+17. PASS reject extra envelope fields
+18. PASS reject empty packet
+19. PASS merge distinct resources without mutating input
+20. PASS skip same ID and identical metadata
+21. PASS skip identical content with another ID
+22. PASS reject changed content with same ID
+23. PASS Vietnamese unaccented search
+24. PASS source and license preserved into knowledge
+25. PASS reject repeated copy to knowledge
+26. PASS respect knowledge maximum
+27. PASS storage roundtrip
+28. PASS invalid write preserves prior data
+29. PASS backup recognizes new key
+30. PASS backup rejects invalid library
+31. PASS old backup merge retains library
+32. PASS registry 10 groups, 44 routes, all resolve
+33. PASS registry rejects arbitrary routes
+34. PASS three workspaces link library
+35. PASS render escapes markup
+36. PASS QA still passes
+37. PASS import preview does not write
+38. PASS import requires acknowledgement
+39. PASS stale preview cannot overwrite
+40. PASS approved import merges
+41. PASS shell includes new module and version
+TOTAL 41
+
+HỒI QUY
+TEST-V4.3.cjs: 22. PASS disable preserves scores
+TEST-V4.4.cjs: TOTAL 22
+TEST-V4.5.cjs: TOTAL 33
+TEST-V5.0.cjs: TOTAL 26 ROUTES 44
+TEST-V5.1.cjs: TOTAL 29
+TEST-V5.2.cjs: TOTAL 32
+TEST-V5.3.cjs: TOTAL 34
+TEST-V5.4.cjs: TOTAL 34
+TEST-V5.5.cjs: TOTAL 44

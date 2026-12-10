@@ -1,0 +1,10 @@
+GPT ACADEMY 365 V6.3 — MULTIMEDIA LEARNING
+1. Sao lưu dữ liệu trước khi cập nhật; giữ cloud-config.js nếu đã thiết lập.
+2. Giải nén ZIP vào thư mục riêng, tải các tệp lên kho GitHub thử nghiệm. Đóng mọi tab cũ để service worker mới có thể kích hoạt.
+3. Chọn Học sinh > Multimedia Learning hoặc mở bài AI và bấm Học đa phương tiện.
+4. Chọn một trong 60 bài AI, hoặc bộ học liệu đã lưu tại Content Studio. Bấm Mở học liệu.
+5. Trình chiếu: chuyển slide trước/sau. Nghe và đọc: chọn giọng tiếng Việt cục bộ, tốc độ 0,75–1,25, bấm Đọc nội dung; dùng Dừng khi cần. Nếu chưa có giọng, bấm Làm mới giọng sau khi thiết bị tải danh sách. Có thể đọc văn bản thay thế; không tự dùng giọng mạng.
+6. Sơ đồ: chọn từng nhánh để đọc nguyên văn ý nguồn. Thẻ ôn tập: hiện/ẩn đáp án và chuyển thẻ. Video: sáu video hướng dẫn cũ, không âm thanh, kèm hướng dẫn thực hành bằng văn bản (không phải phụ đề đồng bộ). Bài kiểm tra gốc vẫn ghi điểm theo cơ chế cũ.
+7. Chế độ mới không lưu tiến độ slide/thẻ, không yêu cầu mic, không tạo MP3/MP4 mới. Không lưu thêm nhóm dữ liệu; thư viện dùng lại Content Studio. Không nhập tài liệu mật hoặc dữ liệu thật học sinh. Video được tải từ website, không bảo đảm có sẵn ngoại tuyến.
+8. Trên điện thoại, thử Chrome/Android hoặc Safari/iPhone trực tiếp thay vì trình duyệt nhúng. Giọng cục bộ phụ thuộc trình duyệt và hệ điều hành; nếu không có giọng Việt được báo localService=true, chức năng đọc không hoạt động. Chưa kiểm thử thiết bị thật.
+9. Kiểm thử: node TEST-V6.3.cjs; chạy các TEST-*.cjs khác để hồi quy. Bản thử nghiệm, chưa triển khai GitHub, chưa kiểm định bảo mật.

@@ -1,0 +1,60 @@
+GPT ACADEMY 365 V9.0 — KIỂM THỬ TỰ ĐỘNG
+
+1. PASS 49 registered tools, 10 groups
+2. PASS seven journeys and 29 steps
+3. PASS all links resolve and parent routes registered
+4. PASS registry deeply frozen
+5. PASS all roles overview
+6. PASS student journeys
+7. PASS teacher journeys
+8. PASS manager journeys
+9. PASS AI journey
+10. PASS unknown role rejected
+11. PASS dashboard renders new and old launchpads
+12. PASS role filters new journey panel
+13. PASS invalid journey and step no navigation
+14. PASS viewing journey no writes
+15. PASS roles not authorization
+16. PASS help points to current docs
+17. PASS guide does not write or fetch
+18. PASS existing QA passes
+19. PASS launch learn step 1 alHub
+20. PASS launch learn step 2 mmHub
+21. PASS launch learn step 3 iaHub
+22. PASS launch learn step 4 stats
+23. PASS launch teach step 1 akHub
+24. PASS launch teach step 2 tcHub
+25. PASS launch teach step 3 csHub
+26. PASS launch teach step 4 tsHub
+27. PASS launch assess step 1 ecoImportHub
+28. PASS launch assess step 2 iaHub
+29. PASS launch assess step 3 exHub
+30. PASS launch assess step 4 anHub
+31. PASS launch code step 1 codeHub
+32. PASS launch code step 2 judgeHub
+33. PASS launch code step 3 olympicHub
+34. PASS launch code step 4 judgeAnalytics
+35. PASS launch manage step 1 sdHub
+36. PASS launch manage step 2 siHub
+37. PASS launch manage step 3 sa88Hub
+38. PASS launch manage step 4 wfHub
+39. PASS launch agents step 1 akHub
+40. PASS launch agents step 2 abHub
+41. PASS launch agents step 3 aaHub
+42. PASS launch agents step 4 localAIHub
+43. PASS launch deploy step 1 epData
+44. PASS launch deploy step 2 mxHub
+45. PASS launch deploy step 3 iam85Hub
+46. PASS launch deploy step 4 cs84Hub
+47. PASS launch deploy step 5 ssRelease
+48. PASS no unexpected data writes from navigation
+49. PASS PWA assets exist
+50. PASS manifest version and new script
+51. PASS readiness includes journey status
+52. PASS public Cloud config empty
+TOTAL 52
+
+Hồi quy: 1.309 PASS / 35 bộ. Tổng: 1.361 PASS / 36 bộ.
+Cú pháp: 67 tệp JavaScript và 1 script inline đạt. 77 tài nguyên PWA tồn tại.
+Kiểm tra đối chiếu ZIP V8.9: không mất tệp; SQL, học liệu kiểm tra mẫu, cấu hình Cloud mẫu và các mô-đun chuyên môn nêu trong kiểm tra không đổi.
+Các assertion nhãn phiên bản/cache của bộ cũ được cập nhật. Môi trường Node.js, DOM giả lập; không phải kiểm thử trình duyệt thật. 29 bước được mở qua hàm điều hướng trong DOM giả lập, không thực hiện tác vụ trong từng công cụ. Chưa kiểm thử GPU, thiết bị, Office, SQL/Supabase thật, triển khai GitHub hoặc kiểm định bảo mật độc lập.

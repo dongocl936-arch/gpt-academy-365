@@ -1,0 +1,51 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context);const results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+
+const throws=s=>{try{run(s);return false}catch{return true}};
+run(`var b=[{id:'a',topic:'DNS',level:'Nhận biết',type:'mcq',text:'DNS là gì?',options:['A','B','C','D'],answer:2},{id:'b',topic:'DNS',level:'Nhận biết',type:'mcq',text:'DNS dùng để?',options:['E','F','G','H'],answer:1},{id:'c',topic:'DNS',level:'Thông hiểu',type:'tf4',text:'Nhận định',options:['A','B','C','D'],answer:[true,false,true,false]},{id:'d',topic:'Python',level:'Vận dụng',type:'short',text:'Kết quả?',options:[],answer:'Đúng'}];var rows=[{topic:'DNS',level:'Nhận biết',type:'mcq',count:2,cents:250,goal:'Nhận biết DNS'},{topic:'DNS',level:'Thông hiểu',type:'tf4',count:1,cents:500,goal:'Giải thích DNS'}];exSave(b);var h=[{fp:iaFingerprint(b[0]),f:0},{fp:iaFingerprint(b[0]),f:1},{fp:iaFingerprint(b[1]),f:1}]`);
+check('46 registered tools',()=>run(`epRoutes.length===49&&epRoute('iaHub')&&epRoutes.every(r=>typeof globalThis[r.fn]==='function')`));
+check('student and teacher access',()=>run(`v3Menus.student.some(x=>x[1]==='iaHub')&&v3Menus.teacher.some(x=>x[1]==='iaHub')&&uiMatches('intelligent assessment','all','student').some(r=>r.fn==='iaHub')`));
+check('history schema',()=>run(`iaValid(h)&&iaValid([])&&!iaValid([{fp:'x',f:0}])&&!iaValid([{fp:h[0].fp,f:.9}])&&!iaValid([{...h[0],name:'test'}])&&!iaValid(Array(501).fill(h[0]))`));
+check('fingerprint changes when question answer changes',()=>run(`iaFingerprint(b[0])!==iaFingerprint({...b[0],answer:1})&&iaFingerprint(b[0])===iaFingerprint({...b[0]})`));
+check('fingerprint changes on wording edit',()=>run(`iaFingerprint(b[0])!==iaFingerprint({...b[0],text:'Khác'})`));
+check('statistics full and fraction',()=>run(`iaStats(b,h)[0].mean===.5&&iaStats(b,h)[0].full===.5&&iaStats(b,h)[2].mean===null`));
+check('adaptive low score first',()=>run(`iaPick(b,h,new Set(),'DNS').id==='a'`));
+check('adaptive skip seen and scope',()=>run(`iaPick(b,h,new Set(['a']),'DNS').id==='c'&&iaPick(b,h,new Set(),'Python').id==='d'`));
+check('no eligible question',()=>run(`iaPick(b,h,new Set(['a','b','c']),'DNS')===null`));
+check('changed version does not inherit history',()=>run(`iaStats([{...b[0],answer:1}],h)[0].n===0`));
+check('matrix count and points',()=>run(`iaMatrix(b,rows).ready&&iaMatrix(b,rows).total===1000&&iaMatrix(b,rows).count===3`));
+check('matrix shortage',()=>run(`iaMatrix(b,[{...rows[0],count:3}]).rows[0].missing===1`));
+check('matrix missing goal',()=>run(`!iaMatrix(b,[{...rows[0],goal:''},rows[1]]).ready`));
+check('matrix duplicate rejects',()=>throws(`iaMatrix(b,[rows[0],rows[0]])`));
+check('matrix invalid decimal cents',()=>throws(`iaMatrix(b,[{...rows[0],cents:1.2}])`));
+check('matrix invalid level',()=>throws(`iaMatrix(b,[{...rows[0],level:'Khác'}])`));
+check('matrix invalid type',()=>throws(`iaMatrix(b,[{...rows[0],type:'constructor'}])`));
+check('matrix wrong total blocks forms',()=>throws(`iaForms(b,[rows[0]],45)`));
+check('forms exact same question set and points',()=>run(`var forms=iaForms(b,rows,45);forms.length===4&&forms.every((e,i)=>e.code===String(101+i)&&e.questions.map(q=>q.id).sort().join()==='a,b,c'&&e.questions.reduce((s,q)=>s+q.points,0)===10)`));
+check('shuffle preserves correct answer',()=>run(`forms.every(e=>e.questions.filter(q=>q.type==='mcq').every(q=>q.options[q.answer]===b.find(x=>x.id===q.id).options[b.find(x=>x.id===q.id).answer]))`));
+check('tf4 scoring partial',()=>run(`exFraction(b[2],[true,false,false,true])===.25&&exFraction(b[2],[true,false,true,false])===1`));
+check('short unicode',()=>run(`exFraction(b[3],'ĐÚNG')===1`));
+check('draft exact source and restoration',()=>run(`var src=csPaste('DNS','Giao thức DNS phân giải tên miền thành địa chỉ IP. Mạng máy tính kết nối các thiết bị.');var drafts=iaDraft(src,'DNS');drafts.length>0&&drafts.every(d=>d.q.type==='short'&&exValid(d.q)&&d.q.text.replace('Điền từ theo nguồn: ','').replace('[…]',d.q.answer)===d.quote&&src.parts.some(p=>p.text.includes(d.quote)))`));
+check('draft dedupe and provenance',()=>run(`var merged=iaMergeDraft(b,drafts);merged.length===b.length+drafts.length&&iaMergeDraft(merged,drafts).length===merged.length&&merged[b.length].sourceRef.quote===drafts[0].quote`));
+check('invalid draft rejected',()=>throws(`iaMergeDraft(b,[{q:{}}])`));
+check('rubric weighted result',()=>run(`var rr=[{name:'A',weight:40,level:4},{name:'B',weight:30,level:3},{name:'C',weight:20,level:2},{name:'D',weight:10,level:1}];iaRubric(rr)===7.5`));
+check('rubric invalid total',()=>throws(`iaRubric(rr.map(r=>({...r,weight:20})))`));
+check('rubric invalid level',()=>throws(`iaRubric(rr.map(r=>({...r,level:5})))`));
+check('history backup',()=>run(`iaWrite(h);v3Validate({format:'GA365-platform',version:1,data:{[iaKey]:JSON.stringify(h)}})[iaKey]===JSON.stringify(h)`));
+check('invalid history backup rejects',()=>throws(`v3Validate({format:'GA365-platform',version:1,data:{[iaKey]:'[{"fp":"bad","f":1}]'}})`));
+check('old backup merge retains history',()=>run(`epRestorePlan({},epSnapshot(),'merge').target[iaKey]===JSON.stringify(h)`));
+check('practice UI and duplicate submission protection',()=>run(`iaHub();iaEl('iaTopic').value='DNS';iaStart();iaEl('iaAnswer').value=String(iaSession.q.answer);iaSubmit();var n=iaRead().length;iaSubmit();iaSession.done===1&&iaRead().length===n&&iaEl('iaFeedback').innerHTML.includes('Đáp án')`));
+check('practice next no repeats',()=>run(`iaNext();iaSession.q.id!=='a'&&iaSession.seen.size===2`));
+check('blank answer rejected',()=>run(`iaSession.q=b[0];iaEl('iaAnswer').value='';try{iaAnswer(b[0]);false}catch{true}`));
+check('matrix UI preview and approval guard',()=>run(`iaMatrixUI();iaRows=rows;iaEl('iaMinutes').value='45';iaGenerate();iaEl('iaFormApprove').checked=false;iaExportForms(false);iaEl('iaForms').innerHTML.includes('xem đề và đáp án')&&iaEl('iaStatus').textContent.includes('xác nhận')`));
+check('matrix remove invalidates forms',()=>run(`iaRemoveRow(0);iaCurrentForms===null`));
+check('draft approval guard',()=>run(`iaDraftUI();iaDrafts=drafts;iaEl('iaDraftApprove').checked=false;iaSaveDraft();exRead().length===b.length&&iaEl('iaStatus').textContent.includes('xác nhận')`));
+check('Excel and Word blobs',()=>run(`sxSheet([['Điểm',10]]).size>100&&sxDoc(exExamText(forms[0],false)).size>100`));
+check('QA 14/14',()=>run(`epChecks().length===14&&epChecks().every(x=>x.ok)`));
+check('cache and manifest',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'")&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./intelligent-assessment.js')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0'));
+results.forEach((x,i)=>console.log(`${i+1}. PASS ${x}`));console.log('TOTAL '+results.length);

@@ -1,0 +1,60 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',value:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,btoa,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context),results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+function reject(name,s){check(name,()=>{assert.throws(()=>run(s));return true})}
+async function rejectAsync(name,s){await assert.rejects(run(s));results.push(name);}
+run(`var sample=[{id:'KB-demo',title:'RAG và AI',category:'Chủ đề',type:'paste',parts:[{loc:'Đoạn 1',text:'RAG là truy xuất tăng cường. AI tạo sinh sử dụng tài liệu để hỗ trợ trả lời.'},{loc:'Đoạn 2',text:'RAG và mô hình ngôn ngữ lớn có thể hỗ trợ học tập.'}]}];var aR=akRows('personal',sample);var aiConcept=irConcepts.findIndex(a=>a[0]==='ai'),ragConcept=irConcepts.findIndex(a=>a[0]==='rag');`);
+check('49 routes 10 groups',()=>run('epRoutes.length===49&&epGroups.length===10'));
+check('RAG link',()=>run('irHub();app.innerHTML.includes("akHub()")'));
+check('advanced hub default built-in',()=>run(`akHub();app.innerHTML.includes('value="builtin"')&&app.innerHTML.includes("akConsent")`));
+check('38 concepts',()=>run('irConcepts.length===38'));
+check('370 built-in rows',()=>run('akRows("builtin").length===370'));
+check('60 lessons',()=>run('akRows("lesson").length===60'));
+check('100 prompts',()=>run('akRows("prompt").length===100'));
+check('210 practices',()=>run('akRows("practice").length===210'));
+check('personal chunks preserve text',()=>run('aR.length===2&&aR.every(r=>sample[0].parts[r.part].text.slice(r.start,r.end)===r.body)'));
+check('combined rows',()=>run('akRows("both",sample).length===372'));
+reject('invalid scope','akRows("other",sample)');
+reject('invalid personal schema','akRows("personal",[{}])');
+reject('invalid concept','akQuery("RAG","builtin",38)');
+reject('fractional concept','akQuery("RAG","builtin",1.5)');
+reject('empty query no concept','akQuery("  ","builtin",-1)');
+reject('overlong query','akQuery("x".repeat(501),"builtin",-1)');
+check('concept only query',()=>run('akQuery("","personal",ragConcept,sample).hits.length>0'));
+check('filter keeps exact concept',()=>run('akConceptFilter(aR,ragConcept).every(r=>irPrepareRow(r).c.includes(ragConcept))'));
+check('query results bounded',()=>run('akQuery("AI","builtin").hits.length<=8'));
+check('no result for unmatched query',()=>run('akQuery("zzzxxyyqq","personal",-1,sample).hits.length===0'));
+check('Vietnamese without accents',()=>run('JSON.stringify(akQuery("truy xuất tăng cường","personal",-1,sample).hits.map(h=>h.id))===JSON.stringify(akQuery("truy xuat tang cuong","personal",-1,sample).hits.map(h=>h.id))'));
+check('graph counts unique documents not chunks',()=>run('var graph=akGraph(aR);graph.documents===1&&graph.nodes.every(n=>n.count===1)&&graph.edges.every(e=>e.count===1)'));
+check('graph links observed concepts',()=>run('graph.edges.some(e=>[e.a,e.b].includes(aiConcept)&&[e.a,e.b].includes(ragConcept))'));
+check('empty graph',()=>run('akGraph([]).nodes.length===0&&akGraph([]).edges.length===0'));
+check('graph caps',()=>run('var g2=akGraph(akRows("builtin"));g2.nodes.length<=12&&g2.edges.length<=24&&g2.edges.every(e=>g2.nodes.some(n=>n.id===e.a)&&g2.nodes.some(n=>n.id===e.b))'));
+check('inventory distinguishes chunks and documents',()=>run('akInventory(aR).documents===1&&akInventory(aR).chunks===2'));
+check('inventory group category',()=>run('akInventory(aR).groups[0].category==="Chủ đề"'));
+check('empty inventory',()=>run('akInventory([]).documents===0'));
+check('source exact verification',()=>run('akVerify(aR[0],aR)'));
+check('source edited body refused',()=>run('!akVerify({...aR[0],body:"changed"},aR)'));
+check('source edited offset refused',()=>run('!akVerify({...aR[0],start:1},aR)'));
+check('source changed location refused',()=>run('!akVerify({...aR[0],loc:"other"},aR)'));
+check('source deleted refused',()=>run('!akVerify(aR[0],[])'));
+check('source changed title refused',()=>run('!akVerify({...aR[0],title:"other"},aR)'));
+check('built-in search independent of corrupt personal store',()=>run('localStorage.setItem(kbKey,"bad");akQuery("AI","builtin").hits.length>0'));
+check('personal consent required before read',()=>run('akHub();akEl("akQ").value="RAG";akEl("akScope").value="personal";akEl("akConcept").value="-1";akEl("akConsent").checked=false;akFind();akSession===null&&akEl("akStatus").textContent.includes("xác nhận")'));
+check('personal inventory consent required',()=>run('akLibrary();akEl("akStatus").textContent.includes("xác nhận")'));
+check('consented search renders result',()=>run('kbWrite(sample);akEl("akConsent").checked=true;akFind();akSession.hits.length>0&&akEl("akResults").innerHTML.includes("RAG")'));
+check('check current source',()=>run('akCheck(0)&&akEl("akVerify0").textContent.includes("khớp nguồn")'));
+check('stale source check',()=>run('kbWrite([]);!akCheck(0)&&akEl("akVerify0").textContent.includes("thay đổi")'));
+check('stale source export blocked',()=>run('var akExports=[];sxDownload=(name,blob)=>akExports.push({name,blob});akExport();akExports.length===0&&akEl("akStatus").textContent.includes("thay đổi")'));
+check('permission revoked blocks export',()=>run('kbWrite(sample);akEl("akConsent").checked=false;akExport();akExports.length===0'));
+check('export needs explicit confirmation',()=>run('akEl("akConsent").checked=true;akFind();confirm=()=>false;akExport();akExports.length===0'));
+check('approved current export creates blob',()=>run('confirm=()=>true;akExport();akExports.length===1&&akExports[0].blob instanceof Blob'));
+check('input change invalidates session',()=>run('akEl("akQ").value="other";!akCurrent()'));
+check('leave removes session',()=>run('ecoStop();akSession===null'));
+check('no additional backup key',()=>run('!v3Keys.some(k=>/advancedknowledge|ak86/i.test(k))'));
+check('QA',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
+check('new module in shell',()=>html.includes('src="advanced-knowledge.js"')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("'./advanced-knowledge.js'")&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0'));
+results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

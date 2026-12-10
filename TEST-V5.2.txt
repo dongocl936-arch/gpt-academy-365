@@ -1,0 +1,36 @@
+V5.2 — KẾT QUẢ KIỂM THỬ
+Node.js VM, DOM và localStorage giả lập. 32 kiểm thử mới + 132 hồi quy = 164 kiểm thử đạt. Các điều kiện phụ thuộc số phiên bản và số tuyến trong V5.0/V5.1 đã cập nhật; logic lịch sử giữ nguyên.
+1. PASS new tool registered and 39 previous routes retained
+2. PASS search and workspace navigation
+3. PASS valid paste source
+4. PASS extract exact source fragments with location
+5. PASS cloze answer reconstructs original
+6. PASS eight slides without fabricated source
+7. PASS script quotes and cites original
+8. PASS max six unique excerpts
+9. PASS empty and short source rejected
+10. PASS limit input 18000 and title length
+11. PASS long unbroken passage rejected not invented
+12. PASS all 60 built-in lessons have valid extractable source
+13. PASS personal source lookup and focus
+14. PASS missing source and focus rejected
+15. PASS SVG escaped markup, no external resources
+16. PASS two distinct diagram variants
+17. PASS wrapping does not lose words
+18. PASS text includes provenance
+19. PASS valid library and rejects duplicate ids
+20. PASS library limit
+21. PASS storage roundtrip
+22. PASS invalid library does not delete data
+23. PASS backup validation rejects corrupt library
+24. PASS old backup merge retains library
+25. PASS hub and library render
+26. PASS source display and reveal cards
+27. PASS approval required for export/save
+28. PASS approval returns current draft only
+29. PASS speech unsupported fails with useful message
+30. PASS PPTX DOCX XLSX blob construction
+31. PASS versioned shell contains module
+32. PASS 14 integration checks still pass
+TOTAL 32
+Hồi quy: V4.3 22; V4.4 22; V4.5 33; V5.0 26; V5.1 29. node --check mọi JS: đạt. Mẫu xuất: XML và CRC ZIP hợp lệ; python-pptx đọc 8 slide và nội dung nguồn; python-docx đọc văn bản nguồn; openpyxl đọc 3 thẻ; hai SVG phân tích XML được. Không kiểm tra hiển thị Office/SVG trực quan, TTS thực tế, trình duyệt, Supabase hoặc triển khai GitHub.

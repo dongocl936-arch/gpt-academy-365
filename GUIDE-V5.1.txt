@@ -1,0 +1,30 @@
+GPT ACADEMY 365 V5.1 — SCHOOL PILOT — FREE
+Kế thừa V5.0; bổ sung một công cụ, tổng cộng 39 công cụ trong 10 phân hệ. Đây là bộ công cụ chuẩn bị thử nghiệm, không phải kết quả thử nghiệm tại trường.
+
+1. Triển khai an toàn
+- Sao lưu bản đang dùng bằng Data Center; dùng hồ sơ trình duyệt riêng và bản GitHub Pages thử nghiệm. Các kho cùng tên miền có thể dùng chung localStorage. Không xóa dữ liệu website để ép cập nhật.
+- Giải nén ZIP, tải tất cả tệp gốc lên kho thử nghiệm. Không tải dữ liệu, bản sao, mật khẩu hay tệp phản hồi lên GitHub công khai. Đóng các tab cũ, mở lại khi bản mới đã triển khai; xác nhận V5.1.
+- Mở Tổng quan → School Pilot. Kiểm tra tích hợp 14 mục chỉ xác nhận cấu trúc/logic. Checklist 12 mục là tự khai; không chứng nhận an toàn.
+- Chỉ dùng tài liệu mẫu, dữ liệu giả và tài khoản giả; việc thử nghiệm cần được người phụ trách/nhà trường chấp thuận. Không buộc người tham gia phản hồi, không dùng phản hồi để chấm điểm. Không đưa dữ liệu nhạy cảm vào app.
+- Nếu gặp lỗi chặn, dừng chức năng đó và báo người phụ trách. Chỉ dùng Supabase, Local AI tùy chọn khi kiểm thử riêng đã đạt. Chưa kiểm định phân quyền Supabase trên máy chủ thật; không dùng cho dữ liệu thật hoặc thi chính thức.
+
+2. Gợi ý thử nghiệm nhỏ (không phải sự kiện đã tổ chức)
+- Buổi 1: người phụ trách tự kiểm Windows, điện thoại, học liệu, sao lưu/khôi phục dữ liệu giả, các tệp xuất và quyền riêng tư; đánh dấu checklist.
+- Buổi 2: nhóm nhỏ tình nguyện, được hướng dẫn, thử bài học AI, lịch ôn, hoặc bài Python tự viết. Không yêu cầu họ đăng nhập bằng danh tính thật. Dành 20–30 phút theo điều kiện thực tế.
+- Buổi 3: giáo viên thử tạo đề và PPTX với tài liệu giả; người điều phối nhận phản hồi qua kênh riêng đã thống nhất. Chỉ mở rộng sau khi xử lý lỗi, kiểm thử lại và được phê duyệt.
+
+3. Phản hồi tự nguyện
+- Mở School Pilot → Tạo tệp phản hồi, chọn 7 trường cố định (vai trò, thiết bị, công cụ, mức dễ dùng, kết quả, nhóm lỗi, mức lỗi). Vai trò, thiết bị, mức dễ dùng và kết quả có lựa chọn không nêu/không đánh giá. Không có trường văn bản tự do, không có điểm, tên, email, mã lớp, dấu thời gian hay định danh thiết bị trong nội dung JSON.
+- Xác nhận tự nguyện, tải JSON. Không có tự động gửi mạng; người tham gia tự quyết định gửi cho người điều phối hay không. Việc chia sẻ qua kênh khác có thể làm lộ danh tính người gửi; không gọi là ẩn danh tuyệt đối. Không đưa vào kho công khai.
+- ID UUID ngẫu nhiên theo phiếu, dùng để phát hiện bản sao của cùng tệp. Không xác định người duy nhất. Tải lại cấu hình không đổi trong cùng màn hình dùng lại ID; mở lại màn hình tạo phiếu khác. Không thể ngăn một người gửi nhiều phiếu hoặc xác thực kết quả.
+
+4. Điều phối
+- Mở Điều phối thử nghiệm. Đánh dấu 12 mục, lưu. Chỉ hai mục tùy chọn (Cloud, Local AI) được chọn không áp dụng.
+- Nhập 1–100 tệp JSON mỗi lần (mỗi tệp ≤500 KB, tổng ≤500 phiếu/lượt, tối đa 500 phiếu lưu trên một thiết bị). Nhập theo lô; phiếu trùng giống hệt bỏ qua, trùng ID khác nội dung hoặc sai cấu trúc thì từ chối cả lượt. Không nhập bản sao platform tại đây.
+- Báo cáo hiển thị số phiếu, tỷ lệ hoàn thành trong số phiếu có đánh giá kết quả, số phiếu báo lỗi chặn và số lỗi theo phân hệ. Không suy diễn số người, năng lực hoặc hiệu quả dạy học từ các số này. Phản hồi ít có thể nhận diện gián tiếp; không công bố bảng chi tiết.
+- Xuất XLSX tổng hợp (không chứa ID phiếu) hoặc JSON lô phản hồi để lưu riêng. Phiếu và checklist nằm trong academySchoolPilotV51, được sao lưu cùng platform. JSON không mã hóa; giữ nơi riêng tư, xóa khi không còn cần. Có nút xóa toàn bộ dữ liệu School Pilot cục bộ; không xóa dữ liệu khác. Xóa không thu hồi được bản sao đã chia sẻ.
+- Không có máy chủ thu phản hồi, đồng bộ tự động, telemetry, theo dõi nền, hay hệ thống xử lý ticket. Nhật ký lỗi là nhóm lỗi do người tham gia tự chọn; không lưu nội dung lỗi trình duyệt, URL hay stack trace. Chỉ báo cáo số lượng tổng hợp.
+
+5. Hạn chế và tài liệu
+- Xem GUIDE-V5.0.txt cho các chức năng kế thừa, CLOUD-SETUP-V4.4.txt cho backend thử nghiệm, TEST-V5.1.txt cho kiểm thử. Bản sao lưu toàn bộ V5.0 có thể giữ dữ liệu V5.1 nếu dùng chế độ merge mặc định; chế độ replace có thể xóa nhóm Pilot thiếu trong tệp. Sao lưu trước.
+- Không phải bản phát hành ổn định; chưa có dữ liệu thử nghiệm tại trường, chưa kiểm thử trình duyệt thật hoặc Office thực tế, chưa triển khai GitHub/Supabase. Kiểm thử Node.js sử dụng DOM và localStorage giả lập. Không dùng dữ liệu thật trước khi có thẩm định bảo mật và phê duyệt.

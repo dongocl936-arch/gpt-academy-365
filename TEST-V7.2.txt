@@ -1,0 +1,63 @@
+GPT ACADEMY 365 V7.2 — SECURITY & PRIVACY
+587 kiểm thử đạt: 35 mới, 552 hồi quy.
+Node.js v22.16.0; Web Crypto thật, DOM/localStorage giả lập.
+TEST-V4.3.cjs: 22 PASS
+TEST-V4.4.cjs: 22 PASS
+TEST-V4.5.cjs: 33 PASS
+TEST-V5.0.cjs: 26 PASS
+TEST-V5.1.cjs: 29 PASS
+TEST-V5.2.cjs: 32 PASS
+TEST-V5.3.cjs: 34 PASS
+TEST-V5.4.cjs: 34 PASS
+TEST-V5.5.cjs: 44 PASS
+TEST-V6.0.cjs: 41 PASS
+TEST-V6.1.cjs: 30 PASS
+TEST-V6.2.cjs: 30 PASS
+TEST-V6.3.cjs: 31 PASS
+TEST-V6.4.cjs: 40 PASS
+TEST-V6.5.cjs: 40 PASS
+TEST-V7.0.cjs: 36 PASS
+TEST-V7.1.cjs: 28 PASS
+TEST-V7.2.cjs: 35 PASS
+
+Kiểm thử V7.2 chi tiết:
+1. PASS 48 tools and 14 integration checks preserved
+2. PASS AES GCM envelope exact parameters
+3. PASS salt 16 bytes and IV 12 bytes
+4. PASS export has neither plaintext group nor password
+5. PASS actual Web Crypto decrypt recovers exact snapshot
+6. PASS fresh salt, nonce and ciphertext on second export
+7. PASS wrong password rejected
+8. PASS wrong password whitespace not trimmed
+9. PASS short password rejected
+10. PASS long password rejected
+11. PASS unknown group rejected before encryption
+12. PASS invalid data rejected before encryption
+13. PASS unbounded KDF iteration count rejected
+14. PASS unknown algorithm rejected
+15. PASS unknown envelope field rejected
+16. PASS invalid salt encoding rejected
+17. PASS incorrect IV length rejected
+18. PASS noncanonical base64 rejected
+19. PASS ciphertext modification detected
+20. PASS salt modification detected
+21. PASS nonce modification detected
+22. PASS missing Web Crypto fails closed
+23. PASS encrypted export and import visible in Data Center
+24. PASS encrypted import previews without writing and clears password
+25. PASS no restore without approval
+26. PASS approved encrypted restore applies only allowed keys
+27. PASS wrong password clears stale plan and leaves data intact
+28. PASS legacy unencrypted backup still previews
+29. PASS stale preview prevents overwriting newer data
+30. PASS mismatched confirmation blocks download and clears inputs
+31. PASS UI exports encrypted envelope only
+32. PASS advisory detects English and Vietnamese patterns only in matching snippets
+33. PASS source preview permits declining
+34. PASS source content unchanged by warning
+35. PASS new module in cache and manifest version
+TOTAL 35
+
+Cú pháp mọi JavaScript và inline, danh sách script/cache tồn tại: đạt.
+Bộ test cũ chỉ chỉnh nhận diện phiên bản, cache đang hoạt động/phiên trước.
+Chưa kiểm thử trình duyệt thật, mobile, hiệu năng KDF trên mobile, bảo mật toàn diện, Supabase, hoặc triển khai GitHub.

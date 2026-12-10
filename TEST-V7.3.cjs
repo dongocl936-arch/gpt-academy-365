@@ -1,0 +1,51 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+vm.runInContext(fs.readFileSync(path.join(dir,'slides-template.js'),'utf8'),context,{filename:'slides-template.js'});
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context);const results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+
+run(`var base={topic:'Trí tuệ nhân tạo',goal:'Giải thích và kiểm chứng',grade:12,minutes:45,scope:'lesson',steps:['source','plan','content','report'],year:2026,term:1,allowPersonal:false,allowSchool:false};var before=JSON.stringify([...v3Keys.map(k=>localStorage.getItem(k))]);var r=auRun(base)`);
+check('49 registered routes, all resolve',()=>run(`epRoutes.length===49&&epRoute('auHub')&&epRoutes.every(x=>typeof globalThis[x.fn]==='function')`));
+check('14 existing QA checks pass',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
+check('all templates valid',()=>run('auTemplates.length===4&&auTemplates.every(t=>auStepsValid(t[1]))'));
+check('pipeline order and actual results',()=>run('r.steps.map(x=>x.tool).join(",")===base.steps.join(",")&&r.steps.every(x=>x.text.length>10)'));
+check('source to content carries exact selected sentences',()=>run(`var hh=irSearch(base.topic,'lesson','hybrid',3);var ss={title:base.topic,source:'Giáo trình AI',parts:hh.map((h,i)=>({loc:'R'+(i+1)+' · '+h.id,text:h.body}))};var bb=csBuild(ss);bb.facts.every(f=>hh.some(h=>h.body.includes(f.text)))&&r.steps[2].text===csText(ss,bb)&&hh.every(h=>r.steps[0].text.includes(h.body))`));
+check('plan uses goal and duration',()=>run(`r.steps[1].text.includes(base.goal)&&r.steps[1].text.includes('45 phút')`));
+check('time allocation exactly 45',()=>run(`Array.from(r.steps[1].text.matchAll(/^(\x5cd+) phút:/gm),m=>+m[1]).reduce((a,b)=>a+b,0)===45`));
+check('report contains all earlier outputs',()=>run('r.steps.every(s=>r.text.includes(s.text))'));
+check('eight slides carried from Content Studio',()=>run('r.slides.length===8&&JSON.stringify(r.slides)===JSON.stringify(bb.slides)'));
+check('run has no persistent writes',()=>run('before===JSON.stringify([...v3Keys.map(k=>localStorage.getItem(k))])'));
+check('custom allowed ordering',()=>run(`auRun({...base,steps:['source','content','plan','report']}).steps[1].tool==='content'`));
+check('plan-only no slide output',()=>run(`auRun({...base,steps:['source','plan','report']}).slides===null`));
+check('reject duplicate tool',()=>run(`!auStepsValid(['source','plan','plan','report'])`));
+check('reject unknown tool and arbitrary route',()=>run(`!auStepsValid(['source','ccHub','report'])&&!auStepsValid(['source','eval','report'])`));
+check('reject missing source, wrong final step',()=>run(`!auStepsValid(['plan','report'])&&!auStepsValid(['source','report','plan'])`));
+check('reject invalid duration',()=>{assert.throws(()=>run('auRun({...base,minutes:0})'));return true});
+check('reject personal read without consent',()=>{assert.throws(()=>run('auRun({...base,scope:"personal"})'),/cho phép/);return true});
+check('reject school read without consent',()=>{assert.throws(()=>run('auRun({...base,steps:["school","report"]})'),/cho phép/);return true});
+check('missing source fails closed',()=>{assert.throws(()=>run('auRun({...base,topic:"zzxxqqvvpp"})'),/Không tìm thấy/);return true});
+run(`kbWrite([kbMake('Mạng máy tính','Tin học','paste',[{loc:'Trang 1',text:'Giao thức DNS chuyển tên miền thành địa chỉ IP tương ứng.'}], 'KB-test')]);var personal=auRun({...base,topic:'DNS',scope:'personal',allowPersonal:true})`);
+check('personal scope reads only selected source',()=>run(`personal.text.includes('Giao thức DNS chuyển tên miền thành địa chỉ IP tương ứng.')&&personal.steps[0].text.includes('KB-test')&&!personal.steps[0].text.includes('GA-lesson')`));
+check('builtin excludes personal text',()=>run(`!auRun(base).text.includes('Giao thức DNS chuyển tên miền thành địa chỉ IP tương ứng.')`));
+check('empty school fails closed',()=>{assert.throws(()=>run('auRun({...base,steps:["school","report"],allowSchool:true})'),/Không có dòng/);return true});
+run(`var dep={id:smNewId(),name:'Tin học'};smWrite({departments:[dep],plans:[{id:smNewId(),department:dep.id,year:2026,term:1,week:1,grade:12,subject:'Tin học',topic:'AI',planned:4,completed:3}],resources:[]});var school=auRun({...base,steps:['school','report'],allowSchool:true})`);
+check('school report real aggregate',()=>run(`school.text.includes('Số tiết kế hoạch: 4. Hoàn thành: 3. Còn lại: 1.')&&school.text.includes('Tin học: 3/4')&&school.slides===null`));
+check('school semester filtered',()=>{assert.throws(()=>run('auRun({...base,term:2,steps:["school","report"],allowSchool:true})'),/Không có dòng/);return true});
+run(`auHub();var setForm=()=>{for(const [k,val] of Object.entries({auTopic:base.topic,auGoal:base.goal,auGrade:'12',auMinutes:'45',auScope:'lesson',auSteps:base.steps.join(','),auYear:'2026',auTerm:'1'}))auEl(k).value=val;auEl('auPersonal').checked=false;auEl('auSchool').checked=false};setForm();auExecute();var downloads=[];sxDownload=(name,blob)=>downloads.push({name,blob});`);
+check('UI blocks save and export before review',()=>run(`auAction('word');auAction('save');auAction('history');downloads.length===0&&!localStorage.getItem(auKey)&&!localStorage.getItem(tsKey)`));
+check('UI blocks modified result even when checkbox selected',()=>run(`auEl('auApprove').checked=true;auEl('auOut').value+=' tamper';auAction('word');downloads.length===0`));
+check('UI blocks stale configuration',()=>run(`auEl('auOut').value=auLast.text;auEl('auTopic').value='Khác';auAction('word');downloads.length===0`));
+run(`setForm();auExecute();auEl('auApprove').checked=true;auAction('word');auAction('slides')`);
+check('approved DOCX and PPTX blobs generated',()=>run(`downloads.length===2&&downloads[0].name.endsWith('.docx')&&downloads[1].name.endsWith('.pptx')&&downloads.every(x=>x.blob instanceof Blob&&x.blob.size>100)`));
+check('approved Teacher Studio save once',()=>run(`auAction('save');auAction('save');tsRead().length===1&&tsRead()[0].text===auLast.text`));
+check('reviewed history no topic, source or product',()=>run(`auAction('history');auAction('history');auRead().length===1&&Object.keys(auRead()[0]).sort().join(',')==='date,result,steps'&&!localStorage.getItem(auKey).includes(base.topic)`));
+check('history integrates with validated backup',()=>run(`v3Keys.includes(auKey)&&v3Validate({format:'GA365-platform',version:1,data:{[auKey]:localStorage.getItem(auKey)}})[auKey]===localStorage.getItem(auKey)`));
+check('invalid history cannot restore',()=>{assert.throws(()=>run(`v3Validate({format:'GA365-platform',version:1,data:{[auKey]:'[{"result":"reviewed","steps":["eval"]}]'}})`),/Nhật ký/);return true});
+check('history cap 100',()=>run(`for(let i=0;i<105;i++)auRecord(r);auRead().length===100`));
+check('legacy backup unchanged',()=>run(`v3Validate({format:'GA365-platform',version:1,data:{academyScores:'{"1":5}'}}).academyScores==='{"1":5}'`));
+check('invalidate removes draft and consent',()=>run(`auInvalidate();!auLast&&!auEl('auApprove').checked&&auEl('auOut').value===''`));
+check('module included in PWA and manifest',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./automation-studio.js')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0'));
+results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

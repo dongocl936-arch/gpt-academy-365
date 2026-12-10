@@ -1,0 +1,84 @@
+GPT Academy 365 V8.1 — KẾT QUẢ KIỂM THỬ
+Node.js v22.16.0
+27 bộ kiểm thử, 957/957 đạt: 910 hồi quy + 47 mới.
+
+TEST-V4.3: 22 đạt
+TEST-V4.4: 22 đạt
+TEST-V4.5: 33 đạt
+TEST-V5.0: 26 đạt
+TEST-V5.1: 29 đạt
+TEST-V5.2: 32 đạt
+TEST-V5.3: 34 đạt
+TEST-V5.4: 34 đạt
+TEST-V5.5: 44 đạt
+TEST-V6.0: 41 đạt
+TEST-V6.1: 30 đạt
+TEST-V6.2: 30 đạt
+TEST-V6.3: 31 đạt
+TEST-V6.4: 40 đạt
+TEST-V6.5: 40 đạt
+TEST-V7.0: 36 đạt
+TEST-V7.1: 28 đạt
+TEST-V7.2: 35 đạt
+TEST-V7.3: 36 đạt
+TEST-V7.4: 40 đạt
+TEST-V7.5: 43 đạt
+TEST-V7.6: 42 đạt
+TEST-V7.7: 37 đạt
+TEST-V7.8: 43 đạt
+TEST-V7.9: 44 đạt
+TEST-V8.0: 38 đạt
+TEST-V8.1: 47 đạt
+
+1. PASS route counts unchanged
+2. PASS iPhone detection
+3. PASS iPad desktop UA
+4. PASS Mac not mislabelled
+5. PASS Android detection
+6. PASS Zalo hint
+7. PASS other embedded browser hint
+8. PASS iOS alternate browser not Safari
+9. PASS iOS guide
+10. PASS Android guide
+11. PASS desktop guide
+12. PASS standalone guide
+13. PASS no API voice fallback
+14. PASS empty voice list distinguishes pending
+15. PASS only local Vietnamese voices
+16. PASS local Vietnamese available
+17. PASS fixed phrase and local voice
+18. PASS stop and stale event ignored
+19. PASS end requires audible confirmation
+20. PASS voice error handled
+21. PASS no remote fallback
+22. PASS navigation cancels sample
+23. PASS menu aria state
+24. PASS menu toggle
+25. PASS search focuses actual field
+26. PASS diagnostics no local storage writes
+27. PASS snapshot no raw UA
+28. PASS offline report
+29. PASS PWA controller distinct from support
+30. PASS standalone detected
+31. PASS install unavailable by default
+32. PASS install request once, accepted
+33. PASS dismiss install without claiming success
+34. PASS install failure releases lock
+35. PASS mobile route renders
+36. PASS diagnostics update renders counts
+37. PASS no microphone or media recording
+38. PASS viewport preserves zoom and safe areas
+39. PASS mobile toolbar connected and labelled
+40. PASS mobile stylesheet responsive
+41. PASS PWA assets and version
+42. PASS apple touch icon included
+43. PASS event capture and deferred prompt
+44. PASS appinstalled clears offer
+45. PASS escape closes menu and restores focus
+46. PASS pagehide cancels speech
+47. PASS QA remains 14/14
+TOTAL 47
+
+Cú pháp 59 tệp JS và inline: đạt.
+56 script, 5 stylesheet, 67 tài nguyên shell: hiện diện.
+Mô phỏng DOM, giọng đọc, sự kiện cài PWA; chưa kiểm thử trình duyệt, GPU, thiết bị thật hoặc âm thanh. Không kiểm định bảo mật độc lập. Chưa triển khai GitHub. Điều kiện nhận diện phiên bản/cache ở bộ cũ được cập nhật.

@@ -1,0 +1,60 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const dir=__dirname;const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');const mem=new Map();const els=new Map();const element=()=>({innerHTML:'',textContent:'',value:'',isConnected:true,dataset:{},setAttribute(){},addEventListener(){}});const document={querySelector(k){if(!els.has(k))els.set(k,element());return els.get(k)},getElementById(k){return this.querySelector('#'+k)},querySelectorAll(){return []},documentElement:{dataset:{}}};
+const context=vm.createContext({console,document,atob,btoa,localStorage:{getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,String(v)),removeItem:k=>mem.delete(k)},navigator:{},location:{protocol:'file:'},matchMedia:()=>({matches:false}),alert(){},confirm:()=>true,setTimeout,clearTimeout,setInterval,clearInterval,TextEncoder,TextDecoder,Blob,URL,crypto:require('crypto').webcrypto,Date,AbortSignal,fetch:async()=>{throw Error("unexpected network")}});
+for(const m of html.matchAll(/<script src="([^"]+)"><\/script>/g)){vm.runInContext(fs.readFileSync(path.join(dir,m[1]),'utf8'),context,{filename:m[1]});}
+const inline=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];vm.runInContext(inline,context,{filename:'index-inline.js'});
+
+const run=s=>vm.runInContext(s,context),results=[];function check(name,fn){assert(fn(),name);results.push(name)}
+function reject(name,s){check(name,()=>{assert.throws(()=>run(s));return true})}
+async function rejectAsync(name,s){await assert.rejects(run(s));results.push(name);}
+run(`var sample=[{id:'KB-demo',title:'RAG và AI',category:'Chủ đề',type:'paste',parts:[{loc:'Đoạn 1',text:'RAG là truy xuất tăng cường. AI tạo sinh sử dụng tài liệu để hỗ trợ trả lời.'},{loc:'Đoạn 2',text:'RAG và mô hình ngôn ngữ lớn có thể hỗ trợ học tập.'}]}];var aR=akRows('personal',sample);var aiConcept=irConcepts.findIndex(a=>a[0]==='ai'),ragConcept=irConcepts.findIndex(a=>a[0]==='rag');`);
+run(`var d1={id:'SM-'+'1'.repeat(32),name:'Tin học thử nghiệm'},d2={id:'SM-'+'2'.repeat(32),name:'Toán thử nghiệm'};var p1={id:'SM-'+'3'.repeat(32),department:d1.id,year:2026,term:1,week:2,grade:12,subject:'Tin học',topic:'AI',planned:6,completed:4};var p2={...p1,id:'SM-'+'4'.repeat(32),week:8,planned:5,completed:0};var p3={...p1,id:'SM-'+'5'.repeat(32),term:2,planned:9,completed:9};var r1={id:'SM-'+'6'.repeat(32),department:d1.id,title:'Bài mẫu',type:'Bài giảng',status:'Dự thảo'};var s88={departments:[d1,d2],plans:[p1,p2,p3],resources:[r1]};var v88={year:2026,term:1,department:'all',week:4,mode:'combined'};var b88=sa88Build(s88,v88);`);
+check('catalog unchanged',()=>run('epRoutes.length===49&&epGroups.length===10'));
+check('three modes',()=>run('Object.keys(sa88Modes).length===3'));
+check('source valid',()=>run('smValid(s88)'));
+check('correct cutoff',()=>run('b88.r.total.planned===6&&b88.r.total.completed===4&&b88.r.total.remaining===2&&b88.r.later===1'));
+check('four review suggestions',()=>run('b88.tasks.length===4'));
+check('missing not zero performance',()=>run('b88.r.byDepartment[1].rate===null&&b88.tasks.some(t=>t[1]==="Chưa có dữ liệu kế hoạch")'));
+check('resource count',()=>run('b88.r.resources.all===1&&b88.r.resources.draft===1'));
+check('term filter',()=>run('sa88Build(s88,{...v88,term:2}).r.total.planned===9'));
+check('department filter',()=>run('sa88Build(s88,{...v88,department:d1.id}).tasks.length===2'));
+check('later week included',()=>run('sa88Build(s88,{...v88,week:8}).r.total.planned===11'));
+check('progress only',()=>run('sa88Build(s88,{...v88,mode:"progress"}).tasks.length===2'));
+check('resources only',()=>run('sa88Build(s88,{...v88,mode:"resources"}).tasks.length===2&&!sa88Build(s88,{...v88,mode:"resources"}).text.includes("Tiết kế hoạch")'));
+check('resources all terms explicitly',()=>run('b88.text.includes("mọi năm/kỳ")'));
+check('no overclaim',()=>run('b88.text.includes("không kết luận quá hạn")&&b88.text.includes("không phải báo cáo chính thức")'));
+check('empty scope',()=>run('sa88Build(smEmpty(),v88).r.total.rate===null&&sa88Build(smEmpty(),v88).tasks.length===0'));
+check('no flags not proof',()=>run('sa88Build({departments:[d1],plans:[{...p1,completed:6}],resources:[{...r1,status:"Đã rà soát"}]},v88).text.includes("không khẳng định")'));
+check('pure build',()=>!mem.has('academySchoolManagementV55')&&!mem.has('academyWorkflowV70'));
+reject('invalid mode','sa88Build(s88,{...v88,mode:"constructor"})');
+reject('invalid week','sa88Build(s88,{...v88,week:54})');
+reject('invalid year','sa88Build(s88,{...v88,year:1999})');
+reject('invalid term','sa88Build(s88,{...v88,term:3})');
+reject('invalid department','sa88Build(s88,{...v88,department:"missing"})');
+reject('extra field','sa88Build(s88,{...v88,allow:true})');
+reject('invalid source','sa88Build({...s88,plans:[{...p1,completed:7}]},v88)');
+check('fixed workflow routes',()=>run('b88.workflow.steps.length===4&&b88.workflow.steps.every(wfRoute)'));
+check('link from school management',()=>run('smWrite(s88);smHub();app.innerHTML.includes("sa88Hub()")'));
+check('link from school intelligence',()=>run('siHub();app.innerHTML.includes("sa88Hub()")'));
+check('link from automation',()=>run('auHub();app.innerHTML.includes("sa88Hub()")'));
+run(`sa88Hub();sa88El('sa88Year').value='2026';sa88El('sa88Term').value='1';sa88El('sa88Department').value='all';sa88El('sa88Week').value='4';sa88El('sa88Mode').value='combined';var exp88=[];sxDownload=(n,b)=>exp88.push({n,b});var raw88=localStorage.getItem(smKey);`);
+check('execute draft no write',()=>run('sa88Execute();sa88Draft.r.tasks.length===4&&localStorage.getItem(smKey)===raw88&&localStorage.getItem(wfKey)===null'));
+check('export blocked without approval',()=>run('sa88Export("word");exp88.length===0'));
+check('save blocked without approval',()=>run('sa88Save();wfRead().length===0'));
+check('cancel export',()=>run('sa88El("sa88Approve").checked=true;confirm=()=>false;sa88Export("txt");exp88.length===0'));
+check('approved TXT',()=>run('confirm=()=>true;sa88Export("txt");exp88.length===1&&exp88[0].b instanceof Blob&&!sa88El("sa88Approve").checked'));
+check('approved Word',()=>run('sa88El("sa88Approve").checked=true;sa88Export("word");exp88.length===2&&exp88[1].n.endsWith(".docx")&&exp88[1].b.size>100'));
+check('approved Excel',()=>run('sa88El("sa88Approve").checked=true;sa88Export("excel");exp88.length===3&&exp88[2].n.endsWith(".xlsx")&&exp88[2].b.size>100'));
+check('invalid format blocked',()=>run('sa88El("sa88Approve").checked=true;sa88Export("pdf");exp88.length===3'));
+check('changed preview blocked',()=>run('sa88El("sa88Out").value="edited";sa88Export("txt");exp88.length===3'));
+check('changed filter blocked',()=>run('sa88Execute();sa88El("sa88Approve").checked=true;sa88El("sa88Week").value="3";sa88Export("txt");exp88.length===3'));
+check('changed source blocked',()=>run('sa88Execute();sa88El("sa88Approve").checked=true;smWrite(smEmpty());sa88Export("txt");exp88.length===3'));
+check('cancel save',()=>run('smWrite(s88);sa88El("sa88Week").value="4";sa88Execute();sa88El("sa88Approve").checked=true;confirm=()=>false;sa88Save();wfRead().length===0'));
+check('workflow saved with pending steps',()=>run('confirm=()=>true;var saved88=sa88Save();wfRead().length===1&&saved88.steps.every(s=>!s.done)&&localStorage.getItem(smKey)===raw88'));
+check('stale workflow blocked',()=>run('sa88El("sa88Approve").checked=true;sa88Save();wfRead().length===1&&sa88El("sa88Status").textContent.includes("đã thay đổi")'));
+check('duplicate workflow blocked',()=>run('sa88Execute();sa88El("sa88Approve").checked=true;sa88Save();wfRead().length===1&&sa88El("sa88Status").textContent.includes("đã tồn tại")'));
+check('generic AI prompt no names or data',()=>run('sa88Prompt();sa88El("localQuestion").value===siPromptText("quality")&&!sa88El("localQuestion").value.includes(d1.name)&&!sa88El("localUseHistory").checked&&sa88Draft===null'));
+check('leave clears draft',()=>run('sa88Hub();sa88Execute();ecoStop();sa88Draft===null'));
+check('QA',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
+check('shell assets',()=>html.includes('src="school-automation.js"')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("'./school-automation.js'")&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0'));
+results.forEach((s,i)=>console.log(`${i+1}. PASS ${s}`));console.log('TOTAL '+results.length);

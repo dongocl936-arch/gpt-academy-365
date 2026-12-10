@@ -1,0 +1,14 @@
+GPT Academy 365 V8.7 — Advanced AI Agents — Free Pilot
+Nâng cấp từ V8.6. Giữ 10 phân hệ, 49 công cụ, không thêm khóa localStorage, không thay đổi SQL hay Cloud.
+
+Cách dùng
+1. Sao lưu dữ liệu và mã nguồn hiện tại. Triển khai toàn bộ thư mục ZIP lên kho GitHub Pages thử nghiệm; giữ cloud-config.js nếu đã cấu hình. Đóng các tab cũ rồi mở lại sau khi triển khai.
+2. Vào AI Automation > Advanced AI Agents V8.7. Nhập yêu cầu phân loại (tối đa 500 ký tự), chọn Gợi ý Free hoặc Gợi ý Local AI (cần tải mô hình trong Chat Studio trước). Xem và duyệt đề xuất, chọn quy trình. Có thể chọn trực tiếp, không cần mô hình.
+3. Bốn chuỗi được phép: source-review; source-plan-review; source-quiz-review; source-plan-quiz-review. Chọn chủ đề, mục tiêu, khối, thời lượng, phạm vi và khái niệm. Mặc định chỉ đọc kho có sẵn. Cần xác nhận riêng nếu dùng kho cá nhân. Xác nhận chạy.
+4. Tối đa 3 đoạn nguồn được truy xuất bằng BM25 và từ điển 38 khái niệm. Kiểm tra nguyên văn, cấu trúc kế hoạch và đáp án theo nguồn. Kiểm tra không chứng minh sự thật hoặc phù hợp sư phạm. Chỉnh cấu hình và chạy lại nếu cần.
+5. Tùy chọn góp ý bằng một mô hình Local AI đã tải. Chỉ chọn một mục bộ nhớ nếu muốn dùng, xem toàn bộ gói và xác nhận. Không kèm lịch sử. Không tự áp dụng góp ý. Gói tối đa 16.000 ký tự, đầu ra tối đa 2.000 ký tự (300 token). Nếu mục bộ nhớ đổi trong lúc chạy, góp ý bị từ chối. Đổi lựa chọn bộ nhớ xóa góp ý hiện tại. Dừng hoặc chuyển công cụ để hủy.
+6. Rà soát và xác nhận xuất TXT; hệ thống đối chiếu lại nguồn. Tệp có thể chứa trích đoạn cá nhân và nội dung bộ nhớ được phản ánh trong góp ý. Chỉ chia sẻ tài liệu có quyền sử dụng. Xóa bộ nhớ không xóa các tệp đã xuất hoặc góp ý đã hoàn tất; đổi lựa chọn hoặc chạy lại để xóa góp ý hiện tại.
+
+Giới hạn: quy trình cố định, không có thực thi tùy ý, tự sửa, chạy nền hoặc nhiều LLM độc lập. Mô hình chỉ phân loại hoặc góp ý. Không bảo đảm chống prompt injection; không dùng dữ liệu cá nhân, hồ sơ mật hoặc dữ liệu học sinh thật. Bản nháp lưu RAM; các mục bộ nhớ cũ vẫn nằm trong localStorage chưa mã hóa. Chưa kiểm thử trình duyệt, điện thoại, GPU thật hay đánh giá bảo mật độc lập. Không phát sinh chi phí API AI bắt buộc; tải mô hình cần Internet và phần cứng tương thích. Cloud có thể phát sinh chi phí tùy gói. Không cần cập nhật SQL V8.5.
+
+Kiểm thử: node TEST-V8.7.cjs. 54 kiểm thử mới, 1.182 hồi quy (33 bộ tổng cộng); mô hình, DOM và mạng giả lập. Một số điều kiện nhận diện phiên bản trong test cũ đã cập nhật.

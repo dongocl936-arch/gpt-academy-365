@@ -1,0 +1,40 @@
+GPT Academy 365 V5.4 — báo cáo kiểm thử Node.js VM, DOM và localStorage giả lập
+34 mới + 198 hồi quy = 232 điều kiện đạt. 14 QA tích hợp đạt trong test.
+Đã cập nhật điều kiện số phiên bản và 41 tuyến trong test cũ; không thay đổi điều kiện nghiệp vụ.
+Word: kiểm tra tạo Blob, chưa kiểm tra hiển thị Office.
+Chưa kiểm thử trình duyệt, Local AI thật, Supabase thật, bảo mật toàn diện, triển khai GitHub hoặc trường học.
+1. PASS auto combined route
+2. PASS manual route overrides request
+3. PASS unrecognized request defaults to research
+4. PASS auto routing case and accents
+5. PASS all manual routes review last
+6. PASS invalid input rejects
+7. PASS personal source scope only
+8. PASS built-in scope excludes personal
+9. PASS none scope no search
+10. PASS per-task search and shared goal
+11. PASS duplicate sources reused across tasks
+12. PASS exact source content and location
+13. PASS bank access opt-in
+14. PASS progress access opt-in
+15. PASS missing source abstains for research
+16. PASS missing source flags draft
+17. PASS missing exam topic requests input
+18. PASS valid Olympic selection
+19. PASS study with no profile requests input
+20. PASS review last with explicit limitations
+21. PASS invalid reference detection
+22. PASS model prompt excludes progress and bank output
+23. PASS run does not persist
+24. PASS registered in both workspaces and catalog
+25. PASS hub renders and has consent controls
+26. PASS run renders output
+27. PASS reject save without approval
+28. PASS approved result saves
+29. PASS changed configuration blocks approval
+30. PASS Word bytes generated
+31. PASS invalidation clears session and approval
+32. PASS QA and shell
+33. PASS Local AI mocked bad reference and approval reset
+34. PASS stale model result discarded
+TOTAL 34
