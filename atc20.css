@@ -5,3 +5,15 @@
 @media(min-width:900px){.ui-shell{grid-template-columns:240px minmax(0,1fr)!important;gap:0!important;padding:0!important;align-items:start}.ui-sidebar,.ui-sidebar[data-open=false]{display:block!important;position:sticky!important;top:0!important;max-height:100dvh!important;min-height:calc(100vh - 74px);margin:0!important;border:0!important;border-right:1px solid var(--th-line)!important;padding:18px 12px!important}.ui-main{padding:24px clamp(20px,3vw,48px)!important;box-sizing:border-box}.mx-toolbar{display:none!important}.ui-role-nav{gap:4px!important}.ui-header .brand{padding-left:8px}}
 @media(max-width:899px){.ui-shell{display:block!important;padding:12px!important}.ui-sidebar[data-open=false]{display:none!important}.ui-sidebar[data-open=true]{display:block!important}.ui-main{padding:0!important}.th-page .atc-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mx-toolbar{display:flex!important;gap:8px!important}.mx-toolbar button{flex:1 1 0;min-width:0}.ui-role-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.atc-home-grid>.th-box{padding:14px;min-height:145px}}
 @media(max-width:480px){.th-page .atc-home-grid{grid-template-columns:minmax(0,1fr);gap:12px}.atc-home-grid>.th-box{min-height:0}.th-page .th-grades{gap:8px}.ui-header .brand h1{font-size:20px!important}.ui-header .brand img{width:38px;height:38px}.mx-toolbar button{font-size:13px}.th-page .th-hero{border-radius:16px}}
+
+/* Question headings inside cards; prevent intrinsic content overflow. */
+#atc111Form{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.th-page #atc111Form .th-question{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0 0 16px;padding:clamp(14px,2vw,22px);overflow-wrap:anywhere}
+.th-question-title{font-size:1rem;line-height:1.45;margin:0 0 10px;font-weight:700;color:var(--th-ink)}
+.th-question>small{display:block;margin-bottom:12px;line-height:1.5}
+.th-question>p{margin:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.th-page #atc111Form .th-choice{box-sizing:border-box;display:flex;align-items:flex-start;width:100%;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.55;gap:10px;margin:8px 0;padding:12px}
+.th-page #atc111Form .th-choice input{flex:0 0 auto;width:auto;margin:5px 0 0;accent-color:var(--th-green)}
+.th-question>p[role=status]:empty{display:none}
+#atc111Form>h3{margin:22px 0 12px}
+#atc111Form .th112-context{box-sizing:border-box;max-width:100%;min-width:0;overflow-wrap:anywhere}
