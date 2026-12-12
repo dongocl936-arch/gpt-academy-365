@@ -46,5 +46,5 @@ check('changed during confirmation blocks export',()=>run('confirm=()=>{spWrite(
 check('navigation clears approval snapshot and invalidates import',()=>run('confirm=()=>true;prHub();var seq91=spImportSeq;ecoStop();prDraft===null&&spImportSeq===seq91+1'));
 check('bad stored data not deleted',()=>run('localStorage.setItem(spKey,"bad");prHub();prDraft===null&&localStorage.getItem(spKey)==="bad"&&app.innerHTML.includes("Không đọc được")'));
 check('schema and catalog unchanged',()=>run('spWrite(mix91);epRoutes.length===49&&epGroups.length===10&&dsJourneys.length===7&&epChecks().every(x=>x.ok)'));
-check('current shell files present',()=>{const sw=fs.readFileSync(path.join(dir,'sw.js'),'utf8');const assets=[...sw.matchAll(/'\.\/([^']+)'/g)].map(x=>x[1]);return assets.length===83&&new Set(assets).size===83&&assets.every(a=>fs.existsSync(path.join(dir,a)))&&assets.includes('pilot-review.js')&&sw.includes("prefix+'10.0'")});
+check('current shell files present',()=>{const sw=fs.readFileSync(path.join(dir,'sw.js'),'utf8');const assets=[...sw.matchAll(/'\.\/([^']+)'/g)].map(x=>x[1]);return assets.length===84&&new Set(assets).size===84&&assets.every(a=>fs.existsSync(path.join(dir,a)))&&assets.includes('pilot-review.js')&&sw.includes("prefix+'10.2-brand'")});
 results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

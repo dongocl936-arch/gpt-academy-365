@@ -46,5 +46,5 @@ check('no extra storage key or routes',()=>run('epRoutes.length===49&&epGroups.l
 check('existing favorites retained',()=>run('uiFavorite("home");uxGuide("learn");uiRead().favorites.includes("home")'));
 check('pilot retains original schema',()=>run('spValid(spDefault())'));
 check('CSS focus and touch targets',()=>{let s=fs.readFileSync(path.join(dir,'professional-ui.css'),'utf8');return s.includes('.ux-fold>summary:focus-visible')&&s.includes('.ux-actions button{min-height:44px')&&s.includes('@media(max-width:480px)')});
-check('PWA includes all current assets',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8'),a=[...s.matchAll(/'\.\/([^']+)'/g)].map(x=>x[1]);return a.length===83&&new Set(a).size===83&&a.every(x=>fs.existsSync(path.join(dir,x)))&&a.includes('user-experience.js')&&s.includes("prefix+'10.0'")});
+check('PWA includes all current assets',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8'),a=[...s.matchAll(/'\.\/([^']+)'/g)].map(x=>x[1]);return a.length===84&&new Set(a).size===84&&a.every(x=>fs.existsSync(path.join(dir,x)))&&a.includes('user-experience.js')&&s.includes("prefix+'10.2-brand'")});
 results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

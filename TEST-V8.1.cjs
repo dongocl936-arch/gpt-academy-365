@@ -46,9 +46,9 @@ check('mobile route renders',()=>run('epMobile();app.innerHTML.includes("Trải 
 check('diagnostics update renders counts',()=>run('mxRefresh();document.getElementById("mxDiagnostics").innerHTML.includes("1 giọng tiếng Việt")'));
 check('no microphone or media recording',()=>!fs.readFileSync(path.join(dir,'mobile-experience.js'),'utf8').includes('getUserMedia'));
 check('viewport preserves zoom and safe areas',()=>html.includes('viewport-fit=cover')&&!/user-scalable=no|maximum-scale=1/.test(html));
-check('mobile toolbar connected and labelled',()=>html.includes('aria-controls="mxSidebar"')&&html.includes('data-open="false"')&&html.includes('onclick="mxSearch()"'));
+check('mobile toolbar connected and labelled',()=>html.includes('aria-controls="mxSidebar"')&&html.includes('data-open="false"')&&html.includes('onclick="sfHome()"'));
 check('mobile stylesheet responsive',()=>{let s=fs.readFileSync(path.join(dir,'mobile-experience.css'),'utf8');return s.includes('@media(max-width:850px)')&&s.includes('@media(max-width:350px)')&&s.includes('min-height:44px')&&s.includes('safe-area-inset-bottom')});
-check('PWA assets and version',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.0'")&&s.includes('./mobile-experience.js')&&s.includes('./mobile-experience.css')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0')});
+check('PWA assets and version',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.2-brand'")&&s.includes('./mobile-experience.js')&&s.includes('./mobile-experience.css')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0')});
 check('apple touch icon included',()=>html.includes('rel="apple-touch-icon" href="icon-192.png"'));
 check('event capture and deferred prompt',()=>run('var events={};var window={addEventListener:(n,f)=>events[n]=f,scrollTo(){}};mxInit();var prevented=false;events.beforeinstallprompt({prompt(){},preventDefault(){prevented=true}});prevented&&mxSnapshot().install'));
 check('appinstalled clears offer',()=>run('events.appinstalled();!mxPrompt&&!mxSnapshot().install'));

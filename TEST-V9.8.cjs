@@ -36,5 +36,5 @@ check('fixed QA tool navigation invalidates preview',()=>run('dr98Hub();dr98Open
 check('cancel reset retains state',()=>run('var c98=confirm;confirm=()=>false;var ok98=dr98Reset();confirm=c98;!ok98&&dr98Review.size>0'));
 check('reset clears checklist only',()=>{const old=JSON.stringify([...mem]);return run('dr98Reset()&&dr98Review.size===0&&dr98Snapshot().pass===0')&&old===JSON.stringify([...mem])});
 check('49 routes 10 groups and QA retained',()=>run('epRoutes.length===49&&epGroups.length===10&&epChecks().length===14&&epChecks().every(x=>x.ok)'));
-check('PWA shell resources',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8'),a=[...s.matchAll(/'\.\/([^']+)'/g)].map(x=>x[1]);return a.length===83&&new Set(a).size===83&&a.every(x=>fs.existsSync(path.join(dir,x)))&&a.includes('deployment-readiness.js')&&s.includes("prefix+'10.0'")&&html.includes('src="deployment-readiness.js"')});
+check('PWA shell resources',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8'),a=[...s.matchAll(/'\.\/([^']+)'/g)].map(x=>x[1]);return a.length===84&&new Set(a).size===84&&a.every(x=>fs.existsSync(path.join(dir,x)))&&a.includes('deployment-readiness.js')&&s.includes("prefix+'10.2-brand'")&&html.includes('src="deployment-readiness.js"')});
 results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

@@ -11,7 +11,7 @@ check('PPTX script not in startup HTML',()=>!html.includes('<script src="slides-
 check('loader included in startup HTML',()=>html.includes('<script src="performance-monitor.js"></script>'));
 check('template not allocated at startup',()=>run('!pfSlidesReady()&&pfSlideState==="idle"'));
 check('QA remains 14/14 before template',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
-check('PPTX asset and monitor in PWA shell',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.0'")&&s.includes('./slides-template.js')&&s.includes('./performance-monitor.js')});
+check('PPTX asset and monitor in PWA shell',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.2-brand'")&&s.includes('./slides-template.js')&&s.includes('./performance-monitor.js')});
 check('search index covers all routes',()=>run('epSearchIndex.size===49&&uiSearchIndex.size===49'));
 run(`function baselineSearch(q='',g='all',role='all'){const groups=Object.hasOwn(uiRoles,role)?uiRoles[role].groups:[];const tokens=epNorm(q).split(/\\s+/).filter(Boolean);return epRoutes.filter(r=>(g==='all'||r.id===g)&&(!groups.length||groups.includes(r.id))&&tokens.every(t=>epNorm([r.label,r.group,r.keywords,uiGroupNames[r.id]].join(' ')).includes(t)))}
 function baselineEp(q='',g='all'){const tokens=epNorm(q).split(/\\s+/).filter(Boolean);return epRoutes.filter(r=>(g==='all'||r.id===g)&&tokens.every(t=>epNorm([r.label,r.group,r.keywords].join(' ')).includes(t)))}

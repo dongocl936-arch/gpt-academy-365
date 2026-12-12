@@ -34,7 +34,7 @@ check('approved merge updates intended group',()=>run(`prepare89();epCommitResto
 check('legacy direct import UI removed',()=>run(`v3Data();!app.innerHTML.includes('v3Restore(this)')&&app.innerHTML.includes('epData()')`));
 check('release guide referenced',()=>run(`ssRelease();app.innerHTML.includes('GUIDE-V10.0.txt')&&app.innerHTML.includes('FULL FREE · PILOT')`));
 check('manifest version',()=>JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))).name.includes('V10.0'));
-check('shell version and files exist',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.0'")&&[...s.matchAll(/'\.\/([^']+)'/g)].every(m=>fs.existsSync(path.join(dir,m[1])))});
+check('shell version and files exist',()=>{let s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.2-brand'")&&[...s.matchAll(/'\.\/([^']+)'/g)].every(m=>fs.existsSync(path.join(dir,m[1])))});
 check('public configuration remains empty',()=>run(`ccDefaults.url===''&&ccDefaults.key===''`));
 results.forEach((s,i)=>console.log(`${i+1}. PASS ${s}`));console.log('TOTAL '+results.length);
 })().catch(e=>{console.error(e);process.exitCode=1});
