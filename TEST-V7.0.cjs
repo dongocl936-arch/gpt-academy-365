@@ -41,7 +41,7 @@ check('report contains status and goal, no raw module content',()=>run(`var rows
 check('export requires approval',()=>run(`wfOpen(single.id);wfEl('wfConsent').checked=false;wfExport();wfEl('wfStatus').textContent.includes('xác nhận')`));
 check('delete only plan, leaves other data',()=>run(`localStorage.setItem('academyScores','{"1":4}');wfOpen(single.id);wfDelete();wfRead().length===0&&localStorage.getItem('academyScores')==='{"1":4}'`));
 check('QA 14/14',()=>run(`epChecks().length===14&&epChecks().every(x=>x.ok)`));
-check('PWA asset list and version',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.0'")&&s.includes('./workflow-center.js')&&s.includes('./workflow-center.css')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0')});
+check('PWA asset list and version',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.2-brand'")&&s.includes('./workflow-center.js')&&s.includes('./workflow-center.css')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0')});
 check('all local shell assets exist',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return [...s.matchAll(/'\.\/([^']+)'/g)].every(m=>fs.existsSync(path.join(dir,m[1])))});
 check('lesson search scoped to lesson input',()=>html.includes('id="lessonSearch"')&&html.includes("filter(document.querySelector('#lessonSearch').value)"));
 results.forEach((x,i)=>console.log(`${i+1}. PASS ${x}`));console.log('TOTAL '+results.length);

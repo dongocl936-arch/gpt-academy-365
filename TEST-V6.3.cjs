@@ -51,6 +51,6 @@ run(`mmLeave()`);
 check('leave clears transient session',()=>run(`mmSession===null&&mmUtterance===null`));
 check('no new storage keys',()=>run(`!v3Keys.some(k=>/multimedia/i.test(k))`));
 check('all video assets present',()=>Array.from({length:6},(_,i)=>fs.statSync(path.join(dir,`video-${i+1}.mp4`)).size>0).every(Boolean));
-check('service worker shell includes CSS and JS',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.0'")&&s.includes('./multimedia.js')&&s.includes('./multimedia.css')});
+check('service worker shell includes CSS and JS',()=>{const s=fs.readFileSync(path.join(dir,'sw.js'),'utf8');return s.includes("prefix+'10.2-brand'")&&s.includes('./multimedia.js')&&s.includes('./multimedia.css')});
 check('integration QA remains 14/14',()=>run(`epChecks().length===14&&epChecks().every(x=>x.ok)`));
 results.forEach((x,i)=>console.log(`${i+1}. PASS ${x}`));console.log('TOTAL '+results.length);

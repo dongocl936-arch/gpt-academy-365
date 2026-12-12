@@ -47,5 +47,5 @@ check('import requires explicit approval',()=>run(`coPending={before:localStorag
 check('stale import blocked',()=>run(`coEl('coImportConsent').checked=true;coWrite([]);coCommit();coRead().length===0&&coEl('coStatus').textContent.includes('thay đổi')`));
 check('approved import preserves existing',()=>run(`coWrite([p3]);coPending={before:localStorage.getItem(coKey),plan:coPlan([p3],p2)};coEl('coImportConsent').checked=true;coCommit();coRead().length===2&&coRead()[0].revision===3`));
 check('QA 14/14',()=>run(`epChecks().length===14&&epChecks().every(x=>x.ok)`));
-check('PWA cache and version',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'")&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./collaborative.js')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0'));
+check('PWA cache and version',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.2-brand'")&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./collaborative.js')&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0'));
 results.forEach((x,i)=>console.log(`${i+1}. PASS ${x}`));console.log('TOTAL '+results.length);

@@ -25,7 +25,7 @@ check('safe error display does not disclose exception',()=>run('var o100=dr98Sna
 check('previous approval invalidated on release navigation',()=>run('qa97Hub();var a100=!!qa97Preview;dsRelease100();a100&&qa97Preview===null'));
 check('checklist state retained on navigation',()=>run('dr98Set("lab","pass");dsRelease100();dsReleaseSnapshot100().manual.pass===1'));
 check('guide remains reachable with release dashboard link',()=>run('ecoHelp();app.innerHTML.includes("dsRelease100()")&&app.innerHTML.includes("GUIDE-V10.0.txt")'));
-check('manifest and cache release versions match',()=>JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'"));
-check('PWA assets unique and present',()=>{const a=[...fs.readFileSync(path.join(dir,'sw.js'),'utf8').matchAll(/'\.\/([^']+)'/g)].map(m=>m[1]);return a.length===83&&new Set(a).size===83&&a.every(f=>fs.existsSync(path.join(dir,f)))&&a.includes('GUIDE-V10.0.txt')&&a.includes('TEST-V10.0.txt')});
+check('manifest and cache release versions match',()=>JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.2-brand'"));
+check('PWA assets unique and present',()=>{const a=[...fs.readFileSync(path.join(dir,'sw.js'),'utf8').matchAll(/'\.\/([^']+)'/g)].map(m=>m[1]);return a.length===84&&new Set(a).size===84&&a.every(f=>fs.existsSync(path.join(dir,f)))&&a.includes('GUIDE-V10.0.txt')&&a.includes('TEST-V10.0.txt')});
 check('current docs include backup, compatibility and no certification',()=>{const t=fs.readFileSync(path.join(dir,'GUIDE-V10.0.txt'),'utf8');return t.includes('V9.6 trở lên')&&t.includes('Không nhập tên')&&t.includes('không mã hóa')&&t.includes('VERIFY-RELEASE.cjs')&&t.includes('RUN-TESTS.cjs')});
 results.forEach((r,i)=>console.log(`${i+1}. PASS ${r}`));console.log('TOTAL '+results.length);

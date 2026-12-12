@@ -35,6 +35,6 @@ check('merge old backup preserves pilot data',()=>run(`epRestorePlan({}, {[spKey
 check('hub renders and shows voluntary no network',()=>run(`spHub();app.innerHTML.includes('School Pilot')&&app.innerHTML.includes('không gửi phản hồi lên mạng')`));
 check('feedback form uses no free text fields',()=>run(`spFeedback();!app.innerHTML.includes('textarea')&&!app.innerHTML.includes('type="text"')&&app.innerHTML.includes('spConsent')`));
 check('coordinator renders structured stats',()=>run(`spWrite(spAdd(blank,[sample]).state);spCoordinator();app.innerHTML.includes('1 phiếu')&&app.innerHTML.includes('Xuất báo cáo tổng hợp XLSX')`));
-check('V5.2 manifest and shell',()=>JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'")&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./school-pilot.js'));
+check('V5.2 manifest and shell',()=>JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0')&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.2-brand'")&&fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes('./school-pilot.js'));
 check('14 integration QA including pilot backup',()=>run(`epChecks().length===14&&epChecks().every(r=>r.ok)`));
 results.forEach((s,i)=>console.log(`${i+1}. PASS ${s}`));console.log('TOTAL',results.length);

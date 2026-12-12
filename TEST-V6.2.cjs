@@ -40,6 +40,6 @@ run(`localBusy=true;localClear()`);check('busy prevents clear',()=>run('localHis
 run(`localClear()`);check('clear removes context',()=>run('!localHistory.length&&localEl("localChat").textContent===""'));
 await run('localRelease()');check('unload clears model and lock',()=>run('localEngine===null&&!localActiveModel&&!localBusy'));
 check('integrated checks pass',()=>run('epChecks().length===14&&epChecks().every(x=>x.ok)'));
-check('version shell intact',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.0'")&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0'));
+check('version shell intact',()=>fs.readFileSync(path.join(dir,'sw.js'),'utf8').includes("prefix+'10.2-brand'")&&JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'),'utf8')).name.includes('V10.0'));
 results.forEach((t,i)=>console.log(`${i+1}. PASS ${t}`));console.log('TOTAL '+results.length);
 })().catch(e=>{console.error(e);process.exitCode=1});
